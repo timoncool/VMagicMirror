@@ -1,5 +1,7 @@
 # Avatar control over MCP (experimental)
 
+Optional independent features: [connected speech](speech-plugin/README.md) and [two Word to Motion shortcut banks](motion-keys/README.md). Neither requires MCP.
+
 Using the stock Windows release? See the
 [Optional BepInEx 5 adapter for the stock Windows 5.4.0 player](player-plugin/README.md)
 for a Unity backend without rebuilding the player. This does not add the

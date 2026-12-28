@@ -12,6 +12,8 @@
   </Target>
   <ItemGroup>
     <Compile Include="$(Scripts)/AvatarAgent/*.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/WordToMotion/V2/RequestSource/MotionKeyBank.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/WordToMotion/V2/RequestSource/SingleKeyInputRequestSource.cs"/>
     <Compile Include="$(Scripts)/AvatarControl/FaceContol/LIpSync/AnimMorphEasedTarget.cs"/>
     <Compile Include="$(Scripts)/AvatarControl/FaceContol/LIpSync/ConnectedSpeech.cs"/>
     <Compile Include="$(Scripts)/AvatarControl/FaceContol/LIpSync/VowelEnvelope.cs"/>

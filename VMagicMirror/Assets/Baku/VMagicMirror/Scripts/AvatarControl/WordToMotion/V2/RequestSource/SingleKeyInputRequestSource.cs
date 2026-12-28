@@ -49,6 +49,11 @@ namespace Baku.VMagicMirror.WordToMotion
 
         public override void Initialize()
         {
+            if (MotionKeyBank.Enabled)
+            {
+                MotionKeyBank.Attach(this, _keyMouseEventSource, () => _isActive, _runMotionRequested.OnNext);
+                return;
+            }
             _keyMouseEventSource.RawKeyDown
                 .Subscribe(keyName =>
                 {
