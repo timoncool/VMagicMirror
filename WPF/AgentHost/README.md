@@ -161,7 +161,7 @@ to the listener, not just the MCP client. Only use with trusted software.
    the last ticket. Refresh targets after changing views; the command,
    enabled state and instance are rechecked on the WPF dispatcher.
 
-The `ui,dialogs` combination alone does **not** grant all 62 routes.
+The `ui,dialogs` combination alone does **not** grant all 65 routes.
 Add only the required groups, listed per action in the offline
 `python Agent/audit.py --json` → `mountedUiRoutes`:
 
@@ -179,11 +179,33 @@ Add only the required groups, listed per action in the offline
   content or open a log file. Reloading may run installed content; only
   opt in if you trust those Buddies.
 
-No general ICommand dispatch, clipboard API, log export, license-skip
-toggle, profile wipe or debug message transfer. The isolated host tests
-two real command owners without a WPF visual tree, not every interactive
-flow. A listed selector does not guarantee the corresponding view is
-mounted or available in this edition.
+The isolated host tests two real command owners without a WPF visual
+tree, not every interactive flow. A listed selector does not guarantee
+the corresponding view is mounted or available in this edition.
+
+### Three local-only confirmation requests
+
+**Leave these off in unattended launches.** Each needs its own additional
+`VMM_WPF_EDIT` opt-in, plus `ui,dialogs` and the other groups in its row.
+Even if the catalog lists one of these commands, `Ui.Targets` will not
+offer it without the loaded, enabled WPF button in its original visible
+window. There is no MCP action or parameter that accepts a prompt. The
+target and effects arguments only identify which prompt to request.
+
+| MCP request | Exact additional effects array | Local decision and effect |
+| --- | --- | --- |
+| `wpf.Ui.BuddyItem.CopyLogMessage` | `["buddy","clipboard-logs"]` | Asks before copying a fatal error or the developer log to the system clipboard. Other apps can read it. Never returns log text. |
+| `wpf.Ui.SettingIo.ToggleSkipLocalVrmLicenseCheck` | `["license-preferences"]` | Opens the native prompt about showing or skipping license checks on local VRM loads. Does not accept a license or load an avatar. The existing preference is read-only over MCP. |
+| `wpf.Ui.Home.ResetToDefault` | `["files","profiles","devices","erase-restart"]` | Opens the native reset prompt. **Affirming deletes autosave and preferences, closes WPF and restarts the player.** Defaults may start devices. |
+
+Clipboard requests show a new local prompt because the original button has
+none. The default selection is Cancel. The same button and log state must
+still match after approval. `Ui.LastRun` may show `awaiting-local-decision`
+or `declined-or-stale`. The other two existing commands already ask for
+confirmation; `requested-local-decision` means they were invoked, **not**
+that the user agreed. All three are unverified. The isolated tests check
+independent flags and refusal without live controls; they never send input
+to dialogs, access the clipboard, modify preferences or restart VMM.
 
 ### Additional category resets
 

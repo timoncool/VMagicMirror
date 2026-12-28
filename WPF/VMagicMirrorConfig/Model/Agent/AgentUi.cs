@@ -20,9 +20,9 @@ namespace Baku.VMagicMirrorConfig
     {
         // A point in VMM's own visual tree, never a system handle. Do not
         // materialize hidden windows, log texts, paths or control contents.
-        internal sealed record Site(object Owner, ICommand Command, Action? CloseColor = null);
+        internal sealed record Site(object Owner, ICommand Command, Action? CloseColor = null, Button? Source = null);
         private sealed record Target(string Id, string Token, Site Site, string[] Effects);
-        private sealed record Route(string Id, Func<object, ICommand?> Command, string[] Effects);
+        private sealed record Route(string Id, Func<object, ICommand?> Command, string[] Effects, LocalPrompt Prompt);
         private sealed record Identity(string Token);
         private readonly ConditionalWeakTable<object, Identity> _views = new();
         private readonly Dictionary<Type, List<Route>> _ui = new();
@@ -48,7 +48,7 @@ namespace Baku.VMagicMirrorConfig
                         continue;
                     if (item is FrameworkElement { DataContext: { } vm } &&
                         item is ICommandSource { Command: { } command, CommandParameter: null })
-                        yield return new Site(vm, command);
+                        yield return new Site(vm, command, Source: item as Button);
                     if (item is TextBlock text)
                         foreach (var link in text.Inlines.OfType<Hyperlink>())
                             if (link is { DataContext: { } owner, IsEnabled: true, Command: { } open, CommandParameter: null })
@@ -74,7 +74,9 @@ namespace Baku.VMagicMirrorConfig
                 {
                     if (!ReferenceEquals(site.Command, route.Command(site.Owner)) ||
                         ReferenceEquals(site.Command, ActionCommand.Empty) || !site.Command.CanExecute(null)) continue;
-                    string token = _views.GetValue(site.Owner, _ => new Identity(Guid.NewGuid().ToString("N"))).Token;
+                    if (!CanPrompt(site, route.Prompt)) continue;
+                    var instance = route.Prompt == LocalPrompt.None ? site.Owner : site.Source!;
+                    string token = _views.GetValue(instance, _ => new Identity(Guid.NewGuid().ToString("N"))).Token;
                     if (!_uiActive.Contains((route.Id, token)) && seen.Add((route.Id, token)))
                         yield return new Target(route.Id, token, site, route.Effects);
                 }
@@ -84,12 +86,12 @@ namespace Baku.VMagicMirrorConfig
         private Target ResolveTarget(string id, string token) =>
             Targets().FirstOrDefault(t => t.Id == id && t.Token == token) ?? throw new InvalidDataException();
 
-        private void Ui<T>(string id, Func<T, ICommand> command, string effects) where T : class
+        private void Ui<T>(string id, Func<T, ICommand> command, string effects, LocalPrompt prompt = LocalPrompt.None) where T : class
         {
             var required = effects.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (!required.All(Enabled)) return;
             if (!_ui.TryGetValue(typeof(T), out var list)) _ui[typeof(T)] = list = new();
-            list.Add(new Route(id, instance => command((T)instance), required));
+            list.Add(new Route(id, instance => command((T)instance), required, prompt));
 
             Action(id, (args, cancellation) =>
             {
@@ -102,27 +104,48 @@ namespace Baku.VMagicMirrorConfig
                 long ticket = ++_uiTicket;
                 _uiPending = true;
                 _lastUi = new { ticket, id, state = "scheduled" };
-                void Run()
+                async void Run()
                 {
-                    _uiPending = false;
                     try
                     {
                         // The view, instance and enabled binding must still match when the
                         // dispatcher reaches us. A closed modal cannot retarget a new one.
                         var actual = ResolveTarget(id, token);
-                        if (!ReferenceEquals(expected.Site.Command, actual.Site.Command)) throw new InvalidDataException();
+                        if (prompt == LocalPrompt.CopyBuddyLog)
+                        {
+                            _lastUi = new { ticket, id, state = "awaiting-local-decision" };
+                            if (!await AskBeforeCopy(actual.Site))
+                            {
+                                _lastUi = new { ticket, id, state = "declined-or-stale" };
+                                return;
+                            }
+                            actual = ResolveTarget(id, token);
+                        }
+                        if (!ReferenceEquals(expected.Site.Command, actual.Site.Command) ||
+                            !ReferenceEquals(expected.Site.Owner, actual.Site.Owner) ||
+                            !ReferenceEquals(expected.Site.Source, actual.Site.Source) ||
+                            !CanPrompt(actual.Site, prompt)) throw new InvalidDataException();
                         // Modal commands can pump a nested dispatcher. Allow a child
                         // dialog action but not a recursive call to this same command.
                         _uiActive.Add((id, token));
+                        _uiPending = false;
+                        // The preference and restart ICommands show their own
+                        // native OK/Cancel. Never submit a decision for them.
                         actual.Site.Command.Execute(null);
                         actual.Site.CloseColor?.Invoke();
-                        if (_uiTicket == ticket) _lastUi = new { ticket, id, state = "command-returned" };
+                        if (_uiTicket == ticket)
+                            _lastUi = new { ticket, id, state = prompt is LocalPrompt.LicensePreference or LocalPrompt.EraseAndRestart
+                                ? "requested-local-decision" : "command-returned" };
                     }
                     catch (Exception)
                     {
                         if (_uiTicket == ticket) _lastUi = new { ticket, id, state = "unavailable" };
                     }
-                    finally { _uiActive.Remove((id, token)); }
+                    finally
+                    {
+                        if (_uiTicket == ticket) _uiPending = false;
+                        _uiActive.Remove((id, token));
+                    }
                 }
                 // A modal may block synchronously, so let HTTP complete first.
                 if (TestHost) Run();
@@ -179,6 +202,10 @@ namespace Baku.VMagicMirrorConfig
 
             // Compile-time member references only, no property name lookup, user URL,
             // command line, host-supplied files, key synthesis or arbitrary ICommand.
+            Ui<BuddyItemViewModel>("Ui.BuddyItem.CopyLogMessage", vm => vm.CopyLogMessageCommand, "buddy clipboard-logs", LocalPrompt.CopyBuddyLog);
+            Ui<SettingIoViewModel>("Ui.SettingIo.ToggleSkipLocalVrmLicenseCheck", vm => vm.ToggleSkipLocalVrmLicenseCheckCommand, "license-preferences", LocalPrompt.LicensePreference);
+            Ui<HomeViewModel>("Ui.Home.ResetToDefault", vm => vm.ResetToDefaultCommand, "files profiles devices erase-restart", LocalPrompt.EraseAndRestart);
+
             Ui<AccessorySettingViewModel>("Ui.AccessorySetting.OpenAccessoryFolder", vm => vm.OpenAccessoryFolderCommand, "files");
             Ui<AccessorySettingViewModel>("Ui.AccessorySetting.OpenAccessoryTipsUrl", vm => vm.OpenAccessoryTipsUrlCommand, "links");
             Ui<BuddyItemViewModel>("Ui.BuddyItem.ClearLog", vm => vm.ClearLogCommand, "buddy");

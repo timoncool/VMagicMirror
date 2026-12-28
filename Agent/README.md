@@ -224,15 +224,16 @@ python -I -B -X utf8 Agent/wpf-smoke.py Agent/vmm-mcp/target/debug/vmm-mcp.exe W
 * Of **200** public WPF `RProperty` declarations in `*SettingModel.cs`,
   186 have a read binding and 150 have write bindings. The other 14
   include private paths, devices, calibration and serialized settings.
-  With all WPF options the catalog contains 319 IDs including 117 actions.
+  With all WPF options the catalog contains 322 IDs including 120 actions.
   The isolated host has 211 IDs (184 reads, 147 writes, 23 reset actions
   checked over MCP plus both camera slot operations).
 * This is **not** every UI action. The static audit also records 165 public
   ViewModel command declarations and 169 XAML command bindings. These include
   duplicates, design-time data, dialogs, navigation, clipboard, account and
-  file operations. 155 have a related MCP route (125 WPF, 29 Unity,
-  one mixed). **62 of the 155 require an enabled command in a mounted WPF
-  view** and additional opt-ins, not headless equivalents. The remaining 10 have null targets in `--json`. A related
+  file operations. 158 have a related MCP route (128 WPF, 29 Unity,
+  one mixed). **65 of the 158 require an enabled command in a mounted WPF
+  view** and additional opt-ins, not headless equivalents. The remaining 7
+  have null targets in `--json`. A related
   route may reproduce only an underlying operation, not a dialog, file
   picker or its side effects. The markup inventory counts selected binding
   and event attributes, not unique widgets. It does not establish runtime
@@ -241,10 +242,13 @@ python -I -B -X utf8 Agent/wpf-smoke.py Agent/vmm-mcp/target/debug/vmm-mcp.exe W
 The audit checks each unmatched command's **class and member**, not just
 totals. `mountedUiRoutes` describes each command and required groups. The
 [WPF guide](../WPF/AgentHost/README.md) documents target selection and result
-states. `unmappedViewModelCommands` lists five design-time commands, copying
-Buddy logs to the clipboard, a debug data transfer, the unimplemented custom
-motion doctor, the license-skip toggle and destructive profile reset/restart.
-This is a source inventory, **not** 155 tested actions. To run the real-model
+states. `localConfirmationRoutes` checks three independent, disabled-by-default
+requests: copying Buddy logs, changing a license-check preference, and
+erasing settings with restart. **Only a person in the visible WPF window can
+approve**; they are not remote approval or clipboard APIs. The remaining
+`unmappedViewModelCommands` are five design-time dummies, a development-only
+IPC test and the unimplemented motion doctor.
+This is a source inventory, **not** 158 tested actions. To run the real-model
 editor smoke with simulated approvals and two in-memory command owners,
 append `--edit` to the `wpf-smoke.py` command above.
 

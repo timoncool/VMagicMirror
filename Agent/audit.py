@@ -77,16 +77,25 @@ def settings():
     return props, bindings
 
 
+LOCAL_PROMPTS = {
+    "BuddyItemViewModel.CopyLogMessageCommand": ("CopyBuddyLog", "buddy clipboard-logs"),
+    "SettingIoViewModel.ToggleSkipLocalVrmLicenseCheckCommand": ("LicensePreference", "license-preferences"),
+    "HomeViewModel.ResetToDefaultCommand": ("EraseAndRestart", "files profiles devices erase-restart"),
+}
+
+
 def ui_routes():
     # These actions depend on a currently mounted, enabled command source,
     # not just a model or a capability flag. Match concrete C# selectors.
     pattern = (r'Ui<(?:Streaming\.)?(\w+)ViewModel>\("Ui\.(\w+)\.(\w+)", '
-               r'vm => vm\.(\w+)Command, "([a-z ]*)"\);')
+               r'vm => vm\.(\w+)Command, "([a-z -]*)"(?:, LocalPrompt\.(\w+))?\);')
     result = {}
-    for owner, group, name, member, effects in re.findall(pattern, source(WPF / "Model/Agent/AgentUi.cs")):
+    for owner, group, name, member, effects, prompt in re.findall(pattern, source(WPF / "Model/Agent/AgentUi.cs")):
         key = f"{owner}ViewModel.{member}Command"
         if owner != group or name != member or key in result:
             raise SystemExit(f"Check typed UI selector: {key}")
+        if (prompt or key in LOCAL_PROMPTS) and LOCAL_PROMPTS.get(key) != (prompt, effects):
+            raise SystemExit(f"Check local confirmation and per-effect opt-ins: {key}")
         result[key] = (f"Ui.{group}.{name}", ["ui", "dialogs", *effects.split()])
     return result
 
@@ -258,10 +267,7 @@ UNMAPPED = {
         DesignBuddyItem.Reload DesignBuddyItem.ResetSettings DesignBuddyItem.CopyLogMessage
         DesignBuddyItem.ClearLog DesignBuddyItem.OpenLogFile
     """,
-    "private-log-to-clipboard": "BuddyItem.CopyLogMessage",
     "debug-or-unimplemented": "Help.SendLargeData WordToMotionItem.CheckCustomMotionDataValidity",
-    "license-consent": "SettingIo.ToggleSkipLocalVrmLicenseCheck",
-    "delete-profile-and-restart": "Home.ResetToDefault",
 }
 
 
@@ -331,7 +337,8 @@ def run():
                               wpfExcluded=excluded, relatedUnityControls=RELATED_UNITY,
                               viewModelCommands={name: routes.get(name) for name in actions},
                               unmappedViewModelCommands=gaps, unmappedCounts=gap_counts,
-                              relatedRouteBackends=backends, mountedUiRoutes=ui_routes(), xaml=markup),
+                              relatedRouteBackends=backends, mountedUiRoutes=ui_routes(),
+                              localConfirmationRoutes=LOCAL_PROMPTS, xaml=markup),
                          ensure_ascii=True, indent=2))
     else:
         for key, value in counts.items():
@@ -353,11 +360,11 @@ BASELINE = {
     "wpf_properties": 200,
     "wpf_properties_readable": 186,
     "wpf_properties_writable": 150,
-    "wpf_catalog": 319,
-    "wpf_actions": 117,
+    "wpf_catalog": 322,
+    "wpf_actions": 120,
     "viewmodel_commands": 165,
-    "viewmodel_related_routes": 155,
-    "mounted_ui_routes": 62,
+    "viewmodel_related_routes": 158,
+    "mounted_ui_routes": 65,
     "wpf_properties_with_related_native_route": 39,
     "xaml_binding_or_event_sites": 612,
     "xaml_command_bindings": 169,
