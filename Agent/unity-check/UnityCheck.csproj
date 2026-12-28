@@ -12,6 +12,10 @@
   </Target>
   <ItemGroup>
     <Compile Include="$(Scripts)/AvatarAgent/*.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/FaceContol/LIpSync/AnimMorphEasedTarget.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/FaceContol/LIpSync/ConnectedSpeech.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/FaceContol/LIpSync/VowelEnvelope.cs"/>
+    <Reference Include="Oculus.LipSync" HintPath="$(ManagedDir)/Oculus.LipSync.dll" Private="false"/>
     <Compile Include="$(Scripts)/Interprocess/IpcMessageDispatcher.cs"/>
     <Compile Include="$(Scripts)/Interprocess/MmfBasedMessageIo.cs"/>
     <Compile Include="$(Scripts)/AvatarControl/Motion/Body/BodyMotionManager.cs"/>

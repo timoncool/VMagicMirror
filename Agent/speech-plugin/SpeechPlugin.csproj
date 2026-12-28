@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>VMagicMirror.ConnectedSpeech</AssemblyName>
+    <ManagedDir>$(PlayerDir)/VMagicMirror_Data/Managed</ManagedDir>
+    <Core>$(PlayerDir)/BepInEx/core</Core>
+  </PropertyGroup>
+  <Target Name="CheckHost" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(ManagedDir)/Assembly-CSharp.dll') Or !Exists('$(Core)/BepInEx.dll')" Text="Set -p:PlayerDir=... to a 5.4.0 player copy with BepInEx 5." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="../../VMagicMirror/Assets/Baku/VMagicMirror/Scripts/AvatarControl/FaceContol/LIpSync/ConnectedSpeech.cs" Link="ConnectedSpeech.cs"/>
+    <Reference Include="BepInEx" HintPath="$(Core)/BepInEx.dll" Private="false"/>
+    <Reference Include="0Harmony" HintPath="$(Core)/0Harmony.dll" Private="false"/>
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)/Assembly-CSharp.dll" Private="false"/>
+    <Reference Include="Oculus.LipSync" HintPath="$(ManagedDir)/Oculus.LipSync.dll" Private="false"/>
+    <Reference Include="UnityEngine" HintPath="$(ManagedDir)/UnityEngine.dll" Private="false"/>
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false"/>
+  </ItemGroup>
+</Project>

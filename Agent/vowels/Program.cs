@@ -20,3 +20,37 @@ v[1]=1; Advance(60,9);Check(env[0]<.01f && env[3]<.01f);
 env.Reset();Array.Clear(v);v[11]=.015f;Advance(60,60);Check(env[1]==0);
 env.Update(null,10,0,1,.1f);Check(env[3]==0);
 Console.WriteLine("Passed: attack, FPS invariance, vowel blend, bilabial closure, silence, bounds, reset");
+
+foreach (var rate in new[] {30, 60, 120})
+{
+    var speech = new ConnectedSpeech();
+    var raw = new float[15];
+    void Run(int ticks)
+    {
+        for (int tick=0; tick<ticks; tick++)
+        {
+            speech.Update(raw, 10, .02f, 1, 1f/rate);
+            float sum=0;
+            for (int i=0;i<5;i++)
+            {
+                Check(float.IsFinite(speech[i]) && speech[i]>=0);
+                sum+=speech[i];
+            }
+            Check(sum<=1.00001f);
+        }
+    }
+    raw[10]=.98f;
+    Run(rate/2); Check(speech[0]>.99f);
+    raw[10]=.4f; raw[13]=.4f;
+    Run(rate/2); Check(speech[0]>.49f && speech[3]>.49f);
+    raw[1]=.84f;
+    Run((int)Math.Ceiling(rate*.05)); Check(speech[0]+speech[3]<.03f);
+    raw[1]=0; raw[10]=0; raw[13]=.89f;
+    Run(rate/2); Check(speech[3]>.99f);
+    raw[0]=1;
+    Run(rate/2); Check(speech[3]==0);
+    raw[0]=0; raw[12]=float.NaN;
+    Run(rate/2); speech.Reset(); Check(speech[3]==0);
+    Run(rate/2); speech.Update(null,10,0,1,.02f); Check(speech[3]==0);
+}
+Console.WriteLine("Passed: connected speech 30/60/120 Hz, blend, closure over remaining vowels, release, quiet, invalid input, reset");

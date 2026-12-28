@@ -78,6 +78,8 @@ namespace Baku.VMagicMirror
         
         private readonly VowelEnvelope _envelope = new VowelEnvelope();
         private bool _softVisemes;
+        private readonly ConnectedSpeech _connected = new ConnectedSpeech();
+        private bool _connectedSpeech;
 
         private void Start()
         {
@@ -87,6 +89,7 @@ namespace Baku.VMagicMirror
                 LogOutput.Instance.Write("同じGameObjectにOVRLipSyncContextBaseを継承したクラスが見つかりません。");
             }
             _context.Smoothing = smoothAmount;
+            _connectedSpeech = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "--avatar-speech") >= 0;
             _softVisemes = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "--soft-visemes") >= 0;
         }
 
@@ -104,6 +107,19 @@ namespace Baku.VMagicMirror
                 !(_context.GetCurrentPhonemeFrame() is OVRLipSync.Frame frame)
                 )
             {
+                if (_connectedSpeech) UpdateToClosedMouth();
+                return;
+            }
+
+            if (_connectedSpeech)
+            {
+                _connected.Update(frame.Visemes, (int)OVRLipSync.Viseme.aa, weightThreshold * 0.01f,
+                    _adjustLipSyncByVolume ? GetLipSyncFactorByVolume() : 1f, Time.deltaTime);
+                _lipSyncSource.A = _connected[0];
+                _lipSyncSource.E = _connected[1];
+                _lipSyncSource.I = _connected[2];
+                _lipSyncSource.O = _connected[3];
+                _lipSyncSource.U = _connected[4];
                 return;
             }
 
@@ -202,6 +218,7 @@ namespace Baku.VMagicMirror
         
         private void UpdateToClosedMouth()
         {
+            _connected.Reset();
             _envelope.Reset();
             foreach(var key in _keys)
             {
