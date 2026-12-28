@@ -20,25 +20,25 @@
                         Text="Copyright (c) 獏星(ばくすたー)"/>
         <TextBlock Style="{StaticResource NoteText}"
                         ToolTip="https://github.com/malaybaku/VMagicMirror">
-                <Hyperlink Click="OnClickHyperLinkToGitHub">Source (GitHub)</Hyperlink>
+                <Hyperlink Click="OnClickHyperLinkToGitHub"><Run Text="{DynamicResource About_SourceCode}"/></Hyperlink>
         </TextBlock>
 
         <Rectangle Height="20" />
 
 
         <TextBlock Style="{StaticResource NoteText}"
-                   Text="VMagicMirror uses model data by Attribution 4.0 International (CC BY 4.0)"/>
+                   Text="{DynamicResource About_Models}"/>
         <TextBlock Style="{StaticResource NoteText}" Margin="15,5"
-                   Text="Gamepad.fbx is by : Negyek"/>
+                   Text="Gamepad.fbx — Negyek"/>
         <TextBlock Margin="30,0,0,5">
-                <Hyperlink Click="OnClickHyperLinkToGamepadModelData">Source (Pull Request URL of the model)</Hyperlink>
+                <Hyperlink Click="OnClickHyperLinkToGamepadModelData"><Run Text="{DynamicResource About_GamepadSource}"/></Hyperlink>
         </TextBlock>
         <TextBlock Style="{StaticResource NoteText}" Margin="15,5"
-                   Text="CarSteering.glb is by : Caske This"/>
+                   Text="CarSteering.glb — Caske This"/>
         <TextBlock Margin="30,0,0,5">
-                <Hyperlink Click="OnClickHyperLinkToCarSteeringModelData">Source (Sketchfab URL)</Hyperlink>
+                <Hyperlink Click="OnClickHyperLinkToCarSteeringModelData"><Run Text="{DynamicResource About_SteeringSource}"/></Hyperlink>
         </TextBlock>
         <TextBlock Style="{StaticResource NoteText}"
-                   Text="In VMagicMirror, the material is adjusted for the visual consistency, and texture replacement is allowed."/>
+                   Text="{DynamicResource About_ModelMaterials}"/>
     </StackPanel>
 </UserControl>

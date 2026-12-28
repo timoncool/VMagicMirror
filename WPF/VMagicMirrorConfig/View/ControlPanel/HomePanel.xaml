@@ -156,7 +156,7 @@
 
                             <DockPanel Margin="10,0" LastChildFill="True">
 
-                                <TextBlock Text="Language"/>
+                                <TextBlock Text="{DynamicResource Guide_Title_Language}"/>
 
                                 <ComboBox x:Name="GuideLanguage"
                                           ItemsSource="{Binding AvailableLanguages}"

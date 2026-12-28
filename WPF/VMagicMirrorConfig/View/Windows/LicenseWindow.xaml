@@ -6,7 +6,7 @@
         xmlns:view="clr-namespace:Baku.VMagicMirrorConfig.View"
         xmlns:vmm="clr-namespace:Baku.VMagicMirrorConfig"
         mc:Ignorable="d"        
-        Title="About VMagicMirror" 
+        Title="{DynamicResource TitleBar_About}"
         Height="450" Width="600"
         MinHeight="450" MinWidth="500">
     <Window.Resources>
@@ -35,13 +35,13 @@
 
             <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}"
                         Margin="0,5"
-                        Text="Open Source License"
+                        Text="{DynamicResource About_OpenSource}"
                         />
 
             <TextBlock HorizontalAlignment="Center"
                         FontWeight="Bold"
                         FontSize="16"
-                        Text="URLs"/>
+                        Text="{DynamicResource About_Links}"/>
 
             <TextBlock Text="{StaticResource OpenSourceURLs}"
                         TextWrapping="Wrap"
@@ -51,7 +51,7 @@
             <TextBlock HorizontalAlignment="Center"
                         FontWeight="Bold"
                         FontSize="16"
-                        Text="License"/>
+                        Text="{DynamicResource About_License}"/>
 
             <TextBlock Text="{StaticResource OpenSourceLicenses}"
                         TextWrapping="Wrap"

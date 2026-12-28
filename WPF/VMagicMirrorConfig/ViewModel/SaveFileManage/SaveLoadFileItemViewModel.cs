@@ -37,7 +37,9 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
 
         public int Index { get; }
-        public string IndexString => Index == 0 ? "No.0 (Auto Save)" : $"No.{Index}";
+        public string IndexString => Index == 0
+            ? LocalizedString.GetString("SettingFile_AutoSave")
+            : string.Format(LocalizedString.GetString("SettingFile_Slot"), Index);
 
         /// <summary>
         /// そもそもファイルあるんだっけ、というのを取得します。
@@ -56,9 +58,17 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         /// <summary>
         /// 'VRM File: 'または'VRoid Hub: 'で始まるモデル名のメイン表記の文字列を取得します。
         /// </summary>
-        public string ModelNameWithPrefix =>
-            string.IsNullOrEmpty(ModelName) ? "VRM File : - " :
-            ModelName.Split('\t')[0];
+        public string ModelNameWithPrefix
+        {
+            get
+            {
+                const string prefix = "VRM File: ";
+                var name = string.IsNullOrEmpty(ModelName) ? prefix + "-" : ModelName.Split('\t')[0];
+                return name.StartsWith(prefix, StringComparison.Ordinal)
+                    ? string.Format(LocalizedString.GetString("SettingFile_VrmName"), name.Substring(prefix.Length))
+                    : name;
+            }
+        }
 
         /// <summary>
         /// モデルにサブ名称があればそれを取得し、なければ空文字列
@@ -77,7 +87,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         }
 
         public DateTime LastUpdatedDate { get; }
-        public string LastUpdatedDateOrDash => IsExist ? $"Date: {LastUpdatedDate:yyyy/MM/dd HH:mm}" : "Date: -";
+        public string LastUpdatedDateOrDash => string.Format(
+            LocalizedString.GetString("SettingFile_Date"), IsExist ? $"{LastUpdatedDate:yyyy/MM/dd HH:mm}" : "-");
 
         public ActionCommand SelectThisCommand { get; }
 

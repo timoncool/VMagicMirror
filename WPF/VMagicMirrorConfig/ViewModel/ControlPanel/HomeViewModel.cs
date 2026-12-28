@@ -158,8 +158,9 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             {
                 var dialog = new OpenFileDialog()
                 {
-                    Title = "Open VRM file",
-                    Filter = "VRM files (*.vrm;*.mouv)|*.vrm;*.mouv|All files (*.*)|*.*",
+                    Title = LocalizedString.GetString("FileDialog_OpenVrm"),
+                    Filter = $"{LocalizedString.GetString("FileDialog_VrmFiles")} (*.vrm;*.mouv)|*.vrm;*.mouv|" +
+                        $"{LocalizedString.GetString("FileDialog_AllFiles")} (*.*)|*.*",
                     Multiselect = false,
                 };
 
@@ -294,8 +295,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         {
             var dialog = new SaveFileDialog()
             {
-                Title = "Save VMagicMirror Setting",
-                Filter = "VMagicMirror Setting File(*.vmm)|*.vmm",
+                Title = LocalizedString.GetString("FileDialog_SaveSettings"),
+                Filter = $"{LocalizedString.GetString("Common_SettingsTitle")} (*.vmm)|*.vmm",
                 DefaultExt = ".vmm",
                 AddExtension = true,
             };
@@ -310,8 +311,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         {
             var dialog = new OpenFileDialog()
             {
-                Title = "Load VMagicMirror Setting",
-                Filter = "VMagicMirror Setting File (*.vmm)|*.vmm",
+                Title = LocalizedString.GetString("FileDialog_LoadSettings"),
+                Filter = $"{LocalizedString.GetString("Common_SettingsTitle")} (*.vmm)|*.vmm",
                 Multiselect = false,
             };
             if (dialog.ShowDialog() == true)

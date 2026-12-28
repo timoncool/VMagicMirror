@@ -11,6 +11,7 @@ namespace Baku.VMagicMirrorConfig.Test
         [TestCase("Chinese_Traditional", "繁體中文")]
         [TestCase("Korean", "한국어")]
         [TestCase("Spanish", "Español")]
+        [TestCase("Russian", "Русский")]
         public void BuiltInLanguagesKeepTheirDictionaryNamesAndShowNativeNames(string name, string displayName)
         {
             Assert.That(LanguageSelector.Instance.AvailableLanguages, Does.Contain(new LanguageOption(name, displayName)));
@@ -20,6 +21,9 @@ namespace Baku.VMagicMirrorConfig.Test
         [TestCase("en-GB", "English")]
         [TestCase("ko-KR", "Korean")]
         [TestCase("es-MX", "Spanish")]
+        [TestCase("ru", "Russian")]
+        [TestCase("ru-RU", "Russian")]
+        [TestCase("ru-KZ", "Russian")]
         [TestCase("zh-CN", "Chinese_Simplified")]
         [TestCase("zh-SG", "Chinese_Simplified")]
         [TestCase("zh-TW", "Chinese_Traditional")]
@@ -41,6 +45,7 @@ namespace Baku.VMagicMirrorConfig.Test
         [TestCase("", "Korean")]
         [TestCase("MissingDictionary", "Korean")]
         [TestCase("English", "English")]
+        [TestCase("Russian", "Russian")]
         public void ResolvesSavedLanguageBeforeWindowsDisplayLanguage(string savedLanguage, string expected)
         {
             Assert.That(LanguageSelector.Instance.ResolveStartupLanguage(savedLanguage), Is.EqualTo(expected));

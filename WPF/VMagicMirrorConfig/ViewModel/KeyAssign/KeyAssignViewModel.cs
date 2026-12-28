@@ -286,8 +286,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             const string ext = SpecialFilePath.GameInputSettingFileExt;
             var dialog = new SaveFileDialog()
             {
-                Title = "Save VMagicMirror Game Input Setting",
-                Filter = $"VMM Game Input Setting (*{ext})|*{ext}",
+                Title = LocalizedString.GetString("FileDialog_SaveGameInput"),
+                Filter = $"{LocalizedString.GetString("GameInputKeyAssign_Header")} (*{ext})|*{ext}",
                 DefaultExt = ext,
                 AddExtension = true,
             };
@@ -304,8 +304,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
             var dialog = new OpenFileDialog()
             {
-                Title = "Load VMagicMirror Game Input Setting",
-                Filter = $"VMM Game Input Setting (*{ext})|*{ext}",
+                Title = LocalizedString.GetString("FileDialog_LoadGameInput"),
+                Filter = $"{LocalizedString.GetString("GameInputKeyAssign_Header")} (*{ext})|*{ext}",
                 DefaultExt = ext,
                 Multiselect = false,
             };

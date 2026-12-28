@@ -75,7 +75,7 @@
                                   IsEnabled="{Binding EnableImageBasedHandTracking.Value}"
                                   ItemsSource="{Binding CameraNames}"
                                   SelectedItem="{Binding CameraDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
-                                  md:HintAssist.Hint="Camera"
+                                  md:HintAssist.Hint="{DynamicResource Motion_Face_CameraName}"
                                   />
                     </Grid>
 

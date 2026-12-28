@@ -21,6 +21,8 @@ namespace Baku.VMagicMirror
             {
                 case VRMPreviewLanguage.Japanese:
                     return "VRMのロード中にエラーが発生しました";
+                case VRMPreviewLanguage.Russian:
+                    return "Ошибка загрузки VRM";
                 case VRMPreviewLanguage.English:
                 default:
                     return "Error happened when loading VRM";
@@ -35,6 +37,10 @@ namespace Baku.VMagicMirror
                     return
                         "繰り返しエラーが発生し、原因が不明な場合は製作者までお問い合わせ下さい。\n" +
                         "以下のエラー詳細情報は'log.txt'ファイルにも保存されます。\n\n";
+                case VRMPreviewLanguage.Russian:
+                    return
+                        "Если ошибка повторяется и причина неясна, обратитесь к разработчику.\n" +
+                        "Подробности ошибки также записаны в файл log.txt.\n\n";
                 case VRMPreviewLanguage.English:
                 default:
                     return 

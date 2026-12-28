@@ -19,6 +19,7 @@ namespace Baku.VMagicMirrorConfig
         private const string LangNameChineseTraditional = "Chinese_Traditional";
         private const string LangNameKorean = "Korean";
         private const string LangNameSpanish = "Spanish";
+        private const string LangNameRussian = "Russian";
 
         private static readonly Dictionary<string, (string CultureTag, string DisplayName)> BuiltInLanguages = new(StringComparer.Ordinal)
         {
@@ -28,6 +29,7 @@ namespace Baku.VMagicMirrorConfig
             [LangNameChineseTraditional] = ("zh-Hant", "繁體中文"),
             [LangNameKorean] = ("ko", "한국어"),
             [LangNameSpanish] = ("es", "Español"),
+            [LangNameRussian] = ("ru", "Русский"),
         };
 
         internal static string GetDefaultLanguage(CultureInfo uiCulture)

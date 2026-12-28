@@ -70,7 +70,7 @@ namespace Baku.VMagicMirrorConfig
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to load setting file {path} : {ex.Message}");
+                MessageBox.Show($"{LocalizedString.GetString("DialogMessage_LoadSettingFileError")}{path}: {ex.Message}");
             }
         }
 

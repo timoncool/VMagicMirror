@@ -9,7 +9,7 @@
     xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
     mc:Ignorable="d"
     d:DataContext="{d:DesignInstance vm:WordToMotionItemViewModel}"
-    Title="VMagicMirror - Word To Motion" 
+    Title="{DynamicResource WordToMotion_Header}"
     Height="600" Width="750"
     MinHeight="600" MinWidth="750"
     WindowStartupLocation="CenterOwner"
@@ -162,7 +162,7 @@
                 >
             <StackPanel>
                 <TextBlock Style="{StaticResource HeaderText}"
-                           Text="アクセサリ" 
+                           Text="{DynamicResource WordToMotion_Accessory_Header}"
                            TextAlignment="Left"
                            Margin="5"
                            />
@@ -358,7 +358,7 @@
                     HorizontalAlignment="Right"
                     >
             <Button Content="OK" Click="ButtonOK_Click"/>
-            <Button Content="Cancel" Click="ButtonCancel_Click"/>
+            <Button Content="{DynamicResource Common_Cancel}" Click="ButtonCancel_Click"/>
         </StackPanel>
     </Grid>
 </metro:MetroWindow>

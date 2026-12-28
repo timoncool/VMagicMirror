@@ -240,7 +240,7 @@ namespace Baku.VMagicMirrorConfig
             {
                 CancellationToken = token,
                 AffirmativeButtonText = "OK",
-                NegativeButtonText = "Cancel",
+                NegativeButtonText = LocalizedString.GetString("Common_Cancel"),
                 AnimateShow = true,
                 AnimateHide = false,
                 DialogResultOnCancel = MessageDialogResult.Negative,

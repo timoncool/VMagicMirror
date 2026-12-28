@@ -40,6 +40,17 @@ namespace Baku.VMagicMirrorConfig.Test
         public void DictionaryKeysMatchEnglish(string name) =>
             Assert.That(ReadKeys(name), Is.EquivalentTo(ReadKeys(Prefix + "English.json")));
 
+        [Test]
+        public void RussianTextIsRegisteredInUnity()
+        {
+            using var metadata = typeof(UnityUiTextDictionaryTests).Assembly.GetManifestResourceStream("UnityAssets.Russian.json.meta");
+            using var asset = typeof(UnityUiTextDictionaryTests).Assembly.GetManifestResourceStream("UnityAssets.UiText.asset");
+            using var reader = new StreamReader(metadata);
+            var guid = reader.ReadToEnd().Split('\n').Single(line => line.StartsWith("guid: ", StringComparison.Ordinal)).Trim();
+            using var uiText = new StreamReader(asset);
+            Assert.That(uiText.ReadToEnd().Split('\n').Count(line => line.Contains(guid, StringComparison.Ordinal)), Is.EqualTo(1));
+        }
+
         private static string[] ReadKeys(string name)
         {
             using var stream = typeof(UnityUiTextDictionaryTests).Assembly.GetManifestResourceStream(name);
@@ -51,6 +62,10 @@ namespace Baku.VMagicMirrorConfig.Test
             {
                 Assert.That(entry.Value.ValueKind, Is.EqualTo(JsonValueKind.String), $"{name}: {entry.Name}");
                 Assert.That(string.IsNullOrWhiteSpace(entry.Value.GetString()), Is.False, $"{name}: {entry.Name}");
+                if (name == Prefix + "Russian.json")
+                {
+                    Assert.That(entry.Value.GetString(), Does.Match("[А-Яа-яЁё]"), entry.Name);
+                }
             }
             var keys = entries.Select(entry => entry.Name).ToArray();
             Assert.That(keys, Is.Unique, $"Duplicate key in {name}");

@@ -139,8 +139,8 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             // NOTE: タイトルやファイルのFilter設定をカスタムするように拡張してもいいかも (フィルターを書き損じると困るが…)
             var dialog = new OpenFileDialog()
             {
-                Title = $"Select File: {DisplayName.Value}",
-                Filter = "All files (*.*)|*.*",
+                Title = string.Format(LocalizedString.GetString("FileDialog_SelectFile"), DisplayName.Value),
+                Filter = $"{LocalizedString.GetString("FileDialog_AllFiles")} (*.*)|*.*",
                 Multiselect = false,
             };
 

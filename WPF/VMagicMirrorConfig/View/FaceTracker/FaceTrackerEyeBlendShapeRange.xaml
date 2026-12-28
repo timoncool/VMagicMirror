@@ -63,17 +63,17 @@
 
         <TextBlock Grid.Row="1" Grid.Column="1" Margin="10,0"
                     HorizontalAlignment="Left">
-            <Run Text="Min: " />
+            <Run Text="{DynamicResource EyeCalibration_Min}" />
             <Run Text="{Binding Min.Value, StringFormat=0}" />
         </TextBlock>
         <TextBlock Grid.Row="1" Grid.Column="1" Margin="10,0"
                     HorizontalAlignment="Center">
-            <Run Text="Value: " />
+            <Run Text="{DynamicResource EyeCalibration_Value}" />
             <Run Text="{Binding Now.Value, StringFormat=0}" />
         </TextBlock>
         <TextBlock Grid.Row="1" Grid.Column="1" Margin="10,0"
                     HorizontalAlignment="Right">
-            <Run Text="Max: " />
+            <Run Text="{DynamicResource EyeCalibration_Max}" />
             <Run Text="{Binding Max.Value, StringFormat=0}" />
         </TextBlock>
 

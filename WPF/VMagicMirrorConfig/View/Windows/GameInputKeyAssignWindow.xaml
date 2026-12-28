@@ -10,7 +10,7 @@
     xmlns:view="clr-namespace:Baku.VMagicMirrorConfig.View"
     xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
     mc:Ignorable="d"
-    Title="VMagicMirror GameInput Key Assign" 
+    Title="{DynamicResource GameInputKeyAssign_Header}"
     Height="800"
     Width="700"
     MinHeight="200" 

@@ -15,7 +15,7 @@ Requirement
 Limitations
 
 - A custom XAML file translates the settings window. When you select a custom language, the character window displays its built-in labels in English.
-- The character window has built-in translations for Japanese, English, Simplified Chinese, Traditional Chinese, Korean, and Spanish. These cover the free layout controls, VRM loading confirmation dialogs, and VRoid Hub UI. Model names and author names are displayed as supplied by the model.
+- The character window has built-in translations for Japanese, English, Simplified Chinese, Traditional Chinese, Korean, Spanish, and Russian. These cover the free layout controls, VRM loading confirmation dialogs, and VRoid Hub UI. Model names and author names are displayed as supplied by the model.
 
 
 ## How to create and test Localization
@@ -26,7 +26,7 @@ With VMagicMirror v1.6.2 or later, you can try localization by following steps.
 - Copy latest version's English localization file from [here](https://raw.githubusercontent.com/malaybaku/VMagicMirror/master/WPF/VMagicMirrorConfig/Resources/English.xaml) (right-click and select 'Save Link as...').
 - Change file name to the language, e.g. "German.xaml". This file name will be displayed on the app.
 - Put the file to `ConfigApp/Localization` folder.
-- Use a name distinct from the built-in languages (`Japanese`, `English`, `Chinese_Simplified`, `Chinese_Traditional`, `Korean`, and `Spanish`). The app uses the built-in dictionary when names match.
+- Use a name distinct from the built-in languages (`Japanese`, `English`, `Chinese_Simplified`, `Chinese_Traditional`, `Korean`, `Spanish`, and `Russian`). The app uses the built-in dictionary when names match.
 - Edit the file. See detail in next section.
 - Start VMagicMirror.
 

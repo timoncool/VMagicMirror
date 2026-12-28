@@ -27,9 +27,13 @@ namespace Baku.VMagicMirror.ExternalTracker.iFacialMocap
 
         private string LoadLowerOrUpperNotCapturedMessage()
         {
-            if (_language.Language == "Japanese")
+            if (_language.Language == VRMPreviewLanguage.Japanese)
             {
                 return "表情キャプチャのうち下半分(Lower)または上半分(Upper)が無効になっています。iFacialMocapアプリの設定で、これらの表情キャプチャを有効にして下さい。";
+            }
+            else if (_language.Language == VRMPreviewLanguage.Russian)
+            {
+                return "Похоже, отключён захват мимики нижней (Lower) или верхней (Upper) части лица. Включите оба параметра в приложении iFacialMocap.";
             }
             else
             {

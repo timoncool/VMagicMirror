@@ -88,7 +88,7 @@
                                 x:Name="GuideCamera"
                                 ItemsSource="{Binding WebCameraNames}"
                                 SelectedItem="{Binding WebCameraDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
-                                md:HintAssist.Hint="Camera"
+                                md:HintAssist.Hint="{DynamicResource Motion_Face_CameraName}"
                                 />
 
                         <CheckBox Grid.Row="1" Grid.Column="0"
@@ -423,7 +423,7 @@
                             <Button Padding="0" Margin="8"
                                     Width="100"
                                     HorizontalAlignment="Stretch"
-                                    Content="Connect" 
+                                    Content="{DynamicResource ExTracker_Connect}"
                                     Command="{Binding RefreshIFacialMocapTargetCommand}" />
                         </StackPanel>
                         <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" 

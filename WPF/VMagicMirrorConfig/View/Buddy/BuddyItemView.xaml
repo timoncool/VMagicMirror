@@ -427,24 +427,24 @@
                                 <Setter Property="Height" Value="16" />
                             </Style>
                         </StackPanel.Resources>
-                        <TextBlock Text="Log" Margin="0,0,8,0"/>
+                        <TextBlock Text="{DynamicResource Buddy_Log_Header}" Margin="0,0,8,0"/>
                         <Button 
                             Command="{Binding CopyLogMessageCommand}"
-                            ToolTip="Copy"
+                            ToolTip="{DynamicResource Buddy_Log_FatalError_Copy}"
                             >
                             <md:PackIcon Kind="ContentCopy" />
                         </Button>
 
                         <Button
                             Command="{Binding OpenLogFileCommand}"
-                            ToolTip="Open Log File"
+                            ToolTip="{DynamicResource Buddy_DeveloperMode_OpenLogFile}"
                             >
                             <md:PackIcon Kind="FileOutline" />
                         </Button>
 
                         <Button
                             Command="{Binding ClearLogCommand}"
-                            ToolTip="Clear Log"
+                            ToolTip="{DynamicResource Buddy_Log_Clear}"
                             >
                             <md:PackIcon Kind="DeleteOutline" />
                         </Button>

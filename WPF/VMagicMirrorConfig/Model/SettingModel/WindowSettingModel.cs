@@ -220,8 +220,8 @@ namespace Baku.VMagicMirrorConfig
             //NOTE: 画像形式を絞らないと辛いのでAll Filesとかは無しです。
             var dialog = new OpenFileDialog()
             {
-                Title = "Select Background Image",
-                Filter = "Image files (*.png;*.jpg)|*.png;*.jpg",
+                Title = LocalizedString.GetString("FileDialog_SelectBackground"),
+                Filter = $"{LocalizedString.GetString("FileDialog_ImageFiles")} (*.png;*.jpg)|*.png;*.jpg",
                 Multiselect = false,
             };
 

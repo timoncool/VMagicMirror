@@ -10,7 +10,7 @@
     xmlns:view="clr-namespace:Baku.VMagicMirrorConfig.View"
     xmlns:vm="clr-namespace:Baku.VMagicMirrorConfig.ViewModel"
     mc:Ignorable="d"
-    Title="Blink Tracking Settings" 
+    Title="{DynamicResource EyeCalibration_Header}"
     Height="600"
     Width="500"
     MinHeight="200" 

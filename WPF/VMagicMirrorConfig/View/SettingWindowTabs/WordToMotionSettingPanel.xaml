@@ -68,7 +68,7 @@
                                               Margin="5,0"
                                               ItemsSource="{Binding Devices}"
                                               SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
-                                              md:HintAssist.Hint="Device"
+                                              md:HintAssist.Hint="{DynamicResource Common_Device}"
                                               >
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate DataType="{x:Type vm:WordToMotionDeviceItemViewModel}">

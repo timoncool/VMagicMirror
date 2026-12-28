@@ -65,7 +65,7 @@
                                     Margin="5,0,5,5"
                                     ItemsSource="{Binding BodyMotionAvailableModes}"
                                     SelectedItem="{Binding BodyMotionMode, Mode=TwoWay}"
-                                    md:HintAssist.Hint="Select..."
+                                    md:HintAssist.Hint="{DynamicResource Common_Select}"
                                     >
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>

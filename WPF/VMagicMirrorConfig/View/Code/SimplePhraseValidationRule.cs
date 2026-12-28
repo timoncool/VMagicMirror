@@ -21,12 +21,12 @@ namespace Baku.VMagicMirrorConfig.View
         {
             if (!(value is string s))
             {
-                return new ValidationResult(false, "The input is not a text");
+                return new ValidationResult(false, LocalizedString.GetString("WordToMotion_TextRequired"));
             }
 
             if (Regex.IsMatch(s, "[^0-9a-zA-Z\\s]"))
             {
-                return new ValidationResult(false, "Please input only alphabets, numbers, or space (a-z, A-Z, 0-9, \" \")");
+                return new ValidationResult(false, LocalizedString.GetString("WordToMotion_InvalidWord"));
             }
 
             return ValidationResult.ValidResult;

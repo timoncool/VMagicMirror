@@ -3,6 +3,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Windows;
 using System.Xml.Linq;
 using NUnit.Framework;
 
@@ -53,12 +56,54 @@ namespace Baku.VMagicMirrorConfig.Test
             }
         }
 
-        private static string[] ReadKeys(string dictionaryName)
+        [Test]
+        [Apartment(ApartmentState.STA)]
+        public void RussianResourcesLoadFromTheCompiledApplication()
+        {
+            var source = new Uri("/VMagicMirrorConfig;component/Resources/Russian.xaml", UriKind.Relative);
+            var russian = (ResourceDictionary)Application.LoadComponent(source);
+            Assert.That(russian["TopBar_Home"], Is.EqualTo("Главная"));
+            Assert.That(russian.Count, Is.EqualTo(ReadKeys(EnglishDictionary).Length));
+        }
+
+        [Test]
+        public void RussianStringsPreserveFormattingAndDocumentationLinks()
+        {
+            var english = ReadEntries(EnglishDictionary).ToDictionary(e => (string)e.Attribute(KeyAttribute)!);
+            var russian = ReadEntries(DictionaryPrefix + "Russian.xaml");
+            using (Assert.EnterMultipleScope())
+            {
+                foreach (var entry in russian)
+                {
+                    var key = (string)entry.Attribute(KeyAttribute)!;
+                    var source = english[key].Value;
+                    var text = entry.Value;
+                    Assert.That(string.IsNullOrWhiteSpace(text), Is.False, key);
+                    Assert.That(text, Does.Not.Contain("\uFFFD"), key);
+                    Assert.That(text.Count(c => c == '\n'), Is.EqualTo(source.Count(c => c == '\n')), key);
+                    Assert.That(FormatItems(text), Is.EquivalentTo(FormatItems(source)), key);
+                    if (key.StartsWith("URL_", StringComparison.Ordinal))
+                    {
+                        Assert.That(text, Is.EqualTo(source), key);
+                    }
+                }
+            }
+        }
+
+        private static IEnumerable<string> FormatItems(string text) =>
+            Regex.Matches(text, @"\{[^{}]+\}").Select(item => item.Value);
+
+        private static IEnumerable<XElement> ReadEntries(string dictionaryName)
         {
             using var stream = typeof(LocalizationDictionaryTests).Assembly.GetManifestResourceStream(dictionaryName);
             Assert.That(stream, Is.Not.Null, $"Missing embedded dictionary: {dictionaryName}");
 
-            var keys = XDocument.Load(stream!).Root!.Elements()
+            return XDocument.Load(stream!).Root!.Elements();
+        }
+
+        private static string[] ReadKeys(string dictionaryName)
+        {
+            var keys = ReadEntries(dictionaryName)
                 .Select(element => (string?)element.Attribute(KeyAttribute))
                 .ToArray();
             Assert.That(keys, Is.Not.Empty, $"No resource entries in {dictionaryName}");

@@ -177,7 +177,7 @@
                                         IsEnabled="{Binding EnableLipSync.Value}"
                                         ItemsSource="{Binding MicrophoneNames}"
                                         SelectedItem="{Binding LipSyncMicrophoneDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
-                                        md:HintAssist.Hint="Microphone"
+                                        md:HintAssist.Hint="{DynamicResource Motion_Mouth_MicrophoneName}"
                                         />
 
                             <Grid Grid.Row="1" Grid.Column="0"
@@ -275,7 +275,7 @@
                                         IsEnabled="{Binding EnableFaceTracking.Value}"
                                         ItemsSource="{Binding CameraNames}"
                                         SelectedItem="{Binding CameraDeviceName.Value, Converter={StaticResource WhiteSpaceStringToNullConverter}}"
-                                        md:HintAssist.Hint="Camera"
+                                        md:HintAssist.Hint="{DynamicResource Motion_Face_CameraName}"
                                         />
                         </Grid>
 
@@ -374,7 +374,7 @@
                                     Margin="5,0,5,5"
                                     ItemsSource="{Binding BodyMotionAvailableModes}"
                                     SelectedItem="{Binding BodyMotionMode, Mode=TwoWay}"
-                                    md:HintAssist.Hint="Select..."
+                                    md:HintAssist.Hint="{DynamicResource Common_Select}"
                                     >
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -544,7 +544,7 @@
                                         Margin="5,0"
                                         ItemsSource="{Binding TypingEffectSelections}"
                                         SelectedItem="{Binding TypingEffectItem}"
-                                        md:HintAssist.Hint="Effect"
+                                        md:HintAssist.Hint="{DynamicResource Common_Effect}"
                                         >
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
@@ -776,7 +776,7 @@
                                     Margin="5,0,5,5"
                                     ItemsSource="{Binding Devices}"
                                     SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
-                                    md:HintAssist.Hint="Device"
+                                    md:HintAssist.Hint="{DynamicResource Common_Device}"
                                     >
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>

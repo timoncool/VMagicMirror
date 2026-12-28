@@ -1,0 +1,1141 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xml:space="preserve"
+                    >
+    <!-- Common -->
+    <sys:String x:Key="Common_Cancel">Отмена</sys:String>
+    <sys:String x:Key="Common_Close">Закрыть</sys:String>
+    <sys:String x:Key="Common_SeeMore">Подробнее…</sys:String>
+    <sys:String x:Key="Common_GetFullEdition">Получить полную версию</sys:String>
+
+    <!-- Window Title Bar -->
+    <sys:String x:Key="TitleBar_Help">Справка</sys:String>
+    <sys:String x:Key="TitleBar_Visit_OfficialPage">Сайт</sys:String>
+    <sys:String x:Key="TitleBar_Visit_DownloadPage_Standard">Скачать стандартную версию</sys:String>
+    <sys:String x:Key="TitleBar_Visit_DownloadPage_Full">Скачать полную версию</sys:String>
+    <sys:String x:Key="TitleBar_Visit_Fanbox">Fanbox</sys:String>
+    <sys:String x:Key="TitleBar_Check_Update">Проверить обновления</sys:String>
+    <sys:String x:Key="TitleBar_About">О VMagicMirror</sys:String>
+
+    <!-- Top Tab -->
+    <sys:String x:Key="TopBar_Home">Главная</sys:String>
+    <sys:String x:Key="TopBar_Streaming">Стрим</sys:String>
+    <sys:String x:Key="TopBar_FaceTracker">Трекинг лица</sys:String>
+    <sys:String x:Key="TopBar_VMCP">Протокол VMC</sys:String>
+    <sys:String x:Key="TopBar_Accessory">Аксессуары</sys:String>
+    <sys:String x:Key="TopBar_Buddy">Спутники</sys:String>
+    <sys:String x:Key="TopBar_HandTrack">Руки</sys:String>
+
+    <!-- Top Tab In Setting -->
+    <sys:String x:Key="TopBar_Setting_Window">Окно</sys:String>
+    <sys:String x:Key="TopBar_Setting_FaceMotion">Лицо</sys:String>
+    <sys:String x:Key="TopBar_Setting_Motion">Движения</sys:String>
+    <sys:String x:Key="TopBar_Setting_Layout">Сцена</sys:String>
+    <sys:String x:Key="TopBar_Setting_Devices">Устройства</sys:String>
+    <sys:String x:Key="TopBar_Setting_Effects">Эффекты</sys:String>
+    <sys:String x:Key="TopBar_Setting_HotKey">Клавиши</sys:String>
+    <sys:String x:Key="TopBar_Setting_VMCP">VMCP</sys:String>
+    <sys:String x:Key="TopBar_Setting_FileIo">Файлы</sys:String>
+
+    <!-- Home -->
+    <sys:String x:Key="Home_LoadVrm">Загрузка аватара</sys:String>
+    <sys:String x:Key="Home_LoadVrmFromFile">Открыть файл на ПК</sys:String>
+    <sys:String x:Key="Home_LoadVrm_Or">или</sys:String>
+    <sys:String x:Key="Home_ConnectToVRoidHub">Выбрать на VRoid Hub</sys:String>
+    <sys:String x:Key="Home_OpenVRoidHub">Открыть VRoid Hub в браузере</sys:String>
+    <sys:String x:Key="Home_VrmDragDropInstruction">Перетащите сюда файл VRM</sys:String>
+
+    <sys:String x:Key="Home_ChooseEmbeddedAvatar">Выбрать встроенный аватар</sys:String>
+    <sys:String x:Key="Home_EmbeddedAvatar_Instruction" xml:space="preserve">Загрузите один из аватаров из комплекта VMagicMirror.
+Они доступны и без интернета.</sys:String>
+    <sys:String x:Key="Home_AvatarSource">Страница модели</sys:String>
+    <sys:String x:Key="Home_LoadVrmOnNextStartup">Загружать этот аватар при запуске</sys:String>
+    <sys:String x:Key="Home_AutoAdjust">Под размер аватара</sys:String>
+
+    <sys:String x:Key="Home_Manual_Header">Руководство</sys:String>
+    <sys:String x:Key="Home_Manual_Open">Открыть руководство</sys:String>
+
+    <sys:String x:Key="Home_SettingFileIo">Настройки</sys:String>
+    <sys:String x:Key="Home_OpenSetting">Открыть окно настроек</sys:String>
+
+    <sys:String x:Key="Home_SettingManagement">Файлы настроек</sys:String>
+    <sys:String x:Key="Home_Reset">Сбросить настройки</sys:String>
+    <sys:String x:Key="Home_LoadPrevSetting">Импорт из прошлой версии</sys:String>
+
+    <sys:String x:Key="Home_OtherSettings_Header">Другие настройки</sys:String>
+    <sys:String x:Key="Home_TranslationNotice">В переводе возможны неточности. При необходимости переключитесь на английский, чтобы уточнить формулировку.</sys:String>
+    <sys:String x:Key="Home_ActivateOnStartupHeader">Запускать с Windows</sys:String>
+    <sys:String x:Key="Home_MinimizeOnLaunch">Сворачивать при запуске</sys:String>
+
+    <!-- Streaming -->
+    <sys:String x:Key="Streaming_Window">Окно</sys:String>
+    <sys:String x:Key="Streaming_Face">Лицо</sys:String>
+    <sys:String x:Key="Streaming_Motion">Движения</sys:String>
+    <sys:String x:Key="Streaming_WordToMotion">Движения по команде</sys:String>
+    <sys:String x:Key="Streaming_View">Вид</sys:String>
+
+    <sys:String x:Key="Streaming_DeviceLayout">Расстановка устройств</sys:String>
+    <sys:String x:Key="Streaming_DeviceLayout_Reset">Сбросить</sys:String>
+
+    <sys:String x:Key="Streaming_Screenshot">Снимок экрана</sys:String>
+    <sys:String x:Key="Streaming_Screenshot_OpenSaveFolder">Папка снимков…</sys:String>
+
+    <sys:String x:Key="Streaming_Visibility_OutlineWillNotWorkWarning">Обводка недоступна: отключён параметр «Прозрачное окно».</sys:String>
+    <sys:String x:Key="Streaming_WordToMotion_GameInputActiveWarning">Геймпад уже используется для управления в игре!</sys:String>
+
+    <!-- Face Tracker -->
+    <sys:String x:Key="FaceTracker_Title">Трекинг лица</sys:String>
+    <sys:String x:Key="FaceTracker_SelectType">Источник трекинга: </sys:String>
+    <sys:String x:Key="FaceTracker_SelectType_WebCam">Веб-камера</sys:String>
+    <sys:String x:Key="FaceTracker_SelectType_ExTracker">Внешний трекер</sys:String>
+
+    <sys:String x:Key="FaceTracker_EnableWebCamera">Включить веб-камеру</sys:String>
+    <sys:String x:Key="FaceTracker_EnablePerfectSync">Использовать Perfect Sync</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Title">Веб-камера</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Instruction">Веб-камера отслеживает движения лица.</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_EnableExpressionTracking">Отслеживать мимику по камере</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_ExpressionTrackingDisabledBySingleTaskMode">Для трекинга рук включена защита от сбоев. Чтобы программа работала стабильно, трекинг мимики временно отключён.</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_ApplyBlink">Отслеживать моргание по камере</sys:String>
+    <sys:String x:Key="FaceTracker_HighPowerWebCamera_UseImageBasedLipSync">Синхронизировать губы по камере</sys:String>
+    <sys:String x:Key="FaceTracker_EnableMicrophone">Включить микрофон</sys:String>
+    <sys:String x:Key="FaceTracker_LipSyncMicrophoneName">Микрофон для синхронизации губ</sys:String>
+    <sys:String x:Key="FaceTracker_HighPowerWebCamera_OpenEyeCalibrationWindow">Настроить трекинг моргания</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_Detail">Подробности</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamera_QuickMotion">Ускорить отклик на движения</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode">Смотреть на курсор</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_Always">Всегда</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_CameraOffOnly">Только при выключенной камере</sys:String>
+    <sys:String x:Key="FaceTracker_WebCamMouseLookAtMode_Never">Никогда</sys:String>
+
+    <!-- Ex.Tracker -->
+    <sys:String x:Key="ExTracker_Title">Внешний трекер</sys:String>
+    <sys:String x:Key="ExTracker_Instruction" xml:space="preserve">Для трекинга лица можно использовать внешнее приложение.
+
+• Точный трекинг при низкой нагрузке на ПК.
+• Лучший вариант для аватаров с поддержкой Perfect Sync.</sys:String>
+    <sys:String x:Key="ExTracker_Enable">Включить внешний трекер</sys:String>
+    <sys:String x:Key="ExTracker_Enable_ImageLipSync">Синхронизировать губы по данным трекера</sys:String>
+
+    <sys:String x:Key="ExTracker_Enable_PerfectSync">Использовать Perfect Sync</sys:String>
+    <sys:String x:Key="PerfectSync_IgnoreCase">Не учитывать регистр в названиях выражений Perfect Sync</sys:String>
+    <sys:String x:Key="Motion_Face_PerfectSync">Perfect Sync</sys:String>
+    <sys:String x:Key="PerfectSync_UseMeshBlendShapes">Брать недостающие выражения Perfect Sync из блендшейпов меша</sys:String>
+    <sys:String x:Key="ExTracker_PerfectSync_UseVRoidDefault">Стандартные настройки VRoid (только для моделей VRoid)</sys:String>
+    <sys:String x:Key="ExTracker_HowTo_PerfectSync">Что такое Perfect Sync? (открыть сайт)</sys:String>
+    <sys:String x:Key="ExTracker_PerfectSync_MissingBlendShape_Header">Нет поддержки Perfect Sync (нажмите для подробностей)</sys:String>
+
+    <sys:String x:Key="ExTracker_Calibrate">Калибровать положение лица</sys:String>
+
+    <sys:String x:Key="ExTracker_SourceSelect">Подключение к приложению</sys:String>
+    <sys:String x:Key="ExTracker_SourceSelect_Instruction">Выберите приложение. Пока доступно только для iOS.</sys:String>
+
+    <sys:String x:Key="ExTracker_Source_None">Нет</sys:String>
+    <sys:String x:Key="ExTracker_Source_iFacialMocap">iFacialMocap</sys:String>
+    <sys:String x:Key="ExTracker_iFM_IpHint">IP-адрес iPhone…</sys:String>
+    <sys:String x:Key="ExTracker_iFM_IpFixed">или укажите в приложении IP-адрес ПК: </sys:String>
+    <sys:String x:Key="ExTracker_iFM_RefreshIpAddress">Проверить IP-адрес ПК</sys:String>
+    <sys:String x:Key="ExTracker_Source_HowToCollaborate">Как подключиться (открыть сайт)</sys:String>
+
+    <sys:String x:Key="ExTracker_iFM_HasTrouble_Header">Проверьте настройки подключённого приложения</sys:String>
+    <sys:String x:Key="ExTracker_iFM_HasTrouble_OpenUrl">Устранение неполадок (открыть сайт)</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch">Смена выражения лица</sys:String>
+
+    <sys:String x:Key="FaceSwitch_Notice_WebCamLowPower" xml:space="preserve">Если трекинг мимики отключён, менять выражение лица можно только:
+
+• при потере трекинга;
+• по данным о мимике, полученным по протоколу VMC.</sys:String>
+
+    <sys:String x:Key="FaceSwitch_Notice_WebCamHighPower">Камера не распознаёт выражения «Надутые щёки» и «Высунутый язык».</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch_Instruction" xml:space="preserve">Повторите выражение лица, чтобы включить выбранный блендшейп.
+«Синхр. губ» сохраняет движение губ в такт речи.
+
+Можно задать выражение и на случай потери трекинга лица.</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_ShowAccessoryOption">Показать настройки аксессуаров</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_AccessoryLabel">Аксессуар:</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_KeepLipSync">Синхр. губ</sys:String>
+
+    <!-- ExTracker FaceSwitch Trigger -->
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_mouthSmile">Улыбка</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_eyeSquint">Прищур</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_eyeWide">Глаза широко открыты</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_browUp">Поднятые брови</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_browDown">Опущенные брови</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_tongueOut">Высунутый язык</sys:String>
+    <sys:String x:Key="ExTracker_FaceSwitch_Trigger_cheekPuff">Надутые щёки</sys:String>
+
+    <sys:String x:Key="ExTracker_FaceSwitch_SpecialTrigger_TrackingLost">Потеря трекинга</sys:String>
+
+    <!-- Face Tracker Eye Calibration -->
+    <sys:String x:Key="EyeCalibration_Header">Трекинг моргания</sys:String>
+    <sys:String x:Key="EyeCalibration_Instruction" xml:space="preserve">Здесь можно настроить отслеживание моргания.
+Настройки действуют, если включён параметр «Отслеживать мимику по камере».
+
+• Если вы передвинули камеру или сменили очки, настройку может понадобиться повторить.
+• Чтобы настроить движения глаз аватара, откройте вкладку «Лицо» в окне настроек.</sys:String>
+
+    <sys:String x:Key="EyeCalibration_Settings">Настройки</sys:String>
+    <sys:String x:Key="EyeCalibration_EyeOpenBlinkValue">Степень смыкания век при открытых глазах (%)</sys:String>
+    <sys:String x:Key="EyeCalibration_EyeCloseBlinkValue">Степень смыкания век при закрытых глазах (%)</sys:String>
+    <sys:String x:Key="EyeCalibration_ApplySameValueBothEye">Усреднять значения для обоих глаз</sys:String>
+    <sys:String x:Key="EyeCalibration_ApplyToPerfectSync">Применять поправку и в режиме Perfect Sync</sys:String>
+    <sys:String x:Key="EyeCalibration_ShowPreview">Показывать степень смыкания век</sys:String>
+    <sys:String x:Key="EyeCalibration_ResetPreviewValue">Сбросить показания</sys:String>
+    <sys:String x:Key="EyeCalibration_LeftEyeLabel">Левый глаз</sys:String>
+    <sys:String x:Key="EyeCalibration_RightEyeLabel">Правый глаз</sys:String>
+    <sys:String x:Key="EyeCalibration_SeeMore">Подробнее…</sys:String>
+
+    <!-- VMCP -->
+    <sys:String x:Key="VMCP_Header">Протокол VMC</sys:String>
+    <sys:String x:Key="VMCP_Instruction" xml:space="preserve">По протоколу VMC (VMCP) можно обмениваться данными с другими приложениями.
+Поддерживаются следующие данные:
+
+Приём:
+  • Поза верхней части тела
+  • Положение кистей и пальцев
+  • Поза нижней части тела
+  • Мимика (блендшейпы)
+
+Передача:
+  • Поза всего тела
+  • Мимика (блендшейпы)
+</sys:String>
+    <sys:String x:Key="VMCP_Enable">Включить приём по протоколу VMC</sys:String>
+    <sys:String x:Key="VMCP_ReceiveSetting_Header">Настройки приёма</sys:String>
+    <sys:String x:Key="VMCP_AdvancedSetting_Header">Дополнительные настройки</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_AppName">Приложение</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_AppName_Placeholder">Приложение</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_Connected">Статус</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_PortNumber">Порт</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_UpperBodyPose" xml:space="preserve">Верх
+тела</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_HandPose">Кисти</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_LowerBodyPose">Ноги</sys:String>
+    <sys:String x:Key="VMCP_GridLabel_Facial">Лицо</sys:String>
+    <sys:String x:Key="VMCP_Notice_Priority">* Чем выше источник в списке, тем выше его приоритет.</sys:String>
+    <sys:String x:Key="VMCP_PortInputError">* Укажите номер порта от 0 до 65535.</sys:String>
+    <sys:String x:Key="VMCP_ShouldApply">* Есть неприменённые изменения.</sys:String>
+    <sys:String x:Key="VMCP_Apply">Применить</sys:String>
+    <sys:String x:Key="VMCP_Revert">Отменить</sys:String>
+    <sys:String x:Key="VMCP_EnableReceiveLerp">Сглаживать движения при приёме</sys:String>
+    <sys:String x:Key="VMCP_EnableUpperBodyAdditionalMove">Совмещать полученную позу с движениями головы по трекингу лица</sys:String>
+
+    <sys:String x:Key="VMCP_Send_Header">Настройки передачи</sys:String>
+    <sys:String x:Key="VMCP_Send_Enable">Включить передачу по протоколу VMC</sys:String>
+    <sys:String x:Key="VMCP_Send_DestAddress">Адрес получателя</sys:String>
+    <sys:String x:Key="VMCP_Send_DestPort">Порт получателя</sys:String>
+    <sys:String x:Key="VMCP_Send_SendBone">Передавать положение костей</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFingerBone">Передавать положение костей пальцев</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacial">Передавать блендшейпы</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacialNonStandard">Передавать и нестандартные блендшейпы</sys:String>
+    <sys:String x:Key="VMCP_Send_SendFacialVrm0">Имена блендшейпов VRM 0.x для программ без VRM 1.0</sys:String>
+    <sys:String x:Key="VMCP_Send_Prefer30fps">Передавать не более 30 раз в секунду</sys:String>
+    <sys:String x:Key="VMCP_Send_EditionLimitationNote" xml:space="preserve">В стандартной версии при передаче по протоколу VMC отображается визуальный эффект.
+Данные те же, что в полной версии, но в режиме игрового ввода движения не передаются.
+В полной версии эффект можно отключить.</sys:String>
+    <sys:String x:Key="VMCP_Send_ShowEffectDuringEnabled">Показывать эффект</sys:String>
+    <sys:String x:Key="VMCP_Send_IpAddressError">* Проверьте формат IP-адреса.</sys:String>
+    <sys:String x:Key="VMCP_Send_PortInputError">* Укажите номер порта от 0 до 65535.</sys:String>
+
+    <!-- HandTracking -->
+    <sys:String x:Key="HandTracking_Header">Трекинг рук</sys:String>
+    <sys:String x:Key="HandTracking_Instruction" xml:space="preserve">Для трекинга рук нужна веб-камера.
+Если по камере отслеживается лицо, она же отслеживает руки.</sys:String>
+    <sys:String x:Key="HandTracking_EditionLimitationNote" xml:space="preserve">* В стандартной версии трекинг рук сопровождается эффектом.
+В полной версии его можно отключить.</sys:String>
+    <sys:String x:Key="HandTracking_Enable">Включить трекинг рук</sys:String>
+    <sys:String x:Key="HandTracking_ShowEffectDuringTracking">Показывать эффект при трекинге рук</sys:String>
+    <sys:String x:Key="HandTracking_EnableElbowTracking">Отслеживать локти (экспериментально) </sys:String>
+    <sys:String x:Key="HandTracking_AlwaysUseSingleMediaPipeTask">Защита от сбоев</sys:String>
+    <sys:String x:Key="HandTracking_AlwaysUseSingleMediaPipeTask_Description" xml:space="preserve">Этот режим меняет способ одновременного трекинга лица и рук по веб-камере.
+Включите его, если при таком трекинге программа аварийно завершается.
+В этом режиме трекинг мимики временно отключён.</sys:String>
+    <sys:String x:Key="HandTracking_DisableHorizontalFlip">Отключить зеркальное отражение</sys:String>
+    <sys:String x:Key="HandTracking_MotionScale">Размах движений (%)</sys:String>
+    <sys:String x:Key="HandTracking_OffsetX">Смещение рук по горизонтали (см)</sys:String>
+    <sys:String x:Key="HandTracking_OffsetY">Смещение рук по вертикали (см)</sys:String>
+    <sys:String x:Key="HandTracking_HeadPoseAdjustFactor">Следование рук за головой (%)</sys:String>
+
+    <sys:String x:Key="HandTracking_ShowAreaChecker">Показать результат распознавания (без видео с камеры)</sys:String>
+
+    <sys:String x:Key="HandTracking_DetectionResult">Распознавание рук:</sys:String>
+    <sys:String x:Key="HandTracking_NotDetected">Руки не видны. Поднимите их по обе стороны лица.</sys:String>
+    <sys:String x:Key="HandTracking_DetectionResult_Notice" xml:space="preserve">Советы:
+• Для устойчивого трекинга держите кисть целиком в кадре.
+• Не закрывайте лицо руками.
+• Одну руку камера отслеживает стабильнее, чем обе сразу.</sys:String>
+
+    <!-- Accessory Panel -->
+    <sys:String x:Key="Accessory_Header">Аксессуары</sys:String>
+    <sys:String x:Key="Accessory_Instruction" xml:space="preserve">Аксессуары загружаются из папки «Accessory».
+Можно использовать изображения PNG и 3D-модели GLB или glTF.</sys:String>
+    <sys:String x:Key="Accessory_OpenFolder">Открыть папку</sys:String>
+    <sys:String x:Key="Accessory_ReloadFiles">Обновить</sys:String>
+    <sys:String x:Key="Accessory_SeeMore">Подробнее…</sys:String>
+
+    <sys:String x:Key="Accessory_Item_FileName">Файл:</sys:String>
+    <sys:String x:Key="Accessory_Item_DisplayName">Имя на экране</sys:String>
+    <sys:String x:Key="Accessory_Item_AttachTarget">Привязать к</sys:String>
+    <sys:String x:Key="Accessory_Item_BillboardMode">На переднем плане в 2D (только изображения)</sys:String>
+    <sys:String x:Key="Accessory_Item_UseAsBlinkEffect">Эффект моргания (только серия PNG)</sys:String>
+    <sys:String x:Key="Accessory_Item_BillboardMode_Warning" xml:space="preserve">* 2D-аксессуар на переднем плане нельзя привязать к миру (World).
+Отключите передний план или выберите другую привязку.</sys:String>
+    <sys:String x:Key="Accessory_Item_Position">Положение</sys:String>
+    <sys:String x:Key="Accessory_Item_Rotation">Поворот</sys:String>
+    <sys:String x:Key="Accessory_Item_Scale">Масштаб</sys:String>
+    <sys:String x:Key="Accessory_Item_Fps">Кадров/с (для серии PNG)</sys:String>
+    <sys:String x:Key="Accessory_Item_MaxTextureSize">Макс. размер изображения</sys:String>
+    <sys:String x:Key="Accessory_Item_MaxTextureSize_Unlimited">Без ограничений</sys:String>
+
+    <!-- Buddy -->
+    <sys:String x:Key="Buddy_Header">Спутники</sys:String>
+    <sys:String x:Key="Buddy_Instruction">Поместите файлы и скрипты спутника в папку «Buddy».</sys:String>
+    <sys:String x:Key="Buddy_EditionLimitation" xml:space="preserve">* В стандартной версии при включении API взаимодействия отображается визуальный эффект.
+В полной версии его можно отключить.</sys:String>
+    <sys:String x:Key="Buddy_SyncShadowToMainAvatar">Показывать тени спутников вместе с тенью аватара</sys:String>
+    <sys:String x:Key="Buddy_OpenFolder">Открыть папку</sys:String>
+    <sys:String x:Key="Buddy_ReloadAll">Обновить всё</sys:String>
+
+    <sys:String x:Key="Buddy_Item_Reload">Обновить</sys:String>
+    <sys:String x:Key="Buddy_Item_FolderName">Папка: </sys:String>
+    <sys:String x:Key="Buddy_Item_ResetProperties">Сбросить настройки</sys:String>
+
+    <sys:String x:Key="Buddy_Log_FatalError">Критическая ошибка:</sys:String>
+    <sys:String x:Key="Buddy_Log_FatalError_Copy">Копировать текст</sys:String>
+    <sys:String x:Key="Buddy_Log_FatalError_Ignore">Игнорировать</sys:String>
+
+    <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">Использовать API взаимодействия (в стандартной версии появится эффект)</sys:String>
+    <sys:String x:Key="Buddy_InteractionApiEnabled_FullEdition">Использовать API взаимодействия (рекомендуется)</sys:String>
+
+    <sys:String x:Key="Buddy_DeveloperMode">Режим разработчика</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_Enabled">Режим разработчика включён</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_Instruction" xml:space="preserve">Если запустить спутника в режиме разработчика,
+в журнал попадут более подробные сведения.
+
+* Если записей слишком много, часть из них может не отображаться в окне.
+В этом случае откройте файл журнала спутника.
+</sys:String>
+
+    <sys:String x:Key="Buddy_Item_DeveloperModeUnapplied_Instruction" xml:space="preserve">Спутник запущен до включения режима разработчика. Журнал неполон.
+Для подробного журнала выключите и снова включите спутника.</sys:String>
+
+    <sys:String x:Key="Buddy_DeveloperMode_SeeMore">Документация разработчика…</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_LogLevel">Уровень детализации</sys:String>
+    <sys:String x:Key="Buddy_DeveloperMode_OpenLogFile">Открыть журнал</sys:String>
+
+    <sys:String x:Key="Buddy_FilePathString_OpenFile">Обзор…</sys:String>
+
+    <sys:String x:Key="Buddy_Transform_Attach">Привязать к кости</sys:String>
+    <sys:String x:Key="Buddy_Transform_Position">Положение</sys:String>
+    <sys:String x:Key="Buddy_Transform_Rotation">Поворот</sys:String>
+    <sys:String x:Key="Buddy_Transform_Scale">Масштаб</sys:String>
+
+    <!-- Settings General -->
+    <sys:String x:Key="Setting_Color_Expander_Header">Изменить цвет (нажмите, чтобы раскрыть)</sys:String>
+
+    <!-- Window -->
+    <sys:String x:Key="Window_Header">Окно и вывод видео</sys:String>
+    <sys:String x:Key="Window_Basics">Основные настройки</sys:String>
+    <sys:String x:Key="Window_BackgroundColor">Цвет фона</sys:String>
+    <sys:String x:Key="Window_Transparent">Прозрачное окно</sys:String>
+    <sys:String x:Key="Window_Draggable">Перенос при прозрачном фоне</sys:String>
+    <sys:String x:Key="Window_TopMost">Поверх всех окон при прозрачном фоне</sys:String>
+    <sys:String x:Key="Window_ResetPosition">Сбросить положение окна</sys:String>
+
+    <sys:String x:Key="Window_BackgroundImage">Фон:</sys:String>
+    <sys:String x:Key="Window_BackgroundImage_Load">Загрузить…</sys:String>
+    <sys:String x:Key="Window_BackgroundImage_Clear">Убрать</sys:String>
+
+    <sys:String x:Key="Window_Crop">Обрезка</sys:String>
+    <sys:String x:Key="Window_Crop_Enable">Обрезка при прозрачном фоне</sys:String>
+    <sys:String x:Key="Window_Crop_Size">Размер области [%]</sys:String>
+    <sys:String x:Key="Window_Crop_SquareRate">От круга к квадрату [%]</sys:String>
+    <sys:String x:Key="Window_Crop_BorderWidth">Толщина рамки [%]</sys:String>
+    <sys:String x:Key="Window_Crop_BorderColor">Цвет рамки:</sys:String>
+
+    <sys:String x:Key="Window_SpoutOutput">Spout</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Instruction" xml:space="preserve">Вывод видео с фиксированным разрешением через Spout.
+
+• Имя канала: «VMagicMirrorSpout» (не меняется).
+• При вертикальном формате по бокам возможны чёрные полосы.</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Enable">Включить вывод через Spout</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution">Разрешение (ширина × высота):</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_SameAsScreen">Как у окна</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1280">1280 × 720 (фикс.)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1920">1920 × 1080 (фикс.)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed2560">2560 × 1440 (фикс.)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed3840">3840 × 2160 (фикс.)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1280Vertical">720 × 1280 (фикс.)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed1920Vertical">1080 × 1920 (фикс.)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed2560Vertical">1440 × 2560 (фикс.)</sys:String>
+    <sys:String x:Key="Window_SpoutOutput_Resolution_Fixed3840Vertical">2160 × 3840 (фикс.)</sys:String>
+
+    <sys:String x:Key="Window_TransparencySupport">Прозрачность аватара</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level">Уровень прозрачности</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Alpha">Альфа-канал при прозрачности (32–255)</sys:String>
+
+    <sys:String x:Key="Window_TransparencySupport_Level_0">Уровень 0: всегда непрозрачный.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_1">Уровень 1: полупрозрачный, если курсор рядом и перенос отключён.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_2">Уровень 2: полупрозрачный, если курсор рядом с аватаром.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_3">Уровень 3: полупрозрачный, если перенос отключён.</sys:String>
+    <sys:String x:Key="Window_TransparencySupport_Level_4">Уровень 4: всегда полупрозрачный.</sys:String>
+
+    <!-- Motion -->
+    <sys:String x:Key="Motion_Header">Движения</sys:String>
+
+    <!-- Motion : Full Body -->
+    <sys:String x:Key="Motion_FullBody">Верхняя часть тела</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode">Стиль движений</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_Default">По умолчанию</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_Standing">Стоя, руки опущены</sys:String>
+    <sys:String x:Key="Motion_FullBody_BaseMode_GameInput">Игровой ввод</sys:String>
+    <sys:String x:Key="Motion_FullBody_NoHandTrackMode">Всегда держать руки опущенными (больше движений корпуса)</sys:String>
+    <sys:String x:Key="Motion_FullBody_NoHandTrackMode_Streaming">Руки опущены</sys:String>
+    <sys:String x:Key="Motion_FullBody_TwistBodyMotion">Включить повороты корпуса</sys:String>
+    <sys:String x:Key="Motion_FullBody_TwistBodyMotionStrength">Сила поворота [%]</sys:String>
+    <sys:String x:Key="Motion_FullBody_SpineAngleOffset">Изгиб спины</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose">Задать положение опущенных рук</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_AlwaysDownWarning" xml:space="preserve">Чтобы изменить положение рук:
+• включите «Всегда держать руки опущенными»;
+• включите «Свободная расстановка».</sys:String>
+    <sys:String x:Key="Motion_FullBody_EnableCustomHandDownPose_Reset">Сбросить положение опущенных рук</sys:String>
+    <sys:String x:Key="Motion_FullBody_OpenGameInputSetting">Игровой ввод…</sys:String>
+
+    <sys:String x:Key="Motion_ShoulderAndBack">Плечи и спина</sys:String>
+
+    <!-- Motion : Arm -->
+    <sys:String x:Key="Motion_Arm">Руки и локти</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableHidMotion">Показывать набор текста и движения мыши</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableRandomTyping">Скрывать ввод случайными нажатиями</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableShoulderModify">Корректировать движения плеч</sys:String>
+    <sys:String x:Key="Motion_Arm_ShoulderRotationOffset">Высота подъёма плеч</sys:String>
+    <sys:String x:Key="Motion_Arm_EnableTypingAndMouseTimeout">Опускать руки при бездействии</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand">Движения мыши для шутеров от первого лица</sys:String>
+    <sys:String x:Key="Motion_Arm_FpsAssumedRightHand_Tooltip">В шутерах правая рука движется естественнее, но медленнее реагирует на касания экрана и работу с планшетом.</sys:String>
+
+    <sys:String x:Key="Motion_Arm_WaistWidth">Ширина талии [см]</sys:String>
+    <sys:String x:Key="Motion_Arm_ElbowCloseStrength">Насколько прижимать руки к телу [%]</sys:String>
+    <sys:String x:Key="Motion_Arm_ShowPresentationPointer">Показывать вспомогательный указатель</sys:String>
+    <sys:String x:Key="Motion_Arm_PresenterArmRadiusMin">Мин. радиус движения кисти [см]</sys:String>
+
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode">Клавиатура и мышь</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode">Геймпад</sys:String>
+    <sys:String x:Key="Motion_Arm_ModeSpecitic">Параметры режимов</sys:String>
+    <sys:String x:Key="Motion_Arm_Typing_Section">Клавиатура и тачпад</sys:String>
+    <sys:String x:Key="Motion_Arm_Presentation_Section">Презентация</sys:String>
+
+    <!-- NOTE: will be used in both View and ViewModel code -->
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_Default">По умолчанию</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_Presentation">Презентация</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_PenTablet">Графический планшет</sys:String>
+    <sys:String x:Key="Motion_Arm_MouseAndKeyMode_None">Без движений</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_Default">По умолчанию</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_ArcadeStick">Аркадный стик</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_CarHandle">Руль</sys:String>
+    <sys:String x:Key="Motion_Arm_GamepadMode_GunController">Игровой пистолет</sys:String>
+
+    <!-- Motion : Hand -->
+    <sys:String x:Key="Motion_Hand">Кисти</sys:String>
+    <sys:String x:Key="Motion_Hand_WristToHandTip">От запястья до кончиков пальцев [см]</sys:String>
+    <sys:String x:Key="Motion_Hand_HandYOffsetBasic">Поправка высоты кисти [см]</sys:String>
+    <sys:String x:Key="Motion_Hand_HandYOffsetAfterKeyDown">Высота кисти при нажатии клавиши [см]</sys:String>
+
+    <!-- Motion : Wait -->
+    <sys:String x:Key="Motion_Wait">Движения в покое</sys:String>
+    <sys:String x:Key="Motion_Wait_EnableWaitMotion">Включить</sys:String>
+    <sys:String x:Key="Motion_Wait_WaitMotionScale">Амплитуда [%]</sys:String>
+    <sys:String x:Key="Motion_Wait_WaitMotionPeriod">Период [с]</sys:String>
+
+    <!-- Face -->
+    <sys:String x:Key="Motion_Face">Лицо</sys:String>
+
+    <!-- Face : Basic -->
+    <sys:String x:Key="Motion_Face_Basics">Основные настройки</sys:String>
+
+    <sys:String x:Key="Motion_Mouth">Рот</sys:String>
+    <sys:String x:Key="Motion_Mouth_EnableLipSync">Синхр. губ</sys:String>
+    <sys:String x:Key="Motion_Mouth_MicrophoneName">Микрофон</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_Sensitivity">Чувствительность [дБ]</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_Visualize">Показывать громкость</sys:String>
+    <sys:String x:Key="Motion_Mouth_Microphone_AdjustLipSync">Связать открытие рта с громкостью</sys:String>
+
+    <sys:String x:Key="Motion_Face_EnableFaceTracking">Отслеживать лицо</sys:String>
+    <sys:String x:Key="Motion_Face_CameraName">Камера</sys:String>
+    <sys:String x:Key="Motion_Face_Calibration">Калибровка позы</sys:String>
+    <sys:String x:Key="Motion_Face_DefaultFun">Выражение Relaxed по умолчанию [%]</sys:String>
+    <sys:String x:Key="Motion_Face_EnableBodyLeanZ">Включить движение вперёд и назад</sys:String>
+    <sys:String x:Key="Motion_Face_DisableFaceTrackingHorizontalFlip">Отключить зеркальное отражение</sys:String>
+    <sys:String x:Key="Motion_Face_EnableImageBasedHandTracking">Отслеживать руки вместе с лицом</sys:String>
+    <sys:String x:Key="Motion_Face_EnableWebCamHighPowerMode">Режим высокой точности</sys:String>
+    <sys:String x:Key="Motion_Face_FolderMaybeIncorrect_Header">* Проверьте путь к папке!</sys:String>
+    <sys:String x:Key="Motion_Face_FolderMaybeIncorrect_Tooltip" xml:space="preserve">Путь к папке программы содержит многобайтовые символы.
+Из-за них трекинг лица может работать некорректно.
+
+Если аватар не поворачивает голову, закройте программу
+и переместите всю папку в каталог с путём только из символов ASCII.
+
+Если трекинг лица работает нормально, проигнорируйте предупреждение.
+</sys:String>
+    <sys:String x:Key="Motion_Face_ExTrackerWorking_Header">* Веб-камера не используется: включён внешний трекер.</sys:String>
+    <sys:String x:Key="Motion_Face_ExTrackerWorking_TurnOffExTracker">Перейти на веб-камеру</sys:String>
+
+    <sys:String x:Key="Motion_Face_BlinkAdjust">Учитывать движения головы и губ при моргании</sys:String>
+    <sys:String x:Key="Motion_Face_NoCamMotion">Анимировать аватар по голосу без веб-камеры</sys:String>
+    <sys:String x:Key="Motion_Face_EnableTrackingLostBlendShape">Закрывать глаза при потере трекинга камерой</sys:String>
+
+    <!-- Face : Eye -->
+    <sys:String x:Key="Motion_Eye">Взгляд</sys:String>
+    <sys:String x:Key="Motion_Eye_MoveDuringClip">Двигать глазами при смене выражения лица</sys:String>
+    <sys:String x:Key="Motion_Eye_UseAvatarEyeBoneMap">Использовать кривые движения глаз аватара</sys:String>
+    <sys:String x:Key="Motion_Eye_RotScale">Размах движений глаз [%]</sys:String>
+    <sys:String x:Key="Motion_Eye_ApproxRotRangePrefix">(Примерный угол поворота глаз: </sys:String>
+    <sys:String x:Key="Motion_Eye_ApproxRotRangeSuffix">°)</sys:String>
+
+    <!-- Face : BlendShape -->
+    <sys:String x:Key="Motion_Face_BlendShape">Блендшейпы</sys:String>
+    <sys:String x:Key="Motion_Face_NeutralClip">Выражение лица по умолчанию</sys:String>
+    <sys:String x:Key="Motion_Face_NeutralClip_Help" xml:space="preserve">* К обычному выражению лица добавляется моргание.
+  Если у модели есть своё базовое выражение, например Neutral, выберите его здесь.</sys:String>
+    <sys:String x:Key="Motion_Face_OffsetClip">Постоянный блендшейп</sys:String>
+    <sys:String x:Key="Motion_Face_OffsetClip_Help" xml:space="preserve">* Этот блендшейп действует постоянно.
+  Используйте его для изменения телосложения или видимости частей модели.</sys:String>
+    <sys:String x:Key="Motion_Face_DisableBlendShapeInterpolate">Отключить интерполяцию блендшейпов</sys:String>
+
+
+    <!-- Layout Setting -->
+    <sys:String x:Key="Layout_Header">Сцена</sys:String>
+
+    <!-- Layout : Camera -->
+    <sys:String x:Key="Layout_Camera">Камера</sys:String>
+    <sys:String x:Key="Layout_Camera_HowTo">Как пользоваться…</sys:String>
+    <sys:String x:Key="Layout_Camera_HowTo_Content" xml:space="preserve">В режиме «Свободная камера»
+доступны следующие действия:
+
+Вперёд и назад: колесо мыши
+Для поворота перетащите мышь:
+• с зажатой правой кнопкой;
+• с зажатыми Alt и левой кнопкой.
+Для перемещения перетащите мышь:
+• с зажатой средней кнопкой;
+• с зажатыми Shift и левой кнопкой.</sys:String>
+    <sys:String x:Key="Layout_EnableFreeCameraMode">Свободная камера</sys:String>
+    <sys:String x:Key="Layout_Camera_ResetPosition">Сбросить положение</sys:String>
+    <sys:String x:Key="Layout_Camera_Fov">Угол обзора [°]</sys:String>
+    <sys:String x:Key="Layout_Camera_QuickSave">Быстрое сохранение</sys:String>
+    <sys:String x:Key="Layout_Camera_QuickLoad">Быстрая загрузка</sys:String>
+
+    <!-- Layout : Devices -->
+    <sys:String x:Key="Layout_DeviceLayout">Устройства</sys:String>
+    <sys:String x:Key="Layout_DeviceFreeLayout">Свободная расстановка</sys:String>
+
+    <!-- Layout : Keyboard / Mouse Pad -->
+    <sys:String x:Key="Layout_Hid">Видимость устройств</sys:String>
+    <sys:String x:Key="Layout_HidVisible">Клавиатура и тачпад</sys:String>
+    <sys:String x:Key="Layout_MidiVisible">MIDI-контроллер</sys:String>
+    <sys:String x:Key="Layout_GamepadVisible">Геймпад</sys:String>
+    <sys:String x:Key="Layout_Pen_Visibility">Перо (для планшета)</sys:String>
+    <sys:String x:Key="Layout_Pen_UnavaiableModel">Модель без пера</sys:String>
+
+    <sys:String x:Key="Layout_Hid_Streaming">Клавиатура и тачпад</sys:String>
+    <sys:String x:Key="Layout_Midi_Streaming">MIDI-контроллер</sys:String>
+
+    <sys:String x:Key="Layout_Hid_TypingEffect_Header">Эффект при наборе текста</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Header_Streaming">Эффект печати</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_None">Нет</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Text">Текст</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Light">Свет</sys:String>
+    <sys:String x:Key="Layout_Hid_TypingEffect_Manga">Манга</sys:String>
+
+    <sys:String x:Key="Layout_HideUnusedDevices">Скрывать неиспользуемые устройства</sys:String>
+
+    <sys:String x:Key="Layout_Gamepad">Геймпад</sys:String>
+
+    <sys:String x:Key="Layout_Texture_Tips_Notice">Как изменить вид устройств, заменив текстуры:</sys:String>
+    <sys:String x:Key="Layout_Texture_Tips_ButtonText">Подробнее (открыть сайт)</sys:String>
+
+    <!-- Devices -->
+    <sys:String x:Key="Devices_Header">Устройства</sys:String>
+
+    <!-- Devices: MIDI -->
+    <sys:String x:Key="Devices_Midi_Header">MIDI</sys:String>
+    <sys:String x:Key="Devices_Midi_ReadEnable">Принимать данные MIDI-контроллера в VMagicMirror</sys:String>
+
+    <!-- Devices: Gamepad -->
+    <sys:String x:Key="Devices_Gamepad_Header">Геймпад</sys:String>
+
+    <sys:String x:Key="Devices_GamepadEnable">Принимать ввод с геймпада</sys:String>
+    <sys:String x:Key="Devices_Gamepad_PreferDirectInput">Использовать DirectInput (для DUALSHOCK 4)</sys:String>
+    <sys:String x:Key="Devices_GamepadDeviceNumber">Номер устройства</sys:String>
+
+    <sys:String x:Key="Devices_GamepadLean">Управление наклоном аватара</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_None">Нет</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_LeftButtons">Крестовина</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_LeftStick">Левый стик</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_RightStick">Правый стик</sys:String>
+
+    <sys:String x:Key="Devices_GamepadLean_Reverse">Инвертировать направление наклона</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_ReverseHorizontal">Влево и вправо</sys:String>
+    <sys:String x:Key="Devices_GamepadLean_ReverseVertical">Вперёд и назад</sys:String>
+
+
+    <!-- Light Setting -->
+    <sys:String x:Key="Effect_Header">Эффекты</sys:String>
+
+    <sys:String x:Key="ImageQuality">Качество изображения</sys:String>
+    <sys:String x:Key="ImageQuality_CurrentQuality">Качество</sys:String>
+    <sys:String x:Key="ImageQuality_Framerate">Частота кадров</sys:String>
+    <sys:String x:Key="ImageQuality_Framerate_UseVSync">По частоте обновления монитора</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias">Сглаживание</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_None">Выкл.</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_Low">Низкое</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_Mid">Среднее</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_High">Высокое</sys:String>
+    <sys:String x:Key="ImageQuality_AntiAlias_VeryHigh">Очень высокое</sys:String>
+    <sys:String x:Key="ImageQuality_UseBoneFrameReduction">Снизить частоту кадров для движения костей</sys:String>
+    <sys:String x:Key="ImageQuality_DisableHdrAlways">Отключать HDR даже при высоком качестве и выше</sys:String>
+    <sys:String x:Key="ImageQuality_DisableHdrAlways_Notice">Без HDR нагрузка ниже, но свет и тени менее выразительны.</sys:String>
+
+    <sys:String x:Key="Light">Освещение</sys:String>
+    <sys:String x:Key="Light_Color">Цвет света</sys:String>
+    <sys:String x:Key="Light_Intensity">Яркость [%]</sys:String>
+    <sys:String x:Key="Light_Yaw">По горизонтали [°]</sys:String>
+    <sys:String x:Key="Light_Pitch">По вертикали [°]</sys:String>
+    <sys:String x:Key="Light_BgAdjust">Свет по цвету рабочего стола</sys:String>
+    <sys:String x:Key="Setting_EditColor">Изменить цвет</sys:String>
+
+    <sys:String x:Key="Shadow">Тень</sys:String>
+    <sys:String x:Key="Shadow_Enable">Включить тень</sys:String>
+    <sys:String x:Key="Shadow_Enable_Streaming">Тень аватара</sys:String>
+    <sys:String x:Key="Shadow_Color">Цвет тени</sys:String>
+    <sys:String x:Key="Shadow_Blur">Радиус размытия</sys:String>
+    <sys:String x:Key="Shadow_Intensity">Плотность [%]</sys:String>
+    <sys:String x:Key="Shadow_Yaw">По горизонтали [°]</sys:String>
+    <sys:String x:Key="Shadow_Pitch">По вертикали [°]</sys:String>
+    <sys:String x:Key="Shadow_DepthOffset">Смещение по глубине [см]</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_Header">Тень в полный рост (нажмите, чтобы раскрыть)</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_UseAlways">Всегда показывать тень в полный рост</sys:String>
+    <sys:String x:Key="Shadow_FixedShadow_UseOnLocomotion">Применять при движении ног</sys:String>
+
+    <sys:String x:Key="Bloom">Свечение (Bloom)</sys:String>
+    <sys:String x:Key="Bloom_Enable">Включить эффект</sys:String>
+    <sys:String x:Key="Bloom_Color">Цвет свечения</sys:String>
+    <sys:String x:Key="Bloom_Intensity">Интенсивность [%]</sys:String>
+    <sys:String x:Key="Bloom_Threshold">Порог [%]</sys:String>
+
+    <sys:String x:Key="AO_Title">Затенение (Ambient Occlusion)</sys:String>
+    <sys:String x:Key="AO_Enable">Включить эффект</sys:String>
+    <sys:String x:Key="AO_Color">Цвет</sys:String>
+    <sys:String x:Key="AO_Intensity">Интенсивность [%]</sys:String>
+
+    <sys:String x:Key="OutlineEffect">Обводка (только на прозрачном фоне)</sys:String>
+    <sys:String x:Key="OutlineEffect_Enable">Включить обводку</sys:String>
+    <sys:String x:Key="OutlineEffect_Enable_Short">Обводка на прозрачном фоне</sys:String>
+    <sys:String x:Key="OutlineEffect_Color">Цвет обводки</sys:String>
+    <sys:String x:Key="OutlineEffect_Thickness">Толщина</sys:String>
+    <sys:String x:Key="OutlineEffect_HighQualityMode">Высокое качество (выше нагрузка на видеокарту)</sys:String>
+
+    <sys:String x:Key="RimEffect">Контровой свет</sys:String>
+    <sys:String x:Key="RimEffect_Enable">Включить эффект</sys:String>
+    <sys:String x:Key="RimEffect_Color">Цвет контрового света</sys:String>
+    <sys:String x:Key="RimEffect_HdrColorIntensity">Яркость</sys:String>
+    <sys:String x:Key="RimEffect_Intensity">Интенсивность [%]</sys:String>
+    <sys:String x:Key="RimEffect_Thickness">Толщина</sys:String>
+    <sys:String x:Key="RimEffect_Angle">Угол [°]</sys:String>
+
+    <sys:String x:Key="Wind">Ветер</sys:String>
+    <sys:String x:Key="Wind_Enable">Включить ветер</sys:String>
+    <sys:String x:Key="Wind_Enable_Streaming">Ветер</sys:String>
+    <sys:String x:Key="Wind_Strength">Сила [%]</sys:String>
+    <sys:String x:Key="Wind_Interval">Частота порывов [%]</sys:String>
+    <sys:String x:Key="Wind_Yaw">Направление [°]</sys:String>
+
+
+    <!-- Word To Motion -->
+    <sys:String x:Key="WordToMotion_Header">Движения по команде</sys:String>
+
+    <sys:String x:Key="WordToMotion_Enable">Включить движения по команде</sys:String>
+    <sys:String x:Key="WordToMotion_UseGamepadForInput">Запускать движения кнопками геймпада</sys:String>
+    <sys:String x:Key="WordToMotion_Instruction" xml:space="preserve">На этой вкладке настраиваются движения по команде (Word to Motion).
+Введите слово, чтобы аватар выполнил соответствующее движение.
+Попробуйте набрать «joy».</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice">Выделить устройство для запуска движений</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_None">Нет</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Gamepad">Геймпад</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Keyboard">Клавиатура (Num0–Num9)</sys:String>
+    <sys:String x:Key="WordToMotion_AssignDevice_Keyboard_Short">Клавиатура</sys:String>
+
+    <sys:String x:Key="WordToMotion_AssignDevice_Select_Header">Устройство ввода: </sys:String>
+
+
+    <sys:String x:Key="WordToMotion_KeyAssign">Клавиши</sys:String>
+    <sys:String x:Key="WordToMotion_LoadDefaultSet">Вернуть стандартный набор</sys:String>
+
+    <sys:String x:Key="WordToMotion_Word_Header">Слово</sys:String>
+    <sys:String x:Key="WordToMotion_Word_Limit">* Только строчные латинские буквы, цифры и пробелы</sys:String>
+
+    <sys:String x:Key="WordToMotion_BodyMotion_Header">Движение тела</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_None">Нет</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_BuiltIn">Встроенное</sys:String>
+    <sys:String x:Key="WordToMotion_MotionType_Custom">Своё</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_BuiltIn_Label">Движение</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_BuiltIn_Hint">Выберите движение</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Label">Движение</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Hint">Выберите движение</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_HowTo">Как пользоваться…</sys:String>
+    <sys:String x:Key="WordToMotion_Motion_Custom_Doctor">Проверить данные движения</sys:String>
+
+    <sys:String x:Key="WordToMotion_Accessory_Header">Аксессуар</sys:String>
+    <sys:String x:Key="WordToMotion_Accessory_Placeholder">Выберите аксессуар</sys:String>
+    <sys:String x:Key="WordToMotion_Accessory_Notice">Виден только во время движения.</sys:String>
+
+    <sys:String x:Key="WordToMotion_Face_Header">Выражение лица</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Enable">Менять выражение лица</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Duration">Длительность без движения тела [с]</sys:String>
+    <sys:String x:Key="WordToMotion_Face_Hold">Сохранять выражение после движения</sys:String>
+    <sys:String x:Key="WordToMotion_Face_PreferLipSync">Сохранять синхронизацию губ</sys:String>
+
+    <sys:String x:Key="WordToMotion_Face_CommonClip_Header">Базовые блендшейпы</sys:String>
+    <sys:String x:Key="WordToMotion_Face_ExtraClip_Header">Блендшейпы аватара</sys:String>
+
+    <sys:String x:Key="WordToMotion_EnablePreview">Предпросмотр на аватаре</sys:String>
+
+    <sys:String x:Key="WordToMotion_MidiAssign">Назначение MIDI-нот</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Title">Нужен MIDI-ввод</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_MidiNotActive_Message" xml:space="preserve">Для этой функции нужно включить MIDI-ввод. Продолжить?
+Позже его можно включить или выключить на вкладке «Устройства».</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Instruction" xml:space="preserve">Назначьте до 16 нот для запуска движений.
+• Нажмите на поле ввода справа.
+• Нажмите клавишу MIDI-контроллера, чтобы ввести номер ноты.</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Current">Текущая нота</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_After">Новая нота</sys:String>
+    <sys:String x:Key="WordToMotion_MidiAssign_Clear">Очистить</sys:String>
+
+    <sys:String x:Key="WordToMotion_DeviceItem_None">Нет</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_KeyboardWord">Клавиатура (слово)</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_Gamepad">Геймпад</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_KeyboardTenKey">Клавиатура (цифры 0–9)</sys:String>
+    <sys:String x:Key="WordToMotion_DeviceItem_MidiController">MIDI-контроллер</sys:String>
+
+    <!-- VMCP Setting Window Only -->
+    <sys:String x:Key="VMCP_Setting_EnableVMCPTab">Показать вкладку VMCP в главном окне</sys:String>
+    <sys:String x:Key="VMCP_Setting_DisableVMCPTab">Скрыть вкладку VMCP в главном окне</sys:String>
+
+    <sys:String x:Key="VMCP_Setting_EnableVMCPTab_Notice" xml:space="preserve">Функция отключена.
+Нажмите «Показать вкладку VMCP в главном окне», чтобы открыть доступ к настройкам.</sys:String>
+    <sys:String x:Key="VMCP_Setting_DisableVMCPTab_Notice" xml:space="preserve">Функция включена.
+Настройки доступны на вкладке «Протокол VMC» в главном окне.
+
+Если вы не используете протокол VMC, нажмите «Скрыть вкладку VMCP в главном окне».</sys:String>
+
+    <!-- HotKey -->
+    <sys:String x:Key="Hotkey_Header">Горячие клавиши</sys:String>
+    <sys:String x:Key="Hotkey_Instruction" xml:space="preserve">Здесь можно настроить горячие клавиши.
+Выберите поле ввода и нажмите нужное сочетание клавиш.
+* Если клавиши мешают работе в другом приложении, временно отключите их.</sys:String>
+    <sys:String x:Key="Hotkey_Enable">Включить горячие клавиши</sys:String>
+    <sys:String x:Key="Hotkey_Reset">Сбросить настройки</sys:String>
+    <sys:String x:Key="Hotkey_Invalid_Key_Notice">* Не удалось назначить клавиши. Попробуйте другое сочетание.</sys:String>
+
+    <sys:String x:Key="Hotkey_Action_None">(Без действия)</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetCamera_Format">Положение камеры: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_CallWtm_Format">Движение по команде: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleAccessory_Format">Переключить аксессуар: {0}</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Default">Движения: по умолчанию</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_AlwaysHandDown">Движения: стоя, руки опущены</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_GameInputLocomotion">Движения: игровой ввод</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetBodyMotionStyle_Unknown">Движения: (неизвестно)</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_Default">Клавиатура и мышь: по умолчанию</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_PresentationMode">Клавиатура и мышь: презентация</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_PenTablet">Клавиатура и мышь: графический планшет</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_None">Клавиатура и мышь: без движений</sys:String>
+    <sys:String x:Key="Hotkey_Action_SetKeyMouseMotionStyle_Unknown">Клавиатура и мышь: (неизвестно)</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleVMCPReceiveActive">Вкл./выкл. приём по протоколу VMC</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleKeyboardVisibility">Показать/скрыть клавиатуру</sys:String>
+    <sys:String x:Key="Hotkey_Action_TogglePenVisibility">Показать/скрыть перо</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleGamepadVisibility">Показать/скрыть геймпад</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleShadowVisibility">Показать/скрыть тень</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleOutlineVisibility">Вкл./выкл. обводку</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleWindVisibility">Вкл./выкл. ветер</sys:String>
+    <sys:String x:Key="Hotkey_Action_ToggleHandTracking">Вкл./выкл. трекинг рук</sys:String>
+    <sys:String x:Key="Hotkey_Action_DisableHandTracking">Отключить трекинг рук</sys:String>
+    <sys:String x:Key="Hotkey_Action_EnableHandTracking">Включить трекинг рук</sys:String>
+
+    <!-- Save/Load -->
+    <sys:String x:Key="SettingFile_Header">Работа с файлами</sys:String>
+    <sys:String x:Key="SettingFile_SaveAndLoad">Сохранение и загрузка</sys:String>
+    <sys:String x:Key="SettingFile_Save">Сохранить</sys:String>
+    <sys:String x:Key="SettingFile_Load">Загрузить</sys:String>
+    <sys:String x:Key="SettingFile_Save_Instruction">Выберите, куда сохранить настройки.</sys:String>
+    <sys:String x:Key="SettingFile_Load_Instruction">Выберите, какие настройки загрузить.</sys:String>
+    <sys:String x:Key="SettingFile_LoadCharacter">Загрузить аватар</sys:String>
+    <sys:String x:Key="SettingFile_LoadNonCharacter">Загрузить остальные настройки</sys:String>
+    <sys:String x:Key="SettingFile_Export">Экспорт</sys:String>
+    <sys:String x:Key="SettingFile_Import">Импорт</sys:String>
+
+    <sys:String x:Key="SettingFile_VRM">Файл VRM</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck">Пропускать проверку лицензии при загрузке .vrm с ПК</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck_Enable">Пропускать</sys:String>
+    <sys:String x:Key="SettingFile_VRM_SkipLocalVrmLicenceCheck_Disable">Не пропускать (по умолчанию)</sys:String>
+
+    <sys:String x:Key="SettingFile_Automation">Автоматизация</sys:String>
+    <sys:String x:Key="SettingFile_Instruction" xml:space="preserve">Внимание!
+Автоматизация позволяет переключать аватары без обращения к интерфейсу программы.
+Используйте её только для моделей, лицензии которых вы проверили.
+
+Автоматически переключиться на модели с VRoid Hub нельзя.</sys:String>
+    <sys:String x:Key="SettingFile_Enable">Включить автоматизацию</sys:String>
+    <sys:String x:Key="SettingFile_Disable">Отключить автоматизацию</sys:String>
+    <sys:String x:Key="SettingFile_PortNumber">Номер порта:</sys:String>
+    <sys:String x:Key="SettingFile_PortNumber_Warning">Неверный номер порта. Введите число от 0 до 65535.</sys:String>
+    <sys:String x:Key="SettingFile_ApplyPortNumber">Применить</sys:String>
+    <sys:String x:Key="SettingFile_SeeMore">Инструкция (открыть сайт)</sys:String>
+
+    <!-- GameInput Key Assign -->
+    <sys:String x:Key="GameInputKeyAssign_Header">Настройки игрового ввода</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Instruction" xml:space="preserve">Эти настройки действуют, если выбран стиль движений «Игровой ввод».
+• Аватар может двигаться, прыгать, приседать и выполнять другие действия.
+• Другие функции, например движения по команде, могут работать некорректно.
+• Настройки игрового ввода хранятся в отдельном файле.</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Reset">Сбросить настройки</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Export">Экспорт</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Import">Импорт</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_SeeMore">Подробнее…</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Gamepad">Геймпад</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Gamepad_Enable">Использовать геймпад</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard">Клавиатура и мышь</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_Enable">Использовать клавиатуру и мышь</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Option_LocomotionStyle">Стиль перемещения</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_FirstPerson">От первого лица</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_ThirdPerson">От третьего лица</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LocomotionStyle_SideView2D">Вид сбоку</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysRun">Бег по умолчанию</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysRun_Note">* В этом режиме кнопка «Бег» переключает на шаг.</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Option_AlwaysAim">Всегда целиться</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_Section">Клавиатура (нажмите, чтобы свернуть)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Action_None">(Нет)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_StickAction_Move">Движение</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_StickAction_LookAround">Обзор</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Run">Бег</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Jump">Прыжок</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Crouch">Приседание</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Trigger">Выстрел</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_ButtonAction_Punch">Удар кулаком</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_WasdMove">Движение: WASD</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_ArrowMove">Движение: стрелки</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_ShiftRun">Бег: Shift</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_SpaceJump">Прыжок: пробел</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Keyboard_AdvancedAssign">Дополнительные клавиши:</sys:String>
+
+    <sys:String x:Key="GameInputKeyAssign_Mouse_Section">Мышь (нажмите, чтобы свернуть)</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_UseLookAround">Осматриваться движением мыши</sys:String>
+    <!-- ここはゲームパッドと同様に図示することで不要になるかも -->
+    <sys:String x:Key="GameInputKeyAssign_Mouse_LeftClick">Левая кнопка</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_RightClick">Правая кнопка</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_Mouse_MiddleClick">Средняя кнопка</sys:String>
+
+    <!-- NOTE: used from ViewModel code. -->
+    <sys:String x:Key="SettingFile_SaveCompleted">Настройки сохранены в ячейке № {0}.</sys:String>
+    <sys:String x:Key="SettingFile_LoadCompleted">Загружены настройки из ячейки № {0}.</sys:String>
+    <sys:String x:Key="SettingFile_SaveCompleted_ExportedFile">Настройки сохранены в файле.</sys:String>
+    <sys:String x:Key="SettingFile_LoadCompleted_ExportedFile">Настройки загружены из файла.</sys:String>
+
+    <!-- Update Window -->
+    <sys:String x:Key="UpdateDialog_Title">VMagicMirror — доступно обновление</sys:String>
+    <sys:String x:Key="UpdateDialog_ReleaseNoteHeader">Что нового</sys:String>
+    <sys:String x:Key="UpdateDialog_OtherChanges">Другие изменения: </sys:String>
+    <sys:String x:Key="UpdateDialog_GetLatest">Скачать новую версию</sys:String>
+    <sys:String x:Key="UpdateDialog_AskMeLater">Напомнить позже</sys:String>
+    <sys:String x:Key="UpdateDialog_SkipThisVersion">Пропустить версию</sys:String>
+
+    <!-- Dialog Messages -->
+    <sys:String x:Key="DialogTitle_LoadLocalVrm">Загрузка VRM</sys:String>
+    <sys:String x:Key="DialogMessage_LoadLocalVrm">Проверьте лицензию в окне аватара. Загрузить аватар?</sys:String>
+    <sys:String x:Key="DialogTitle_ResetAllSetting">Сброс настроек</sys:String>
+    <sys:String x:Key="DialogMessage_ResetAllSetting" xml:space="preserve">При сбросе текущие настройки будут удалены, а VMagicMirror перезапустится.
+
+Сбросить настройки?
+
+Чтобы сохранить текущие настройки, нажмите «Отмена» и сохраните их перед сбросом.</sys:String>
+    <sys:String x:Key="DialogTitle_ResetCategorySetting">Сброс настроек</sys:String>
+    <sys:String x:Key="DialogMessage_ResetCategorySetting">Сбросить настройки выбранной категории?</sys:String>
+    <sys:String x:Key="DialogTitle_LoadSettingFileError">Ошибка загрузки</sys:String>
+    <sys:String x:Key="DialogMessage_LoadSettingFileError">Не удалось загрузить файл настроек. Ошибка: </sys:String>
+    <sys:String x:Key="DialogTitle_DeleteWtmItem">Удаление движения</sys:String>
+    <sys:String x:Key="DialogMessage_DeleteWtmItem">Удалить движение «{0}»?</sys:String>
+    <sys:String x:Key="DialogTitle_ForgetBlendShapeInfo">Сброс настроек блендшейпа</sys:String>
+    <sys:String x:Key="DialogMessage_ForgetBlendShapeInfo">Сбросить настройки блендшейпа «{0}»?</sys:String>
+    <sys:String x:Key="DialogTitle_InvalidIpAddress">Неверный IP-адрес</sys:String>
+    <sys:String x:Key="DialogMessage_InvalidIpAddress">Указан неверный IP-адрес. Проверьте введённое значение.</sys:String>
+    <sys:String x:Key="DialogTitle_ShowVRoidSdkUi">Подключение к VRoid Hub</sys:String>
+    <sys:String x:Key="DialogMessage_ShowVRoidSdkUi">В окне аватара выберите модель для загрузки или отмените действие.</sys:String>
+    <sys:String x:Key="DialogTitle_LoadPreviousVRoidModel">Подключение к VRoid Hub</sys:String>
+    <sys:String x:Key="DialogMessage_LoadPreviousVRoidModel">Загружается последний использованный аватар. Выберите модель или отмените действие.</sys:String>
+    <sys:String x:Key="DialogTitle_LoadSavedVRoidModel">Подключение к VRoid Hub</sys:String>
+    <sys:String x:Key="DialogMessage_LoadSavedVRoidModel">Загружается аватар из файла настроек. Выберите модель или отмените действие.</sys:String>
+    <sys:String x:Key="DialogTitle_ExTrackerMissingBlendShape">Отсутствуют клипы BlendShape</sys:String>
+    <sys:String x:Key="DialogMessage_ExTrackerMissingBlendShape" xml:space="preserve">Не заданы некоторые клипы BlendShape для Perfect Sync.
+
+Если аватар выглядит нормально, проигнорируйте это сообщение.
+В противном случае закройте окно и нажмите «Что такое Perfect Sync?»,
+чтобы узнать, как настроить модель.
+
+---
+Отсутствующие клипы BlendShape:
+</sys:String>
+    <sys:String x:Key="DialogTitle_ExTrackerCheckTurnOff">Отключение внешнего трекера</sys:String>
+    <sys:String x:Key="DialogMessage_ExTrackerCheckTurnOff" xml:space="preserve">Отключить внешний трекер?
+
+Нажмите «ОК», чтобы перейти на трекинг по веб-камере.
+</sys:String>
+
+    <sys:String x:Key="DialogTitle_ConfirmSettingFileSave">Сохранение настроек</sys:String>
+    <sys:String x:Key="DialogMessage_ConfirmSettingFileSave">Сохранить настройки в ячейке № {0}? Если в ней есть данные, они будут перезаписаны.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ConfirmSettingFileLoad">Загрузка настроек</sys:String>
+    <sys:String x:Key="DialogMessage_ConfirmSettingFileLoad" xml:space="preserve">Загрузить настройки из ячейки № {0}?
+
+Если вы выбрали «Загрузить остальные настройки», большинство текущих настроек будет перезаписано.</sys:String>
+
+    <sys:String x:Key="DialogTitle_GuardSettingWindowDuringSaveLoad">Идёт сохранение или загрузка</sys:String>
+    <sys:String x:Key="DialogMessage_GuardSettingWindowDuringSaveLoad">Во время сохранения и загрузки окно настроек заблокировано.</sys:String>
+
+    <sys:String x:Key="DialogTitle_EnableAutomation">Включение автоматизации</sys:String>
+    <sys:String x:Key="DialogMessage_EnableAutomation" xml:space="preserve">Включить автоматизацию?
+
+Она позволяет менять настройки и аватар без обращения к интерфейсу программы.
+Используйте её только после проверки лицензий всех нужных моделей VRM.
+</sys:String>
+    <sys:String x:Key="DialogTitle_DisableAutomation">Отключение автоматизации</sys:String>
+    <sys:String x:Key="DialogMessage_DisableAutomation">Отключить автоматизацию?</sys:String>
+
+    <sys:String x:Key="DialogTitle_PenUnavailable">Модель VRM не поддерживает перо</sys:String>
+    <sys:String x:Key="DialogMessage_PenUnavailable">Для отображения пера нужны кости указательного пальца правой руки. Проверьте настройки модели.</sys:String>
+
+    <sys:String x:Key="DialogTitle_AlreadyLatestVersion">Установлена последняя версия</sys:String>
+    <sys:String x:Key="DialogMessage_AlreadyLatestVersion">У вас последняя версия программы ({0}).</sys:String>
+
+    <sys:String x:Key="DialogTitle_Vrm10NotSupported">VRM 1.0 не поддерживается</sys:String>
+    <sys:String x:Key="DialogMessage_Vrm10NotSupported" xml:space="preserve">Поддержка VRM 1.0 ещё в разработке. В этой версии используйте модель VRM 0.x.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ResetVmcpSourceItemConfirm">Сброс настроек приёма</sys:String>
+    <sys:String x:Key="DialogMessage_ResetVmcpSourceItemConfirm">Удалить настройки выбранного источника данных VMC?</sys:String>
+
+    <sys:String x:Key="DialogTitle_EnableVMCPTab">Показать вкладку «Протокол VMC»</sys:String>
+    <sys:String x:Key="DialogMessage_EnableVMCPTab" xml:space="preserve">В главном окне появится вкладка «Протокол VMC».
+Её можно будет снова скрыть здесь.</sys:String>
+
+    <sys:String x:Key="DialogTitle_DisableVMCPTab">Скрыть вкладку «Протокол VMC»</sys:String>
+    <sys:String x:Key="DialogMessage_DisableVMCPTab" xml:space="preserve">Вкладка «Протокол VMC» исчезнет из главного окна.
+Если приём или передача данных по VMC включены, они будут отключены.
+Остальные настройки приёма и передачи сохранятся.</sys:String>
+
+    <sys:String x:Key="DialogTitle_ResetSingleBuddySettings">Сброс настроек спутника</sys:String>
+    <sys:String x:Key="DialogMessage_ResetSingleBuddySettings">Сбросить настройки спутника «{0}»?</sys:String>
+
+    <sys:String x:Key="DialogTitle_SkipLocalVrmLicenseCheck">Пропуск проверки лицензии VRM</sys:String>
+    <sys:String x:Key="DialogMessage_SkipLocalVrmLicenseCheck" xml:space="preserve">Пропускать проверку лицензии при загрузке файлов .vrm с ПК?
+
+• Вы по-прежнему обязаны соблюдать условия лицензии каждой загружаемой модели VRM.
+
+• Перед использованием этой функции ОБЯЗАТЕЛЬНО проверьте лицензии всех нужных файлов VRM.
+
+• Этот параметр не действует на модели с VRoid Hub.
+ </sys:String>
+
+    <sys:String x:Key="DialogTitle_DisableSkipLocalVrmLicenseCheck">Проверка лицензии VRM</sys:String>
+    <sys:String x:Key="DialogMessage_DisableSkipLocalVrmLicenseCheck" xml:space="preserve">Проверять лицензию при загрузке файлов .vrm с ПК?
+
+• Нажмите «ОК», чтобы включить проверку лицензии, как задано по умолчанию.
+ </sys:String>
+
+
+    <!-- Snackbar Messages -->
+    <sys:String x:Key="Snackbar_General_TextCopied">Скопировано в буфер обмена</sys:String>
+    <sys:String x:Key="Snackbar_MicrophoneDisconnected_Format">Выбранный микрофон отключён: {0}</sys:String>
+    <sys:String x:Key="Snackbar_MicrophoneReconnected_Format">Выбранный микрофон подключён: {0}</sys:String>
+    <sys:String x:Key="Snackbar_CameraReconnected_Format">Выбранная камера подключена: {0}</sys:String>
+    <sys:String x:Key="Snackbar_Buddy_LogFileNotFound_Format">Не найден журнал спутника: {0}</sys:String>
+    <sys:String x:Key="Snackbar_LocalVrmLicenceCheckSkipped_Format">Проверка лицензии VRM пропущена: {0}</sys:String>
+
+    <!-- Other: Not on Dialog, but used from code -->
+    <sys:String x:Key="CommonUi_DoNothing">(Без действия)</sys:String>
+    <sys:String x:Key="CommonUi_None">(Нет)</sys:String>
+
+    <!-- Localize dependent URLs -->
+    <sys:String x:Key="URL_help_top">https://malaybaku.github.io/VMagicMirror/en</sys:String>
+    <sys:String x:Key="URL_changelog">https://malaybaku.github.io/VMagicMirror/en/changelog/</sys:String>
+    <sys:String x:Key="URL_docs_ex_tracker">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker</sys:String>
+    <sys:String x:Key="URL_docs_hand_tracking">https://malaybaku.github.io/VMagicMirror/en/docs/hand_tracking</sys:String>
+    <sys:String x:Key="URL_docs_setting_files">https://malaybaku.github.io/VMagicMirror/en/docs/setting_files</sys:String>
+    <sys:String x:Key="URL_docs_accessory">https://malaybaku.github.io/VMagicMirror/en/docs/accessory</sys:String>
+    <sys:String x:Key="URL_docs_buddy">https://malaybaku.github.io/VMagicMirror/en/docs/buddy</sys:String>
+    <sys:String x:Key="URL_docs_game_input">https://malaybaku.github.io/VMagicMirror/en/docs/game_input</sys:String>
+    <sys:String x:Key="URL_docs_vmc_protocol">https://malaybaku.github.io/VMagicMirror/en/docs/vmc_protocol</sys:String>
+    <sys:String x:Key="URL_docs_face_tracker">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker</sys:String>
+    <sys:String x:Key="URL_docs_face_tracker_blink_settings">https://malaybaku.github.io/VMagicMirror/en/docs/face_tracker#blink_tracking_settings</sys:String>
+
+    <sys:String x:Key="URL_tips_perfect_sync">https://malaybaku.github.io/VMagicMirror/en/tips/perfect_sync</sys:String>
+    <sys:String x:Key="URL_tips_texture_replace">https://malaybaku.github.io/VMagicMirror/en/tips/change_textures</sys:String>
+    <sys:String x:Key="URL_ifacialmocap_troubleshoot">https://malaybaku.github.io/VMagicMirror/en/docs/external_tracker_ifacialmocap#troubleshoot</sys:String>
+
+    <!-- NOTE: メインのdocとレポジトリが違い、かつローカライズしてない(JP only)ことに注意 -->
+    <sys:String x:Key="URL_docs_buddy_developer">https://malaybaku.github.io/VMagicMirrorBuddyDoc/</sys:String>
+
+    <sys:String x:Key="ModelLoad_Loading_Format">Загрузка модели: {0}</sys:String>
+    <sys:String x:Key="ModelLoad_Slow_Format">Модель загружается дольше обычного: {0}</sys:String>
+    <sys:String x:Key="ModelLoad_VerySlow">Загрузка модели затянулась. Если через некоторое время она не завершится, попробуйте перезапустить программу.</sys:String>
+    <!-- Guide -->
+    <sys:String x:Key="Guide_Menu">Начать обучение</sys:String>
+    <sys:String x:Key="Guide_Exit">Выйти из обучения</sys:String>
+    <sys:String x:Key="Guide_Back">Назад</sys:String>
+    <sys:String x:Key="Guide_Next">Далее</sys:String>
+    <sys:String x:Key="Guide_Skip">Пропустить</sys:String>
+    <sys:String x:Key="Guide_Title_Language">Язык интерфейса</sys:String>
+    <sys:String x:Key="Guide_Language" xml:space="preserve">Сначала выберите язык интерфейса.
+Его можно изменить в любой момент.</sys:String>
+    <sys:String x:Key="Guide_Welcome">Добро пожаловать в VMagicMirror!</sys:String>
+    <sys:String x:Key="Guide_Intro" xml:space="preserve">Здесь вы познакомитесь с основными возможностями VMagicMirror.
+
+Выйти из обучения можно в любой момент.
+Чтобы начать заново, в правом верхнем углу окна выберите «Справка» → «Начать обучение».</sys:String>
+    <sys:String x:Key="Guide_OpenTab">Чтобы продолжить, откройте вкладку «{0}». Этот раздел можно пропустить.</sys:String>
+    <sys:String x:Key="Guide_Choose" xml:space="preserve">Загрузим аватар.
+Выберите способ загрузки.</sys:String>
+    <sys:String x:Key="Guide_File">Открыть файл VRM на этом ПК</sys:String>
+    <sys:String x:Key="Guide_Hub">Войти в VRoid Hub через аккаунт pixiv</sys:String>
+    <sys:String x:Key="Guide_Embedded">Попробовать встроенный аватар VMagicMirror</sys:String>
+    <sys:String x:Key="Guide_Load_File">Выберите файл VRM. Обучение продолжится после загрузки аватара.</sys:String>
+    <sys:String x:Key="Guide_Load_Embedded">Выберите встроенный аватар. Обучение продолжится после его загрузки.</sys:String>
+    <sys:String x:Key="Guide_Load_Hub">Подключитесь к VRoid Hub. Обучение продолжится после загрузки аватара.</sys:String>
+    <sys:String x:Key="Guide_AutoLoad" xml:space="preserve">Чтобы при следующем запуске VMagicMirror этот аватар загрузился автоматически, включите этот параметр.
+
+Важно: при автоматической загрузке файла VRM с ПК программа пропускает проверку лицензии. Включайте этот параметр, только если полностью понимаете условия использования аватара.</sys:String>
+    <sys:String x:Key="Guide_Fit" xml:space="preserve">Если поза или ракурс кажутся неестественными, нажмите «Под размер аватара». Программа подстроит положение камеры, клавиатуры и других устройств под рост аватара.
+
+Позже вы сможете уточнить их положение вручную.</sys:String>
+    <sys:String x:Key="Guide_Motion" xml:space="preserve">Аватар реагирует на движения мыши и нажатия клавиш.
+
+На выбор есть несколько стилей движений.</sys:String>
+    <sys:String x:Key="Guide_TryStanding">Как оставить руки аватара опущенными при работе с клавиатурой и мышью?</sys:String>
+    <sys:String x:Key="Guide_Standing" xml:space="preserve">В разделе «Стиль движений» выберите «Стоя, руки опущены». Теперь аватар не будет поднимать руки, когда вы печатаете или двигаете мышью.
+
+После нажатия «Далее» или «Назад» вернётся стиль «По умолчанию». Чтобы оставить руки опущенными, снова выберите «Стоя, руки опущены» после обучения.</sys:String>
+    <sys:String x:Key="Guide_AskMotion">Выбрать стиль движений «По умолчанию», чтобы опробовать режим «Клавиатура и мышь»?</sys:String>
+    <sys:String x:Key="Guide_DefaultMotion">Выбрать «По умолчанию»</sys:String>
+    <sys:String x:Key="Guide_KeepMotion">Продолжить без изменений</sys:String>
+    <sys:String x:Key="Guide_Devices">В разделе «Вид» можно показать или скрыть устройства, тени и другие эффекты.</sys:String>
+    <sys:String x:Key="Guide_FreeCamera" xml:space="preserve">Включите режим «Свободная камера», чтобы выбрать ракурс в окне аватара.
+Затем выключите этот режим.
+
+Вверх, вниз и в стороны: двигайте мышь с зажатой средней кнопкой.
+Поворот: двигайте мышь с зажатой правой кнопкой.
+Вперёд и назад: прокрутите колесо мыши.</sys:String>
+    <sys:String x:Key="Guide_FreeLayout" xml:space="preserve">Включите режим «Свободная расстановка», чтобы переместить клавиатуру и другие устройства в окне аватара.
+
+Закончив, выключите этот режим.</sys:String>
+    <sys:String x:Key="Guide_Window" xml:space="preserve">Включите прозрачный фон, чтобы аватар появился прямо на рабочем столе.
+Пока фон прозрачный, аватар можно перетаскивать мышью.
+
+Выключите прозрачный фон, чтобы вернуться к обычному окну.</sys:String>
+    <sys:String x:Key="Guide_Camera" xml:space="preserve">Установите флажок «Включить веб-камеру» и выберите камеру. Аватар начнёт повторять движения вашего лица.
+
+При выключенной камере аватар будет смотреть на курсор мыши.</sys:String>
+    <sys:String x:Key="Guide_Microphone" xml:space="preserve">Установите флажок «Включить микрофон» и выберите микрофон. Аватар будет двигать губами в такт вашей речи.
+
+Если включён только микрофон, а камера выключена, лицо аватара тоже будет слегка двигаться, пока вы говорите.</sys:String>
+    <sys:String x:Key="Guide_Calibrate" xml:space="preserve">Посмотрите прямо перед собой и нажмите «Калибровать положение лица», чтобы скорректировать позу аватара.</sys:String>
+    <sys:String x:Key="Guide_AskTracker" xml:space="preserve">Дальше мы настроим трекинг лица по веб-камере. Сейчас выбран внешний трекер.
+
+Переключиться на веб-камеру?</sys:String>
+    <sys:String x:Key="Guide_KeepTracker">Оставить внешний трекер</sys:String>
+    <sys:String x:Key="Guide_UseCamera">Перейти на веб-камеру</sys:String>
+    <sys:String x:Key="Guide_SwitchCamera">Выберите «Веб-камера», чтобы сменить источник трекинга лица.</sys:String>
+    <sys:String x:Key="Guide_TrackerHelp">Как пользоваться внешним трекером</sys:String>
+    <sys:String x:Key="Guide_Reminder">Чтобы пройти обучение ещё раз, выберите «Справка» → «Начать обучение».</sys:String>
+
+    <sys:String x:Key="Guide_Done" xml:space="preserve">Вы освоили основные функции!
+Вот что ещё можно попробовать в VMagicMirror:
+
+• Добавить изображение как аксессуар аватара.
+• Включить трекинг рук, чтобы аватар повторял ваши движения.
+• Подключить iFacialMocap на iPhone для точного трекинга лица.
+• Настроить движения, освещение и эффекты в окне настроек.
+• И многое другое.
+
+Подробные инструкции есть на официальном сайте.</sys:String>
+    <sys:String x:Key="Guide_OpenHelp">Открыть официальный сайт</sys:String>
+    <!-- Guide step titles -->
+    <sys:String x:Key="Guide_Title_Choose">Загрузка аватара</sys:String>
+    <sys:String x:Key="Guide_Title_File">Загрузка аватара</sys:String>
+    <sys:String x:Key="Guide_Title_Hub">Загрузка аватара</sys:String>
+    <sys:String x:Key="Guide_Title_Embedded">Загрузка аватара</sys:String>
+    <sys:String x:Key="Guide_Title_AutoLoad">Автозагрузка (по желанию)</sys:String>
+    <sys:String x:Key="Guide_Title_Fit">Подстройка под рост аватара</sys:String>
+    <sys:String x:Key="Guide_Title_AskMotion">Выбор стиля движений</sys:String>
+    <sys:String x:Key="Guide_Title_Motion">Попробуйте подвигать аватаром</sys:String>
+    <sys:String x:Key="Guide_Title_Standing">Смена стиля движений</sys:String>
+    <sys:String x:Key="Guide_Title_Devices">Выберите, что показывать</sys:String>
+    <sys:String x:Key="Guide_Title_FreeCamera">Управление камерой</sys:String>
+    <sys:String x:Key="Guide_Title_FreeLayout">Расстановка устройств</sys:String>
+    <sys:String x:Key="Guide_Title_Window">Прозрачный фон</sys:String>
+    <sys:String x:Key="Guide_Title_AskTracker">Настройка трекинга лица</sys:String>
+    <sys:String x:Key="Guide_Title_SwitchCamera">Переход на веб-камеру</sys:String>
+    <sys:String x:Key="Guide_Title_KeepTracker">Знакомство с внешним трекером</sys:String>
+    <sys:String x:Key="Guide_Title_Camera">Настройка трекинга лица</sys:String>
+    <sys:String x:Key="Guide_Title_Microphone">Настройка трекинга лица</sys:String>
+    <sys:String x:Key="Guide_Title_Calibrate">Настройка трекинга лица</sys:String>
+    <sys:String x:Key="Guide_Title_Done">Обучение завершено</sys:String>
+    <sys:String x:Key="Guide_Title_Reminder">Как повторить обучение</sys:String>
+
+    <!-- Controls, file dialogs and credits -->
+    <sys:String x:Key="Common_Select">Выбрать…</sys:String>
+    <sys:String x:Key="Common_Device">Устройство</sys:String>
+    <sys:String x:Key="Common_Effect">Эффект</sys:String>
+    <sys:String x:Key="ExTracker_Connect">Подключить</sys:String>
+    <sys:String x:Key="EyeCalibration_Min">Мин.: </sys:String>
+    <sys:String x:Key="EyeCalibration_Value">Сейчас: </sys:String>
+    <sys:String x:Key="EyeCalibration_Max">Макс.: </sys:String>
+    <sys:String x:Key="Buddy_Log_Header">Журнал</sys:String>
+    <sys:String x:Key="Buddy_Log_Clear">Очистить журнал</sys:String>
+    <sys:String x:Key="SettingFile_PortHint">Порт (0–65535)</sys:String>
+    <sys:String x:Key="SettingFile_Slot">№ {0}</sys:String>
+    <sys:String x:Key="SettingFile_AutoSave">№ 0 (автосохранение)</sys:String>
+    <sys:String x:Key="SettingFile_Date">Дата: {0}</sys:String>
+    <sys:String x:Key="WordToMotion_TextRequired">Введите текст.</sys:String>
+    <sys:String x:Key="WordToMotion_InvalidWord">Допустимы только латинские буквы, цифры и пробелы.</sys:String>
+    <sys:String x:Key="FileDialog_AllFiles">Все файлы</sys:String>
+    <sys:String x:Key="FileDialog_SelectFile">Выбор файла: {0}</sys:String>
+    <sys:String x:Key="FileDialog_OpenVrm">Открыть файл VRM</sys:String>
+    <sys:String x:Key="FileDialog_VrmFiles">Файлы VRM</sys:String>
+    <sys:String x:Key="FileDialog_SelectBackground">Выбрать фоновое изображение</sys:String>
+    <sys:String x:Key="FileDialog_ImageFiles">Изображения</sys:String>
+    <sys:String x:Key="FileDialog_SaveSettings">Сохранить настройки VMagicMirror</sys:String>
+    <sys:String x:Key="FileDialog_LoadSettings">Загрузить настройки VMagicMirror</sys:String>
+    <sys:String x:Key="Common_SettingsTitle">Настройки VMagicMirror</sys:String>
+    <sys:String x:Key="FileDialog_SaveGameInput">Сохранить настройки игрового ввода</sys:String>
+    <sys:String x:Key="FileDialog_LoadGameInput">Загрузить настройки игрового ввода</sys:String>
+    <sys:String x:Key="UpdateDialog_Changelog">история изменений</sys:String>
+    <sys:String x:Key="About_SourceCode">Исходный код (GitHub)</sys:String>
+    <sys:String x:Key="About_Models">VMagicMirror использует модели по лицензии Creative Commons «С указанием авторства» 4.0 (CC BY 4.0).</sys:String>
+    <sys:String x:Key="About_GamepadSource">Источник (запрос на добавление модели)</sys:String>
+    <sys:String x:Key="About_SteeringSource">Источник (Sketchfab)</sys:String>
+    <sys:String x:Key="About_ModelMaterials">Для единого стиля в VMagicMirror изменены материалы моделей. Текстуры можно заменять.</sys:String>
+    <sys:String x:Key="About_OpenSource">Лицензии открытого ПО</sys:String>
+    <sys:String x:Key="About_Links">Ссылки</sys:String>
+    <sys:String x:Key="About_License">Лицензия</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LeftTrigger">Лев. курок</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LeftButton">Лев. кнопка</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_LeftStick">Лев. стик</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_DPad">Крестовина</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_RightTrigger">Пр. курок</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_RightButton">Пр. кнопка</sys:String>
+    <sys:String x:Key="GameInputKeyAssign_RightStick">Пр. стик</sys:String>
+    <sys:String x:Key="SettingFile_VrmName">Файл VRM: {0}</sys:String>
+</ResourceDictionary>

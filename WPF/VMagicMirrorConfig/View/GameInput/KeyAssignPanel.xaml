@@ -118,7 +118,7 @@
                         <md:PackIcon Style="{StaticResource HeaderPackIcon}"
                                         Kind="Settings"/>
                         <TextBlock Style="{StaticResource HeaderText}"
-                                    Text="基本設定"
+                                    Text="{DynamicResource Window_Basics}"
                                     Margin="5"
                                     />
                     </StackPanel>
@@ -197,20 +197,20 @@
                             </Grid.ColumnDefinitions>
 
                             <TextBlock Grid.Row="0" Grid.Column="0"
-                                       Text="L.Trigger"
+                                       Text="{DynamicResource GameInputKeyAssign_LeftTrigger}"
                                        />
                             <TextBlock Grid.Row="1" Grid.Column="0"
-                                       Text="L.Button"
+                                       Text="{DynamicResource GameInputKeyAssign_LeftButton}"
                                        />
 
                             <TextBlock Grid.Row="3" Grid.Column="0"
                                        Text="View"
                                        />
                             <TextBlock Grid.Row="5" Grid.Column="0"
-                                       Text="L.Stick"
+                                       Text="{DynamicResource GameInputKeyAssign_LeftStick}"
                                        />
                             <TextBlock Grid.Row="6" Grid.Column="0"
-                                       Text="L.Arrow"
+                                       Text="{DynamicResource GameInputKeyAssign_DPad}"
                                        />
 
                             <ComboBox Grid.Row="0" Grid.Column="2"
@@ -269,10 +269,10 @@
                             </Grid.ColumnDefinitions>
 
                             <TextBlock Grid.Row="0" Grid.Column="0"
-                                       Text="R.Trigger"
+                                       Text="{DynamicResource GameInputKeyAssign_RightTrigger}"
                                        />
                             <TextBlock Grid.Row="1" Grid.Column="0"
-                                       Text="R.Button"
+                                       Text="{DynamicResource GameInputKeyAssign_RightButton}"
                                        />
 
                             <TextBlock Grid.Row="3" Grid.Column="0"
@@ -293,7 +293,7 @@
                                        />
 
                             <TextBlock Grid.Row="10" Grid.Column="0"
-                                       Text="R.Stick"
+                                       Text="{DynamicResource GameInputKeyAssign_RightStick}"
                                        />
 
                             <ComboBox Grid.Row="0" Grid.Column="2"

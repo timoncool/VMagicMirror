@@ -254,7 +254,7 @@
                                   Margin="5,0"
                                   ItemsSource="{Binding TypingEffectSelections}"
                                   SelectedItem="{Binding TypingEffectItem}"
-                                  md:HintAssist.Hint="Effect"
+                                  md:HintAssist.Hint="{DynamicResource Common_Effect}"
                                   >
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>

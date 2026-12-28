@@ -62,7 +62,7 @@
                                ToolTip="{DynamicResource URL_changelog}"
                                Foreground="{StaticResource PrimaryHueMidBrush}"
                                >
-                        <Run Text="changelog" />
+                        <Run Text="{DynamicResource UpdateDialog_Changelog}" />
                     </Hyperlink>
                 </TextBlock>
             </StackPanel>
