@@ -47,18 +47,19 @@ MCP's own inspect option cannot make a separately running control endpoint read-
 
 | Catalog (control mode) | Items | Read | Write | Invoke |
 | --- | ---: | ---: | ---: | ---: |
-| Test host: real settings, simulated messaging | 211 | 184 | 148 | 27 |
-| WPF: adds Root settings and embedded avatar controls | 219 | 191 | 151 | 28 |
-| WPF with separate presets opt-in | 222 | 192 | 151 | 30 |
+| Test host: real settings, simulated messaging | 211 | 184 | 147 | 27 |
+| WPF: adds Root settings and embedded avatar controls | 219 | 191 | 150 | 28 |
+| WPF with separate presets opt-in | 222 | 192 | 150 | 30 |
 
 Read and write overlap. Inspect exposes the same items but grants zero writes
 or invokes. The test host has 92 booleans, 80 integers, 2 floating point values,
 8 strings, 2 arrays and 27 actions. These are **not** counts of visible widgets.
 At implementation time the 15 `*SettingModel.cs` files contained 200 public
 RProperty declarations (including Root, excluding comments); 186 are exposed for
-reading in live WPF, 151 for writing. No raw IP/device names, background paths,
+reading in live WPF, 150 for writing. No raw IP/device names, background paths,
 tracker calibration blobs, serialized mappings, or hotkey payloads. Device starts,
-network switches and license bypass are not writable. The integration does not
+desktop light capture (including via presets), network switches and license bypass
+are not writable. The integration does not
 attempt arbitrary ICommand, dialog, path, process, or IPC dispatch.
 
 ## Isolated test

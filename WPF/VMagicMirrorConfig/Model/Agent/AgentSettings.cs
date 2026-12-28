@@ -100,7 +100,8 @@ namespace Baku.VMagicMirrorConfig
             Int("Light.LightR", m.LightR, 0, 255);
             Int("Light.LightG", m.LightG, 0, 255);
             Int("Light.LightB", m.LightB, 0, 255);
-            Bool("Light.UseDesktopLightAdjust", m.UseDesktopLightAdjust);
+            // This switch starts a desktop capture, not just a lighting effect.
+            Property("Light.UseDesktopLightAdjust", m.UseDesktopLightAdjust, "boolean");
             Bool("Light.EnableShadow", m.EnableShadow);
             Int("Light.ShadowR", m.ShadowR, 0, 255);
             Int("Light.ShadowG", m.ShadowG, 0, 255);

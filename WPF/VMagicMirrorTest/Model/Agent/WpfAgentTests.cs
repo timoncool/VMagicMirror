@@ -39,7 +39,7 @@ namespace Baku.VMagicMirrorConfig.Test
             var snapshot = (await Call("/snapshot")).GetProperty("values");
             Assert.That(catalog.GetProperty("testHost").GetBoolean(), Is.True);
             Assert.That(items.Length, Is.EqualTo(211));
-            Assert.That(items.Count(x => x.GetProperty("write").GetBoolean()), Is.EqualTo(148));
+            Assert.That(items.Count(x => x.GetProperty("write").GetBoolean()), Is.EqualTo(147));
             Assert.That(snapshot.EnumerateObject().Count(), Is.EqualTo(184));
 
             foreach (var item in items.Where(x => x.GetProperty("read").GetBoolean()))
@@ -98,6 +98,7 @@ namespace Baku.VMagicMirrorConfig.Test
             await Assert.ThrowsAsync<InvalidDataException>(() => Call("/get", new { id }));
         }
 
+        [TestCase("Light.UseDesktopLightAdjust")]
         [TestCase("Window.EnableSpoutOutput")]
         [TestCase("Motion.EnableFaceTracking")]
         [TestCase("Motion.EnableLipSync")]
@@ -200,7 +201,7 @@ namespace Baku.VMagicMirrorConfig.Test
                 Catalog.AddPresets(_ => path, () => new SaveData
                 {
                     LayoutSetting = new LayoutSetting { CameraFov = 73 },
-                    LightSetting = new LightSetting { LightIntensity = 342 },
+                    LightSetting = new LightSetting { LightIntensity = 342, UseDesktopLightAdjust = true },
                     MotionSetting = new MotionSetting { EnableFaceTracking = true, EnableLipSync = true }
                 });
                 var slot = new { slot = 8 };
@@ -212,6 +213,8 @@ namespace Baku.VMagicMirrorConfig.Test
                 Assert.That(loaded.GetProperty("verified").GetBoolean(), Is.True);
                 Assert.That(_host.Layout.CameraFov.Value, Is.EqualTo(73));
                 Assert.That(_host.Light.LightIntensity.Value, Is.EqualTo(342));
+                Assert.That(_host.Light.UseDesktopLightAdjust.Value, Is.False);
+                Assert.That(_host.Sent, Does.Not.Contain(VmmCommands.UseDesktopLightAdjust));
                 Assert.That(_host.Sent, Does.Not.Contain(VmmCommands.EnableFaceTracking));
                 Assert.That(_host.Sent, Does.Not.Contain(VmmCommands.EnableLipSync));
             }
