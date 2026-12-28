@@ -47,7 +47,7 @@ namespace Baku.VMagicMirrorConfig
         private void RaiseSingleItemUpdated() => SingleItemUpdated?.Invoke();
 
         public event EventHandler<EventArgs>? Updated;
-        private void RaiseUpdated() => Updated?.Invoke(this, EventArgs.Empty);
+        internal void RaiseUpdated() => Updated?.Invoke(this, EventArgs.Empty);
 
         public RProperty<bool> EnableHotKey { get; }
         public RProperty<string> SerializedItems { get; } = new RProperty<string>("");

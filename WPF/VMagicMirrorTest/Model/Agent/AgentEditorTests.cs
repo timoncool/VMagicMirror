@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace Baku.VMagicMirrorConfig.Test
 {
     [Apartment(ApartmentState.STA)]
-    public class AgentEditorTests
+    public partial class AgentEditorTests
     {
         private static async Task<JsonElement> Request(IsolatedAgent h, string path, object request, bool inspect = false)
         {

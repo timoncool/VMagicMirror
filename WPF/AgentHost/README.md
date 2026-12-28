@@ -107,3 +107,27 @@ for the effective list and `vmm_invoke` for actions.
 In the isolated host only, `edit` mode uses in-memory models and simulated
 decisions. Append `--edit` to the repository's `Agent/wpf-smoke.py`
 command. The NUnit suite separately checks declines and stale decisions.
+
+### Key assignments
+
+With `VMM_WPF_EDIT=bindings`, list `wpf.HotKey.Bindings` and
+`wpf.GameInput.Bindings`. These edit the native models, **not** simulated
+key presses. `HotKey.Add`, `Bind`, `MoveUp`, `MoveDown`, `Delete` use
+zero-based row indices. Example Bind arguments:
+`{"index":0,"key":"F7","modifiers":["Control"],"action":"SetCamera","number":2}`.
+Camera and CallWtm numbers are one-based. With hotkeys already active, editing
+them can register global shortcuts, so it additionally requires the
+`devices` group, as do bindings that can turn on tracking or network input.
+
+Use `GameInput.SetKey` with `{"action":"Jump","key":"F5"}` or key
+`None` to clear. `GameInput.SetButton` accepts e.g.
+`{"button":"pad.B","action":"Punch"}` or
+`{"button":"stick.Right","action":"LookAround"}`.
+Both reset actions require `dialogs`; game-input reset also requires the
+boolean argument `allowDevices`. Restoring inactive keyboard/gamepad input
+needs **both** true and the operator's `devices` opt-in.
+
+For file-backed presets, additionally set `VMM_WPF_KEY_SLOTS` to a dedicated
+existing local directory under your control. `GameInput.SaveNew` creates
+`input-N.vmm_gi` in an unused slot (1–15). `GameInput.Load` requires slot
+and allowDevices, and accepts a native-format document, never a caller path.

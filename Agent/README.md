@@ -222,25 +222,25 @@ python -I -B -X utf8 Agent/wpf-smoke.py Agent/vmm-mcp/target/debug/vmm-mcp.exe W
 * Of **200** public WPF `RProperty` declarations in `*SettingModel.cs`,
   186 have a read binding and 150 have write bindings. The other 14
   include private paths, devices, calibration and serialized settings.
-  With all WPF options the catalog contains 234 IDs including 38 actions.
+  With all WPF options the catalog contains 248 IDs including 49 actions.
   The isolated host has 211 IDs (184 reads, 147 writes, 23 reset actions
   checked over MCP plus both camera slot operations).
 * This is **not** every UI action. The static audit also records 165 public
   ViewModel command declarations and 169 XAML command bindings. These include
   duplicates, design-time data, dialogs, navigation, clipboard, account and
-  file operations. 77 have an explicit related MCP route (47 WPF, 29 Unity,
-  one mixed). The remaining 88 have null targets in `--json`. A related
+  file operations. 88 have an explicit related MCP route (58 WPF, 29 Unity,
+  one mixed). The remaining 77 have null targets in `--json`. A related
   route may reproduce only an underlying operation, not a dialog, file
   picker or its side effects. The markup inventory counts selected binding
   and event attributes, not unique widgets. It does not establish runtime
   DataContext resolution. Static counts are separate from test evidence.
 
 The audit checks each unmatched command's **class and member**, not just
-totals. `unmappedViewModelCommands` lists the 88 by category: 5 design-time,
-23 navigation, 16 dialogs or temporary editor state, 10 files/logs,
+totals. `unmappedViewModelCommands` lists the 77 by category: 5 design-time,
+23 navigation, 16 dialogs or temporary editor state, 8 files/logs,
 9 network/update, 2 debug or unimplemented, 1 license-check preference,
-3 preset dialogs, 3 Buddy-management actions, 7 settings resets, 9 input
-bindings (see the optional [editor groups](../WPF/AgentHost/README.md)). Saving a new preset
+3 preset dialogs, 3 Buddy-management actions and 7 settings resets
+ (see the optional [editor groups](../WPF/AgentHost/README.md)). Saving a new preset
 does not reproduce all of the load/save dialog.
 
 `relatedUnityControls` identifies native operations related to 39 of the

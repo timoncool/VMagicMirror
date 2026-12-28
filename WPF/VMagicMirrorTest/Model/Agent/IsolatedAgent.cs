@@ -20,8 +20,10 @@ namespace Baku.VMagicMirrorConfig.Test
         internal bool IgnoreCamera { get; set; }
         internal TaskCompletionSource<string>? PendingQuery { get; set; }
 
+        internal GameInputSettingModel Game { get; }
+        internal HotKeySettingModel HotKeys { get; }
         internal WordToMotionSettingModel Motions { get; }
-        internal IsolatedAgent(string? editors = null, Func<string, string, Task<bool>>? decide = null)
+        internal IsolatedAgent(string? editors = null, Func<string, string, Task<bool>>? decide = null, string? inputDir = null)
         {
             Layout = new LayoutSettingModel(this, this);
             Light = new LightSettingModel(this);
@@ -31,9 +33,11 @@ namespace Baku.VMagicMirrorConfig.Test
             Catalog.AddAutomation(_automation);
             Catalog.AddBuddy(new BuddySettingModel(this, new BuddySettingsSender(this)));
             Catalog.AddExternalTracker(new ExternalTrackerSettingModel(this));
-            Catalog.AddGameInput(new GameInputSettingModel(this, new CustomMotionList(this)));
+            Game = new GameInputSettingModel(this, new CustomMotionList(this));
+            Catalog.AddGameInput(Game);
             Catalog.AddGamepad(new GamepadSettingModel(this));
-            Catalog.AddHotKey(new HotKeySettingModel(this));
+            HotKeys = new HotKeySettingModel(this);
+            Catalog.AddHotKey(HotKeys);
             Catalog.AddLight(Light);
             Catalog.AddMotion(new MotionSettingModel(this, this), new FaceMotionBlendShapeNameStore());
             Catalog.AddPreference(new PreferenceSettingModel());
@@ -46,6 +50,11 @@ namespace Baku.VMagicMirrorConfig.Test
                 Motions.ExtraBlendShapeClipNames.Add("Custom");
                 Catalog.AddMotionEditor(Motions, () => new[] { "Fixture.vrma" }, () => new[] { "hat.png" },
                     () => Motions.LoadDefaultMotionRequests(Motions.ExtraBlendShapeClipNames));
+            }
+            if (Catalog.Enabled("bindings"))
+            {
+                Catalog.AddHotKeyEditor(HotKeys, () => new[] { "hat.png" }, () => Motions.MotionRequests.Requests.Length);
+                Catalog.AddGameEditor(Game, inputDir);
             }
             Sent.Clear();
         }

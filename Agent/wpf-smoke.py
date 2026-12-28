@@ -65,9 +65,9 @@ def smoke(executable: Path, port: int, editors: bool) -> None:
                     counts["reset"] += 1
             print(f"Isolated WPF MCP round trips: {counts}")
             if editors:
-                def act(key, **args):
-                    result = call("vmm_invoke", id="wpf." + key, arguments=args)
-                    assert result["verified"], key
+                def act(control, **args):
+                    result = call("vmm_invoke", id="wpf." + control, arguments=args)
+                    assert result["verified"], control
                     return result["value"]
 
                 index = act("WordToMotion.Add")["index"]
@@ -83,6 +83,19 @@ def smoke(executable: Path, port: int, editors: bool) -> None:
                 act("WordToMotion.Delete", index=index)
                 act("WordToMotion.ResetByDefaultItems")
                 print("PASS: motion editor and MIDI (simulated approvals)")
+                act("HotKey.Reset")
+                key = act("HotKey.Add")["index"]
+                act("HotKey.Bind", index=key, key="F7", modifiers=["Control"], action="CallWtm", number=1)
+                act("HotKey.MoveUp", index=key)
+                act("HotKey.MoveDown", index=key - 1)
+                act("HotKey.Delete", index=key)
+                act("HotKey.Reset")
+                act("GameInput.SetKey", action="Jump", key="F5")
+                act("GameInput.SetKey", action="Jump", key="None")
+                act("GameInput.SetButton", button="pad.B", action="Punch")
+                assert call("vmm_get", id="wpf.GameInput.Bindings")["value"]["buttons"]["pad.B"] == "Punch"
+                act("GameInput.Reset", allowDevices=False)
+                print("PASS: binding edits; no hardware or hotkey registration")
             fov = "wpf.Layout.CameraFov"
             saved = "wpf.Layout.QuickSave2"
             old = call("vmm_get", id=fov)["value"]

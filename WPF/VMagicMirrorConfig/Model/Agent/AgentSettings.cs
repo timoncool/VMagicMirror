@@ -37,6 +37,13 @@ namespace Baku.VMagicMirrorConfig
                     () => resolver.Resolve<CustomMotionList>().CustomMotionClipNames.ToArray(),
                     () => root.Accessory.Files.Select(f => f.FileId).ToArray(),
                     resolver.Resolve<WordToMotionRuntimeConfig>().LoadDefaultItems);
+            if (catalog.Enabled("bindings"))
+            {
+                catalog.AddHotKeyEditor(resolver.Resolve<HotKeySettingModel>(),
+                    () => root.Accessory.Files.Select(f => f.FileId).ToArray(),
+                    () => root.WordToMotion.MotionRequests.Requests.Length);
+                catalog.AddGameEditor(resolver.Resolve<GameInputSettingModel>(), Environment.GetEnvironmentVariable("VMM_WPF_KEY_SLOTS"));
+            }
             return catalog;
         }
 

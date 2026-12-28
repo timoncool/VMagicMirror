@@ -483,7 +483,7 @@ namespace Baku.VMagicMirrorConfig
         }
 
 
-        private GameInputSetting BuildCurrentSetting()
+        internal GameInputSetting BuildCurrentSetting()
         {
             //NOTE: KeyboardKeyAssignの値は逐一RP<T>と同期するので再書き込みは不要
             return new GameInputSetting()
@@ -497,7 +497,7 @@ namespace Baku.VMagicMirrorConfig
             };
         }
 
-        private void ApplySetting(GameInputSetting setting)
+        internal void ApplySetting(GameInputSetting setting)
         {
             GamepadEnabled.Value = setting.GamepadEnabled;
             KeyboardEnabled.Value = setting.KeyboardEnabled;

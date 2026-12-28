@@ -166,6 +166,16 @@ def action_targets():
     route("VMCPSetting", "EnableVMCPTabOnControlPanel", "wpf.Preference.ShowVMCPTabOnControlPanel")
     route("VMCPSetting", "DisableVMCPTabOnControlPanel", "wpf.Preference.ShowVMCPTabOnControlPanel",
           "unity.EnableVMCP", "unity.EnableVMCPSend")
+    route("HotKeySettingTab", "AddNewItem", "wpf.HotKey.Add")
+    route("HotKeySettingTab", "Reset", "wpf.HotKey.Reset")
+    route("HotKeyEditItem", "KeyDown", "wpf.HotKey.Bind")
+    for op in ("MoveUp", "MoveDown", "Delete"):
+        route("HotKeyEditItem", op, "wpf.HotKey." + op)
+    for op in ("KeyDown", "ClearInput"):
+        route("GameInputKeyAssignItem", op, "wpf.GameInput.SetKey")
+    route("KeyAssign", "ResetSettings", "wpf.GameInput.Reset")
+    route("KeyAssign", "SaveSettingFile", "wpf.GameInput.SaveNew")
+    route("KeyAssign", "LoadSettingFile", "wpf.GameInput.Load")
     return routes
 
 
@@ -245,7 +255,7 @@ UNMAPPED = {
         BuddyProperty.SetFilePathStringByDialog AccessorySetting.OpenAccessoryFolder
         BuddySetting.OpenBuddyFolder BuddyItem.CopyLogMessage BuddyItem.ClearLog
         BuddyItem.OpenLogFile Home.ExportSettingToFile Home.ImportSettingFromFile
-        KeyAssign.SaveSettingFile KeyAssign.LoadSettingFile
+
     """,
     "network-or-update": """
         FaceTracker.RefreshIFacialMocapTarget FaceTracker.RefreshMachineIpAddress Help.CheckUpdate
@@ -269,11 +279,6 @@ UNMAPPED = {
         FaceTracker.ResetWebCameraHighPowerModeSettings FaceTracker.ResetExternalTrackerSettings
         FaceTracker.ResetFaceSwitchSetting DeviceConnection.ResetGamepadSetting
         FaceSetting.ResetFaceBasicSetting Home.ResetToDefault WindowSetting.ResetWindowPosition
-    """,
-    "input-bindings": """
-        GameInputKeyAssignItem.KeyDown GameInputKeyAssignItem.ClearInput KeyAssign.ResetSettings
-        HotKeyEditItem.KeyDown HotKeyEditItem.MoveUp HotKeyEditItem.MoveDown HotKeyEditItem.Delete
-        HotKeySettingTab.AddNewItem HotKeySettingTab.Reset
     """,
 }
 
@@ -359,10 +364,10 @@ BASELINE = {
     "wpf_properties": 200,
     "wpf_properties_readable": 186,
     "wpf_properties_writable": 150,
-    "wpf_catalog": 234,
-    "wpf_actions": 38,
+    "wpf_catalog": 248,
+    "wpf_actions": 49,
     "viewmodel_commands": 165,
-    "viewmodel_related_routes": 77,
+    "viewmodel_related_routes": 88,
     "wpf_properties_with_related_native_route": 39,
     "xaml_binding_or_event_sites": 612,
     "xaml_command_bindings": 169,
