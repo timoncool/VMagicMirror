@@ -145,7 +145,11 @@ def action_targets():
     route("Home", "TakeScreenshot", "unity.TakeScreenshot")
     route("Home", "OpenScreenshotFolder", "unity.OpenScreenshotFolder")
     route("Home", "ConnectToVRoidHub", "unity.OpenVRoidSdkUi")
-    route("WordToMotionItem", "Play", "wpf.WordToMotion.Play")
+    for name in ("Play", "Edit", "MoveUp", "MoveDown", "Delete"):
+        route("WordToMotionItem", name, "wpf.WordToMotion." + name)
+    route("WordToMotionSetting", "AddNewItem", "wpf.WordToMotion.Add")
+    route("WordToMotionSetting", "ResetByDefaultItems", "wpf.WordToMotion.ResetByDefaultItems")
+    route("BlendShapeItem", "ForgetThisClip", "wpf.WordToMotion.ForgetClip")
     for clip in ("Clap", "Nod", "Shake"):
         route("InstantWtm", clip, "unity.PlayWordToMotionItem")
     route("AccessorySetting", "ReloadFiles", "unity.ReloadAccessoryFiles")
@@ -271,11 +275,6 @@ UNMAPPED = {
         HotKeyEditItem.KeyDown HotKeyEditItem.MoveUp HotKeyEditItem.MoveDown HotKeyEditItem.Delete
         HotKeySettingTab.AddNewItem HotKeySettingTab.Reset
     """,
-    "motion-editing": """
-        BlendShapeItem.ForgetThisClip WordToMotionSetting.AddNewItem WordToMotionSetting.ResetByDefaultItems
-        WordToMotionItem.MoveUp WordToMotionItem.MoveDown WordToMotionItem.Edit
-        WordToMotionItem.Delete
-    """,
 }
 
 
@@ -360,10 +359,10 @@ BASELINE = {
     "wpf_properties": 200,
     "wpf_properties_readable": 186,
     "wpf_properties_writable": 150,
-    "wpf_catalog": 222,
-    "wpf_actions": 30,
+    "wpf_catalog": 234,
+    "wpf_actions": 38,
     "viewmodel_commands": 165,
-    "viewmodel_related_routes": 70,
+    "viewmodel_related_routes": 77,
     "wpf_properties_with_related_native_route": 39,
     "xaml_binding_or_event_sites": 612,
     "xaml_command_bindings": 169,

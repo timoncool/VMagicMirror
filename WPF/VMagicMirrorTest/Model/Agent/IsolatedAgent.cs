@@ -20,11 +20,13 @@ namespace Baku.VMagicMirrorConfig.Test
         internal bool IgnoreCamera { get; set; }
         internal TaskCompletionSource<string>? PendingQuery { get; set; }
 
-        internal IsolatedAgent()
+        internal WordToMotionSettingModel Motions { get; }
+        internal IsolatedAgent(string? editors = null, Func<string, string, Task<bool>>? decide = null)
         {
             Layout = new LayoutSettingModel(this, this);
             Light = new LightSettingModel(this);
             _automation = new AutomationSettingModel(this);
+            Catalog.ConfigureEditors(editors, decide);
             Catalog.AddLayout(Layout);
             Catalog.AddAutomation(_automation);
             Catalog.AddBuddy(new BuddySettingModel(this, new BuddySettingsSender(this)));
@@ -37,7 +39,14 @@ namespace Baku.VMagicMirrorConfig.Test
             Catalog.AddPreference(new PreferenceSettingModel());
             Catalog.AddVMCP(new VMCPSettingModel(this, this));
             Catalog.AddWindow(new WindowSettingModel(this));
-            Catalog.AddWordToMotion(new WordToMotionSettingModel(this, this));
+            Motions = new WordToMotionSettingModel(this, this);
+            Catalog.AddWordToMotion(Motions);
+            if (Catalog.Enabled("motion"))
+            {
+                Motions.ExtraBlendShapeClipNames.Add("Custom");
+                Catalog.AddMotionEditor(Motions, () => new[] { "Fixture.vrma" }, () => new[] { "hat.png" },
+                    () => Motions.LoadDefaultMotionRequests(Motions.ExtraBlendShapeClipNames));
+            }
             Sent.Clear();
         }
 

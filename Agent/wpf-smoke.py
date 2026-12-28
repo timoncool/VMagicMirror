@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 
 
-def smoke(executable: Path, port: int) -> None:
+def smoke(executable: Path, port: int, editors: bool) -> None:
     if not 1 <= port <= 65535 or port in {47800, 47801}:
         raise ValueError("Pass the isolated test host's non-default port.")
     env = dict(os.environ, VMM_WPF_PORT=str(port), VMM_BRIDGE_PORT="47800")
@@ -64,6 +64,25 @@ def smoke(executable: Path, port: int) -> None:
                     assert reset["verified"], key
                     counts["reset"] += 1
             print(f"Isolated WPF MCP round trips: {counts}")
+            if editors:
+                def act(key, **args):
+                    result = call("vmm_invoke", id="wpf." + key, arguments=args)
+                    assert result["verified"], key
+                    return result["value"]
+
+                index = act("WordToMotion.Add")["index"]
+                patch = dict(word="smoke", motionType=1, clip="Nod", accessory="hat.png",
+                             face={"Happy": 80}, extraFace={"Custom": 50}, duration=1.5)
+                act("WordToMotion.Edit", index=index, patch=patch)
+                entry = call("vmm_get", id="wpf.WordToMotion.Entries")["value"][index]
+                assert entry["word"] == "smoke" and entry["face"]["Happy"] == 80
+                act("WordToMotion.MoveUp", index=index)
+                act("WordToMotion.MoveDown", index=index - 1)
+                act("WordToMotion.SetMidiNote", index=0, note=56)
+                act("WordToMotion.ForgetClip", name="Custom")
+                act("WordToMotion.Delete", index=index)
+                act("WordToMotion.ResetByDefaultItems")
+                print("PASS: motion editor and MIDI (simulated approvals)")
             fov = "wpf.Layout.CameraFov"
             saved = "wpf.Layout.QuickSave2"
             old = call("vmm_get", id=fov)["value"]
@@ -86,17 +105,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("executable", type=Path)
     parser.add_argument("host", type=Path, help="VMagicMirrorAgentHost.exe, never a real VMM executable")
+    parser.add_argument("--edit", action="store_true", help="test isolated editors with simulated decisions")
     args = parser.parse_args()
     if args.host.stem != "VMagicMirrorAgentHost":
         parser.error("Expected isolated test executable VMagicMirrorAgentHost")
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
-    with subprocess.Popen([str(args.host.resolve()), "control", str(port)], stdin=subprocess.PIPE,
+    with subprocess.Popen([str(args.host.resolve()), "edit" if args.edit else "control", str(port)], stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE, encoding="utf-8") as host:
         try:
             if not host.stdout.readline().strip().lower().startswith("ready"):
                 raise RuntimeError("WPF test host failed to start")
-            smoke(args.executable, port)
+            smoke(args.executable, port, args.edit)
         finally:
             host.communicate(input="\n", timeout=6)

@@ -15,6 +15,7 @@ namespace Baku.VMagicMirrorConfig
             var resolver = ModelResolver.Instance;
             var root = resolver.Resolve<RootSettingModel>();
             var catalog = new AgentCatalog();
+            catalog.ConfigureEditors(Environment.GetEnvironmentVariable("VMM_WPF_EDIT"));
             catalog.AddLayout(root.Layout);
             catalog.AddRoot(root, resolver.Resolve<AvatarLoader>(), resolver.Resolve<IMessageReceiver>());
             if (Environment.GetEnvironmentVariable("VMM_WPF_PRESETS") == "save")
@@ -31,6 +32,11 @@ namespace Baku.VMagicMirrorConfig
             catalog.AddVMCP(root.VMCP);
             catalog.AddWindow(root.Window);
             catalog.AddWordToMotion(root.WordToMotion);
+            if (catalog.Enabled("motion"))
+                catalog.AddMotionEditor(root.WordToMotion,
+                    () => resolver.Resolve<CustomMotionList>().CustomMotionClipNames.ToArray(),
+                    () => root.Accessory.Files.Select(f => f.FileId).ToArray(),
+                    resolver.Resolve<WordToMotionRuntimeConfig>().LoadDefaultItems);
             return catalog;
         }
 

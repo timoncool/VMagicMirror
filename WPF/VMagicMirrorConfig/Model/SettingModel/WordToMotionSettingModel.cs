@@ -198,6 +198,13 @@ namespace Baku.VMagicMirrorConfig
             }
         }
 
+        // Keep reload notifications and both native serializers in one place.
+        internal void ReplaceRequests(MotionRequest[] items)
+        {
+            MotionRequests = new MotionRequestCollection(items);
+            SaveMotionRequests();
+        }
+
         public void AddNewItem()
         {
             var request = MotionRequests.Requests.ToList();

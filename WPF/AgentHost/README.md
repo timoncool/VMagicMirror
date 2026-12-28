@@ -80,3 +80,30 @@ false. The test host never opens the GUI, connects to Unity, or loads the user
 profile. NUnit exercises opt-in preset I/O on a unique disposable test file only.
 The headless checks do not establish live Unity rendering, profile startup,
 interactive UI behavior, or embedded-avatar loading.
+
+
+## Additional editor groups
+
+`VMM_WPF_EDIT` is a comma-separated opt-in list in the WPF process. It
+does nothing by itself: WPF control or inspect must also be enabled. The
+table above covers the base profiles only. Use the live MCP `vmm_catalog`
+for the effective list and `vmm_invoke` for actions.
+
+* `motion`: exposes the local trigger words, face weights, available clip
+  and accessory IDs, and MIDI assignments. Read `wpf.WordToMotion.Choices`,
+  `Entries` and `MidiNotes`. Invoke `wpf.WordToMotion.Add` with `{}`, then
+  `wpf.WordToMotion.Edit` with e.g.
+  `{"index":0,"patch":{"word":"hello","motionType":1,"clip":"Wave","useFace":true,"face":{"Happy":80}}}`.
+  Indices are zero-based. Use `MoveUp`, `MoveDown`, or `SetMidiNote`
+  (`{"index":0,"note":60}`, -1 clears). No MIDI input starts. The model
+  serializes the saved VRM0 names and IPC VRM1 names itself.
+* `dialogs`: enables native confirmation requests for the other selected
+  groups. With `motion,dialogs`, also use `Delete` with an index,
+  `ForgetClip` with a listed extra face name, and `ResetByDefaultItems`.
+  Never treat `awaiting-native-confirmation` as success: read
+  `wpf.Agent.LastApproval` for the same ticket. A rejection or stale
+  target cannot apply the requested edit. Only one prompt at a time.
+
+In the isolated host only, `edit` mode uses in-memory models and simulated
+decisions. Append `--edit` to the repository's `Agent/wpf-smoke.py`
+command. The NUnit suite separately checks declines and stale decisions.
