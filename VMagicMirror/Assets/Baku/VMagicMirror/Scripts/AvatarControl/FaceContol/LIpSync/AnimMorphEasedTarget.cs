@@ -76,6 +76,9 @@ namespace Baku.VMagicMirror
                 command => _adjustLipSyncByVolume = command.ToBoolean());
         }
         
+        private readonly VowelEnvelope _envelope = new VowelEnvelope();
+        private bool _softVisemes;
+
         private void Start()
         {
             _context = GetComponent<VmmLipSyncContextBase>();
@@ -84,6 +87,7 @@ namespace Baku.VMagicMirror
                 LogOutput.Instance.Write("同じGameObjectにOVRLipSyncContextBaseを継承したクラスが見つかりません。");
             }
             _context.Smoothing = smoothAmount;
+            _softVisemes = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "--soft-visemes") >= 0;
         }
 
         private void Update()
@@ -100,6 +104,18 @@ namespace Baku.VMagicMirror
                 !(_context.GetCurrentPhonemeFrame() is OVRLipSync.Frame frame)
                 )
             {
+                return;
+            }
+
+            if (_softVisemes)
+            {
+                _envelope.Update(frame.Visemes, (int)OVRLipSync.Viseme.aa, weightThreshold * 0.01f,
+                    _adjustLipSyncByVolume ? GetLipSyncFactorByVolume() : 1f, Time.deltaTime);
+                _lipSyncSource.A = _envelope[0];
+                _lipSyncSource.E = _envelope[1];
+                _lipSyncSource.I = _envelope[2];
+                _lipSyncSource.O = _envelope[3];
+                _lipSyncSource.U = _envelope[4];
                 return;
             }
 
@@ -186,6 +202,7 @@ namespace Baku.VMagicMirror
         
         private void UpdateToClosedMouth()
         {
+            _envelope.Reset();
             foreach(var key in _keys)
             {
                 _blendShapeWeights[key] = 0.0f;
