@@ -309,6 +309,9 @@ png画像やglb/gltfモデルが利用可能です。</sys:String>
 
     <sys:String x:Key="Buddy_Log_FatalError">サブキャラの起動時、または実行中にエラーが発生しました:</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Copy">テキストをコピー</sys:String>
+    <sys:String x:Key="DialogTitle_AgentCopyBuddyLog">エージェントからのリクエスト：{0}</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyLog">サブキャラのログ全体をクリップボードにコピーしますか？</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyError">重大なエラーのメッセージをクリップボードにコピーしますか？</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Ignore">無視して閉じる</sys:String>
 
     <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">インタラクションAPIを使用 (Standard Editionではオンにするとエフェクトがかかります)</sys:String>

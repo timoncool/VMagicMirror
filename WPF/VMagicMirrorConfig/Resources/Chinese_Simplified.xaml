@@ -303,6 +303,9 @@
 
     <sys:String x:Key="Buddy_Log_FatalError">发生严重错误：</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Copy">复制文本</sys:String>
+    <sys:String x:Key="DialogTitle_AgentCopyBuddyLog">代理请求：{0}</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyLog">将伙伴的全部日志复制到剪贴板吗？</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyError">将严重错误信息复制到剪贴板吗？</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Ignore">忽略错误</sys:String>
 
     <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">使用交互 API（标准版会显示特效）</sys:String>

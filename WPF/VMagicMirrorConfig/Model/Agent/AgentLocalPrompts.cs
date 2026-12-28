@@ -51,15 +51,15 @@ namespace Baku.VMagicMirrorConfig
             var error = buddy.CurrentFatalError.Value;
             var name = new string(buddy.DisplayName.Value
                 .Where(c => char.IsLetterOrDigit(c) || c is ' ' or '_' or '-').Take(60).ToArray());
-            string text = developer
-                ? "Copy all current Buddy log messages to the system clipboard?\nСкопировать весь текущий журнал Buddy в буфер обмена?"
-                : "Copy the current Buddy fatal error to the system clipboard?\nСкопировать текущую критическую ошибку Buddy в буфер обмена?";
-            var result = await main.ShowMessageAsync("VMagicMirror · MCP · Buddy: " + name,
-                text + "\n\nOther apps may read the clipboard. Другие приложения могут прочитать буфер.",
+            var title = string.Format(LocalizedString.GetString("DialogTitle_AgentCopyBuddyLog"), name);
+            var text = LocalizedString.GetString(developer
+                ? "DialogMessage_AgentCopyBuddyLog"
+                : "DialogMessage_AgentCopyBuddyError");
+            var result = await main.ShowMessageAsync(title, text,
                 MessageDialogStyle.AffirmativeAndNegative,
                 new MetroDialogSettings
                 {
-                    AffirmativeButtonText = "Copy / Копировать",
+                    AffirmativeButtonText = LocalizedString.GetString("Buddy_Log_FatalError_Copy"),
                     NegativeButtonText = LocalizedString.GetString("Common_Cancel"),
                     DefaultButtonFocus = MessageDialogResult.Negative,
                     DialogResultOnCancel = MessageDialogResult.Negative,

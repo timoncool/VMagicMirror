@@ -303,6 +303,9 @@ PNG 이미지와 GLB/GLTF 3D 모델을 사용할 수 있습니다.</sys:String>
 
     <sys:String x:Key="Buddy_Log_FatalError">버디 시작·실행 중 치명적 오류:</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Copy">텍스트 복사</sys:String>
+    <sys:String x:Key="DialogTitle_AgentCopyBuddyLog">에이전트 요청: {0}</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyLog">버디의 전체 로그를 클립보드에 복사할까요?</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyError">치명적 오류 메시지를 클립보드에 복사할까요?</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Ignore">무시하고 닫기</sys:String>
 
     <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">상호작용 API 사용 (표준 에디션에서는 시각 효과 표시)</sys:String>

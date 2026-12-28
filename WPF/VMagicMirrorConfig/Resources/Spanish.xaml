@@ -304,6 +304,9 @@ La edición completa permite quitarlo.</sys:String>
 
     <sys:String x:Key="Buddy_Log_FatalError">Error grave:</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Copy">Copiar texto</sys:String>
+    <sys:String x:Key="DialogTitle_AgentCopyBuddyLog">Solicitud del agente: {0}</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyLog">¿Copiar todo el registro del personaje secundario al portapapeles?</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyError">¿Copiar el mensaje de error grave al portapapeles?</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Ignore">Ignorar error</sys:String>
 
     <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">Usar la API de interacción (efecto visual en la edición estándar)</sys:String>

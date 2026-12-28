@@ -304,6 +304,9 @@
 
     <sys:String x:Key="Buddy_Log_FatalError">Критическая ошибка:</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Copy">Копировать текст</sys:String>
+    <sys:String x:Key="DialogTitle_AgentCopyBuddyLog">Запрос агента: {0}</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyLog">Скопировать весь журнал спутника в буфер обмена?</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyError">Скопировать текст критической ошибки в буфер обмена?</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Ignore">Игнорировать</sys:String>
 
     <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">Использовать API взаимодействия (в стандартной версии появится эффект)</sys:String>

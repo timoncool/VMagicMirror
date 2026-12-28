@@ -307,6 +307,9 @@ Get Full Edition to remove the effect.</sys:String>
 
     <sys:String x:Key="Buddy_Log_FatalError">Fatal Error Happened:</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Copy">Copy Text</sys:String>
+    <sys:String x:Key="DialogTitle_AgentCopyBuddyLog">Agent request: {0}</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyLog">Copy the entire Buddy log to the clipboard?</sys:String>
+    <sys:String x:Key="DialogMessage_AgentCopyBuddyError">Copy the fatal error message to the clipboard?</sys:String>
     <sys:String x:Key="Buddy_Log_FatalError_Ignore">Ignore Error</sys:String>
 
     <sys:String x:Key="Buddy_InteractionApiEnabled_StandardEdition">Use Interaction API (In Standard Edition, it leads visual effect)</sys:String>
