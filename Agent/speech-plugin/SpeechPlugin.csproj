@@ -17,8 +17,7 @@
     <Reference Include="Oculus.LipSync" HintPath="$(ManagedDir)/Oculus.LipSync.dll" Private="false"/>
     <Reference Include="UnityEngine" HintPath="$(ManagedDir)/UnityEngine.dll" Private="false"/>
     <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false"/>
-    <Reference Include="UnityEngine.AnimationModule" HintPath="$(ManagedDir)/UnityEngine.AnimationModule.dll" Private="false"/>
-    <Reference Include="UniHumanoid" HintPath="$(ManagedDir)/UniHumanoid.dll" Private="false"/>
-    <Reference Include="VRM10" HintPath="$(ManagedDir)/VRM10.dll" Private="false"/>
+    <!-- Keep the experimental pose generator out of the shipped player. -->
+    <Compile Remove="RenderPose.cs;SpeechIdle.cs;VoiceMotion.cs"/>
   </ItemGroup>
 </Project>

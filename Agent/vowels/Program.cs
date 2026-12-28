@@ -55,3 +55,36 @@ foreach (var rate in new[] {30, 60, 120})
 }
 Console.WriteLine("Passed: connected speech 30/60/120 Hz, blend, closure over remaining vowels, release, quiet, invalid input, reset");
 IdleChecks.Run();
+
+foreach (int fps in new[] { 30, 60, 120 })
+{
+    const float blend = .5f;
+    float dt = 1f / fps;
+    float remaining = 0, weight = 0;
+    bool active = false;
+    void Tick(bool talking)
+    {
+        // Match the 5.4.0 CalculateAngles switch and weight update, then run the adapter.
+        if (remaining > 0) remaining -= dt;
+        if (talking != active && remaining <= 0) { active = talking; remaining = 1; }
+        weight = Math.Clamp(weight + dt / blend * (active ? 1 : -1), 0f, 1f);
+        remaining = VMagicMirror.SpeechPlugin.VoicePause.Hold(talking, weight, remaining, 1f);
+    }
+    Tick(false);
+    Check(!active && remaining == 0);
+    Tick(true);
+    Check(active && remaining == 1);
+    for (int i = 0; i < 2 * fps; ++i) Tick(true);
+    for (int gap = 0; gap < 3; ++gap)
+    {
+        for (int i = 0; i < fps * 0.75f; ++i) { Tick(false); Check(active && weight == 1); }
+        Tick(true);
+    }
+    for (int i = 0; i < fps; ++i) Tick(false);
+    Check(!active);
+    for (int i = 0; i < fps; ++i) Tick(false);
+    Check(!active && weight == 0);
+    Tick(true);
+    Check(active);
+}
+Console.WriteLine("Passed: original motion timing, brief pauses, silence and resumption at 30/60/120 Hz");

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace VMagicMirror.SpeechPlugin
 {
-    [BepInPlugin(Id, "VMagicMirror Connected Speech", "1.1.0")]
+    [BepInPlugin(Id, "VMagicMirror Connected Speech", "1.1.1")]
     [BepInProcess("VMagicMirror.exe")]
     public sealed class SpeechPlugin : BaseUnityPlugin
     {
@@ -43,10 +43,8 @@ namespace VMagicMirror.SpeechPlugin
             try
             {
                 _idle = new Harmony(Id + ".idle");
-                _idle.PatchAll(typeof(VoiceMotion.Audio));
-                _idle.PatchAll(typeof(VoiceMotion.VoiceGate));
-                _idle.PatchAll(typeof(VoiceMotion.AfterSolve));
-                Logger.LogInfo("Conversational idle active for microphone-only motion");
+                _idle.PatchAll(typeof(VoicePauseGuard));
+                Logger.LogInfo("Stock voice motion with short-pause guard active");
             }
             catch (Exception e)
             {
@@ -55,13 +53,24 @@ namespace VMagicMirror.SpeechPlugin
             }
         }
 
-        private void Update() => VoiceMotion.Restore();
-
         private void OnDestroy()
         {
             _idle?.UnpatchSelf();
-            VoiceMotion.Clear();
             _patch?.UnpatchSelf();
+        }
+
+        // VMM itself gates this method on voice motion and no face tracking.
+        // Leave its two motion generators, gaze, IK and lip sync untouched.
+        [HarmonyPatch(typeof(NonImageBasedMotion), "CalculateAngles")]
+        private static class VoicePauseGuard
+        {
+            [HarmonyPostfix]
+            private static void Hold(bool ____rawUseActiveJitter, float ____actionBlendWeight,
+                ref float ____activeSwitchCountDown, float ___activeSwitchCoolDownDuration)
+            {
+                ____activeSwitchCountDown = VoicePause.Hold(____rawUseActiveJitter,
+                    ____actionBlendWeight, ____activeSwitchCountDown, ___activeSwitchCoolDownDuration);
+            }
         }
 
         [HarmonyPatch(typeof(AnimMorphEasedTarget), "Update")]
