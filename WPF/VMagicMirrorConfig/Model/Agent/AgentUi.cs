@@ -192,17 +192,12 @@ namespace Baku.VMagicMirrorConfig
             Ui<BuddySettingViewModel>("Ui.BuddySetting.OpenFullEditionDownloadUrl", vm => vm.OpenFullEditionDownloadUrlCommand, "links");
             Ui<BuddySettingViewModel>("Ui.BuddySetting.ReloadAll", vm => vm.ReloadAllCommand, "files buddy");
             Ui<ColorEditViewModel>("Ui.ColorEdit.Close", vm => vm.CloseCommand, "");
-            Ui<DeviceConnectionViewModel>("Ui.DeviceConnection.ResetGamepadSetting", vm => vm.ResetGamepadSettingCommand, "devices");
-            Ui<FaceSettingViewModel>("Ui.FaceSetting.ResetFaceBasicSetting", vm => vm.ResetFaceBasicSettingCommand, "devices");
             Ui<FaceTrackerViewModel>("Ui.FaceTracker.OpenEyeCalibrationWindow", vm => vm.OpenEyeCalibrationWindowCommand, "devices");
             Ui<FaceTrackerViewModel>("Ui.FaceTracker.OpenIFMTroubleShoot", vm => vm.OpenIFMTroubleShootCommand, "links");
             Ui<FaceTrackerViewModel>("Ui.FaceTracker.OpenInstructionUrl", vm => vm.OpenInstructionUrlCommand, "links");
             Ui<FaceTrackerViewModel>("Ui.FaceTracker.OpenPerfectSyncTipsUrl", vm => vm.OpenPerfectSyncTipsUrlCommand, "links");
             Ui<FaceTrackerViewModel>("Ui.FaceTracker.RefreshIFacialMocapTarget", vm => vm.RefreshIFacialMocapTargetCommand, "network");
             Ui<FaceTrackerViewModel>("Ui.FaceTracker.RefreshMachineIpAddress", vm => vm.RefreshMachineIpAddressCommand, "network");
-            Ui<FaceTrackerViewModel>("Ui.FaceTracker.ResetExternalTrackerSettings", vm => vm.ResetExternalTrackerSettingsCommand, "devices");
-            Ui<FaceTrackerViewModel>("Ui.FaceTracker.ResetFaceSwitchSetting", vm => vm.ResetFaceSwitchSettingCommand, "devices");
-            Ui<FaceTrackerViewModel>("Ui.FaceTracker.ResetWebCameraHighPowerModeSettings", vm => vm.ResetWebCameraHighPowerModeSettingsCommand, "devices");
             Ui<FaceTrackerViewModel>("Ui.FaceTracker.ShowMissingBlendShapeNotification", vm => vm.ShowMissingBlendShapeNotificationCommand, "");
             Ui<FaceTrackerEyeCalibrationViewModel>("Ui.FaceTrackerEyeCalibration.OpenDocUrl", vm => vm.OpenDocUrlCommand, "links");
             Ui<FaceTrackerEyeCalibrationViewModel>("Ui.FaceTrackerEyeCalibration.ResetCurrentBlendShapeValue", vm => vm.ResetCurrentBlendShapeValueCommand, "");

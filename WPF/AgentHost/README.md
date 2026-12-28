@@ -161,7 +161,7 @@ to the listener, not just the MCP client. Only use with trusted software.
    the last ticket. Refresh targets after changing views; the command,
    enabled state and instance are rechecked on the WPF dispatcher.
 
-The `ui,dialogs` combination alone does **not** grant all 67 routes.
+The `ui,dialogs` combination alone does **not** grant all 62 routes.
 Add only the required groups, listed per action in the offline
 `python Agent/audit.py --json` → `mountedUiRoutes`:
 
@@ -184,3 +184,23 @@ toggle, profile wipe or debug message transfer. The isolated host tests
 two real command owners without a WPF visual tree, not every interactive
 flow. A listed selector does not guarantee the corresponding view is
 mounted or available in this edition.
+
+### Additional category resets
+
+`VMM_WPF_EDIT=resets,dialogs` adds
+`wpf.ExternalTracker.ResetFaceSwitchSetting` with `{"confirm":true}`.
+It also resets the tracking-lost expression. Add `devices` and pass
+`{"confirm":true,"allowDevices":true}` for
+`wpf.Motion.ResetFaceBasicSetting`,
+`wpf.Motion.ResetWebCameraHighPowerModeSettings` or
+`wpf.Gamepad.ResetGamepadSetting`. Defaults can **start camera,
+microphone or gamepad input**. The high-power reset also restores
+external Perfect Sync. `wpf.ExternalTracker.ResetExternalTrackerSettings`
+additionally requires the `network` group and `"allowNetwork":true`;
+it clears calibration and target settings but preserves face switches.
+
+These five operations use the native models, not mounted view controls.
+The flags never replace the local user's decision. Read
+`wpf.Agent.LastApproval` for the ticket's result: a stale category,
+a canceled dialog or a readback mismatch cannot report success.
+Verification compares all affected model fields, not the device state.

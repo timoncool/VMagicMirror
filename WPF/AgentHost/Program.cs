@@ -19,7 +19,7 @@ internal static class Program
 
         var dispatcher = Dispatcher.CurrentDispatcher;
         using var fixture = args[0] == "edit"
-            ? new IsolatedAgent("motion,dialogs,bindings,ui,updates", (_, _) => Task.FromResult(true))
+            ? new IsolatedAgent("motion,dialogs,bindings,ui,updates,resets,devices,network", (_, _) => Task.FromResult(true))
             : new IsolatedAgent();
         using var agent = new WpfAgent(port, args[0] == "inspect", fixture.Catalog, dispatcher);
         agent.Start();

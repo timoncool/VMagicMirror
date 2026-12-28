@@ -45,6 +45,8 @@ namespace Baku.VMagicMirrorConfig
                 catalog.AddGameEditor(resolver.Resolve<GameInputSettingModel>(), Environment.GetEnvironmentVariable("VMM_WPF_KEY_SLOTS"));
             }
             catalog.AddUi();
+            if (catalog.Enabled("resets") && catalog.Enabled("dialogs"))
+                catalog.AddCategoryResets(root.Motion, root.Gamepad, root.ExternalTracker, resolver.Resolve<MicrophoneStatus>());
             return catalog;
         }
 

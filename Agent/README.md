@@ -231,7 +231,7 @@ python -I -B -X utf8 Agent/wpf-smoke.py Agent/vmm-mcp/target/debug/vmm-mcp.exe W
   ViewModel command declarations and 169 XAML command bindings. These include
   duplicates, design-time data, dialogs, navigation, clipboard, account and
   file operations. 155 have a related MCP route (125 WPF, 29 Unity,
-  one mixed). **67 of the 155 require an enabled command in a mounted WPF
+  one mixed). **62 of the 155 require an enabled command in a mounted WPF
   view** and additional opt-ins, not headless equivalents. The remaining 10 have null targets in `--json`. A related
   route may reproduce only an underlying operation, not a dialog, file
   picker or its side effects. The markup inventory counts selected binding

@@ -96,6 +96,12 @@ def smoke(executable: Path, port: int, editors: bool) -> None:
                 assert call("vmm_get", id="wpf.GameInput.Bindings")["value"]["buttons"]["pad.B"] == "Punch"
                 act("GameInput.Reset", allowDevices=False)
                 print("PASS: binding edits; no hardware or hotkey registration")
+                act("ExternalTracker.ResetFaceSwitchSetting", confirm=True)
+                act("ExternalTracker.ResetExternalTrackerSettings", confirm=True, allowDevices=True, allowNetwork=True)
+                for key in ("Motion.ResetWebCameraHighPowerModeSettings", "Motion.ResetFaceBasicSetting",
+                            "Gamepad.ResetGamepadSetting"):
+                    act(key, confirm=True, allowDevices=True)
+                print("PASS: five category resets with group opt-ins and simulated decisions")
                 targets = call("vmm_get", id="wpf.Ui.Targets")["value"]
                 assert len(targets) == 2
                 for site in targets:

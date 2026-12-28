@@ -57,10 +57,10 @@ def settings():
 
     bindings = {}
     for path in sorted((WPF / "Model/Agent").glob("Agent*.cs")):
-        for match in re.finditer(r'\b(Bool|Int|Float|Property|Action|Reset|_items\.Add)\(\s*"([\w.]+)"([^;]*)',
+        for match in re.finditer(r'\b(Bool|Int|Float|Property|Action|Reset|ModelReset|_items\.Add)\(\s*"([\w.]+)"([^;]*)',
                                  source(path)):
             kind, name, tail = match.groups()
-            if kind in ("Action", "Reset"):
+            if kind in ("Action", "Reset", "ModelReset"):
                 mode = "invoke"
             elif kind == "_items.Add" or (kind == "Property" and
                                          not re.match(r'\s*,\s*\w+\.\w+,\s*"\w+"\s*,', tail)):
@@ -153,6 +153,11 @@ def action_targets():
     for section in ("FaceEye", "FaceBlendShape", "PerfectSync"):
         route("FaceSetting", f"Reset{section}Setting", f"wpf.Motion.Reset{section}Setting")
     route("MotionSetting", "ResetCustomHandDownPose", "unity.ResetCustomHandDownPose")
+    route("FaceSetting", "ResetFaceBasicSetting", "wpf.Motion.ResetFaceBasicSetting")
+    route("DeviceConnection", "ResetGamepadSetting", "wpf.Gamepad.ResetGamepadSetting")
+    route("FaceTracker", "ResetWebCameraHighPowerModeSettings", "wpf.Motion.ResetWebCameraHighPowerModeSettings")
+    for op in ("ResetExternalTrackerSettings", "ResetFaceSwitchSetting"):
+        route("FaceTracker", op, "wpf.ExternalTracker." + op)
     route("Face", "CalibrateFace", "unity.CalibrateFace")
     route("FaceTracker", "CalibrateWebCamera", "unity.CalibrateFace")
     route("FaceTracker", "Calibrate", "unity.ExTrackerCalibrate")
@@ -352,7 +357,7 @@ BASELINE = {
     "wpf_actions": 117,
     "viewmodel_commands": 165,
     "viewmodel_related_routes": 155,
-    "mounted_ui_routes": 67,
+    "mounted_ui_routes": 62,
     "wpf_properties_with_related_native_route": 39,
     "xaml_binding_or_event_sites": 612,
     "xaml_command_bindings": 169,

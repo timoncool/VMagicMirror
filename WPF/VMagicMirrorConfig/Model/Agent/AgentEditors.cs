@@ -38,7 +38,7 @@ namespace Baku.VMagicMirrorConfig
         // A real user's decision outlives a short HTTP request. Single flight;
         // recheck the requested target after the dialog, never replay on timeout.
         private Task<Result> Confirm(string id, Func<MessageIndication> message, string argument,
-            Func<bool> unchanged, Func<Result> apply)
+            Func<bool> unchanged, Func<Result> apply, string warning = "")
         {
             if (!Enabled("dialogs") || _approval is { IsCompleted: false })
                 throw new UnauthorizedAccessException();
@@ -57,6 +57,7 @@ namespace Baku.VMagicMirrorConfig
                             throw new InvalidOperationException();
                         var prompt = message();
                         var body = argument.Length == 0 ? prompt.Content : string.Format(prompt.Content, argument);
+                        if (warning.Length != 0) body += "\n\n" + warning;
                         accepted = await MessageBoxWrapper.Instance.ShowAsync(prompt.Title, id + "\n\n" + body,
                             MessageBoxWrapper.MessageBoxStyle.OKCancel);
                     }

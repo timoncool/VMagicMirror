@@ -21,6 +21,10 @@ namespace Baku.VMagicMirrorConfig.Test
         internal TaskCompletionSource<string>? PendingQuery { get; set; }
 
         internal List<AgentCatalog.Site> Sites { get; } = new();
+        internal GamepadSettingModel Pad { get; }
+        internal MotionSettingModel Motion { get; }
+        internal ExternalTrackerSettingModel Tracker { get; }
+        internal MicrophoneStatus Microphone { get; }
         internal GameInputSettingModel Game { get; }
         internal HotKeySettingModel HotKeys { get; }
         internal WordToMotionSettingModel Motions { get; }
@@ -33,14 +37,19 @@ namespace Baku.VMagicMirrorConfig.Test
             Catalog.AddLayout(Layout);
             Catalog.AddAutomation(_automation);
             Catalog.AddBuddy(new BuddySettingModel(this, new BuddySettingsSender(this)));
-            Catalog.AddExternalTracker(new ExternalTrackerSettingModel(this));
+            Tracker = new ExternalTrackerSettingModel(this);
+            Catalog.AddExternalTracker(Tracker);
             Game = new GameInputSettingModel(this, new CustomMotionList(this));
             Catalog.AddGameInput(Game);
-            Catalog.AddGamepad(new GamepadSettingModel(this));
+            Pad = new GamepadSettingModel(this);
+            Catalog.AddGamepad(Pad);
             HotKeys = new HotKeySettingModel(this);
             Catalog.AddHotKey(HotKeys);
             Catalog.AddLight(Light);
-            Catalog.AddMotion(new MotionSettingModel(this, this), new FaceMotionBlendShapeNameStore());
+            Motion = new MotionSettingModel(this, this);
+            Microphone = new MicrophoneStatus(this, this, Motion);
+            Catalog.AddMotion(Motion, new FaceMotionBlendShapeNameStore());
+            Catalog.AddCategoryResets(Motion, Pad, Tracker, Microphone);
             Catalog.AddPreference(new PreferenceSettingModel());
             Catalog.AddVMCP(new VMCPSettingModel(this, this));
             Catalog.AddWindow(new WindowSettingModel(this));
