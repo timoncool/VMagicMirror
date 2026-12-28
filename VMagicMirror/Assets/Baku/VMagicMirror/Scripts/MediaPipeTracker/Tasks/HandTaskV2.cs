@@ -49,10 +49,12 @@ namespace Baku.VMagicMirror.MediaPipeTracker
                 minHandLandmarksConfidence: 0.7f,
                 minFaceDetectionConfidence: 0.7f,
                 minPoseDetectionConfidence: 0.6f,
-                resultCallback: OnResult
+                resultCallback: CreateHolisticCallback()
             );
             _landmarker = HolisticLandmarker.CreateFromOptions(options);
         }
+
+        protected virtual HolisticLandmarkerOptions.ResultCallback CreateHolisticCallback() => OnResult;
 
         protected override void OnStopTask()
         {

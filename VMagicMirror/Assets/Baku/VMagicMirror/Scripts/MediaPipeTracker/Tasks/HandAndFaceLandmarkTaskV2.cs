@@ -2,6 +2,7 @@ using System;
 using Mediapipe;
 using Mediapipe.Tasks.Core;
 using Mediapipe.Tasks.Vision.FaceLandmarker;
+using Mediapipe.Tasks.Vision.HolisticLandmarker;
 using Zenject;
 
 namespace Baku.VMagicMirror.MediaPipeTracker
@@ -13,6 +14,7 @@ namespace Baku.VMagicMirror.MediaPipeTracker
 
         private FaceLandmarker _landmarker;
         private int _interlaceCount;
+        private HolisticHeadRecovery _recovery;
 
         private bool _blendShapeOutputActive;
         private bool _isRunningWithBlendShapeOutput;
@@ -53,9 +55,14 @@ namespace Baku.VMagicMirror.MediaPipeTracker
         
         protected override void OnStartTask()
         {
-            base.OnStartTask();
-
             _isRunningWithBlendShapeOutput = _blendShapeOutputActive;
+            var recovery = _recovery = HolisticHeadRecovery.Enabled
+                ? new HolisticHeadRecovery(
+                    face => _resultHandler.OnFaceLandmarkResult(face, _isRunningWithBlendShapeOutput),
+                    FacialValueRepository.RequestReset,
+                    ApplyRecoveredHead)
+                : null;
+            base.OnStartTask();
             
             var options = new FaceLandmarkerOptions(
                 baseOptions: new BaseOptions(
@@ -65,13 +72,43 @@ namespace Baku.VMagicMirror.MediaPipeTracker
                 numFaces: 1,
                 outputFaceBlendshapes: _isRunningWithBlendShapeOutput,
                 outputFaceTransformationMatrixes: true,
-                resultCallback: OnResult
+                resultCallback: recovery == null
+                    ? OnResult
+                    : (result, _, timestamp) => recovery.OnFace(timestamp, result)
             );
             _landmarker = FaceLandmarker.CreateFromOptions(options);
         }
 
+        protected override HolisticLandmarkerOptions.ResultCallback CreateHolisticCallback()
+        {
+            var hand = base.CreateHolisticCallback();
+            var recovery = _recovery;
+            if (recovery == null) return hand;
+            return (in HolisticLandmarkerResult result, Image image, long timestamp) =>
+            {
+                hand(in result, image, timestamp);
+                recovery.OnHolistic(timestamp, result.faceLandmarks);
+            };
+        }
+
+        private void ApplyRecoveredHead(UnityEngine.Matrix4x4? matrix)
+        {
+            if (matrix.HasValue)
+            {
+                var pose = MediapipeMathUtil.GetCalibratedFaceLocalPose(
+                    matrix.Value, Calibrator.GetCalibrationData());
+                MediaPipeKinematicSetter.SetHeadPose6Dof(pose);
+            }
+            else
+            {
+                MediaPipeKinematicSetter.ClearHeadPose();
+            }
+        }
+
         protected override void OnStopTask()
         {
+            _recovery?.Stop();
+            _recovery = null;
             base.OnStopTask();
 
             ((IDisposable)_landmarker)?.Dispose();
@@ -80,7 +117,9 @@ namespace Baku.VMagicMirror.MediaPipeTracker
 
         protected override void OnWebCamImageUpdated(WebCamImageSource source)
         {
-            if (SettingsRepository.UseInterlace.Value)
+            var interlace = SettingsRepository.UseInterlace.Value;
+            _recovery?.BeginFrame(source.TimestampMilliseconds, WebCamTextureWidth, WebCamTextureHeight, !interlace);
+            if (interlace)
             {
                 // インターレースあり: 1枚ずつ交代でHand / Faceで使う
                 _interlaceCount = (_interlaceCount + 1) % 2;

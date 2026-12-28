@@ -1,0 +1,25 @@
+CUDAExecutionProvider ORT 1.29.0 MP 1.5.0
+male_full_height_hands.jpg 60 frames; face478=6 head4x4=6 shapes52=6 blink2=6 look8=6 mouth=6 hand3D=120 hol.face478=53 hol.pose3D=60 hol.hand3D=120 rtmw.face68=60 rtmw.hands2D=120
+Face=5.08/8.09ms Face+Hand=18.03/21.21ms Holistic=21.40/24.36ms Face+Holistic=24.82/28.47ms RTMW=17.38/20.32ms Face+Holistic+RTMW=42.16/47.78ms
+male_full_height_hands.jpg clear Holistic valid=270/270; elbow MAE=8.17px; wrist MAE=7.50px; PCK@0.10 shoulder-span=95.2%; arm angle MAE=0.99deg
+male_full_height_hands.jpg clear RTMW-x valid=270/270; elbow MAE=9.69px; wrist MAE=8.22px; PCK@0.10 shoulder-span=100.0%; arm angle MAE=1.42deg
+male_full_height_hands.jpg occluded Holistic valid=90/90; elbow MAE=11.80px; wrist MAE=6.57px; PCK@0.10 shoulder-span=84.4%; arm angle MAE=1.76deg
+male_full_height_hands.jpg occluded RTMW-x valid=90/90; elbow MAE=10.43px; wrist MAE=8.73px; PCK@0.10 shoulder-span=97.8%; arm angle MAE=1.85deg
+pose.jpg 60 frames; face478=0 head4x4=0 shapes52=0 blink2=0 look8=0 mouth=0 hand3D=0 hol.face478=0 hol.pose3D=60 hol.hand3D=102 rtmw.face68=60 rtmw.hands2D=120
+Face=3.36/4.71ms Face+Hand=11.10/15.07ms Holistic=20.81/23.22ms Face+Holistic=22.60/26.19ms RTMW=17.49/20.91ms Face+Holistic+RTMW=40.48/45.28ms
+pose.jpg clear Holistic valid=270/270; elbow MAE=7.08px; wrist MAE=8.94px; PCK@0.10 shoulder-span=70.4%; arm angle MAE=1.50deg
+pose.jpg clear RTMW-x valid=270/270; elbow MAE=10.97px; wrist MAE=19.62px; PCK@0.10 shoulder-span=72.6%; arm angle MAE=7.51deg
+pose.jpg occluded Holistic valid=90/90; elbow MAE=26.28px; wrist MAE=35.32px; PCK@0.10 shoulder-span=37.8%; arm angle MAE=18.03deg
+pose.jpg occluded RTMW-x valid=90/90; elbow MAE=22.90px; wrist MAE=38.24px; PCK@0.10 shoulder-span=55.6%; arm angle MAE=15.04deg
+portrait.jpg 60 frames; face478=60 head4x4=60 shapes52=60 blink2=60 look8=60 mouth=60 hand3D=45 hol.face478=60 hol.pose3D=60 hol.hand3D=27 rtmw.face68=60 rtmw.hands2D=48 eyeOpen=120 smile=120
+Face=5.36/7.71ms Face+Hand=20.68/25.22ms Holistic=20.19/23.57ms Face+Holistic=23.65/29.29ms RTMW=17.23/26.65ms Face+Holistic+RTMW=41.97/55.29ms
+right_hands.jpg 60 frames; face478=0 head4x4=0 shapes52=0 blink2=0 look8=0 mouth=0 hand3D=120 hol.face478=0 hol.pose3D=0 hol.hand3D=0 rtmw.face68=0 rtmw.hands2D=40
+Face=2.08/2.86ms Face+Hand=13.61/16.22ms Holistic=7.90/8.73ms Face+Holistic=9.64/10.64ms RTMW=16.14/18.73ms Face+Holistic+RTMW=25.77/29.15ms
+Hand fingertips: MAE=6.83px; PCK@20px=100.0%
+photo=0 primary=6 recovered=47 lost=7 reset=54 centered-roll-MAE=1.94deg
+photo=1 primary=0 recovered=0 lost=60 reset=60 centered-roll-MAE=n/a
+photo=2 primary=60 recovered=0 lost=0 reset=0 centered-roll-MAE=0.52deg
+photo=3 primary=0 recovered=0 lost=60 reset=60 centered-roll-MAE=n/a
+callback p50/p95=0.0002/0.0962ms
+recovery p50/p95=0.0817/0.0984ms
+off/on, both callback orders, drop, stale, duplicate, interlace, expiry, stop: PASS

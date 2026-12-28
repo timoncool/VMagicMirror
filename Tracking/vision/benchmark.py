@@ -94,6 +94,19 @@ def baseline():
     )
 
 
+def pose_input(img, width, height):
+    h, w = img.shape[:2]
+    scale = min(width / w, height / h) / 1.25
+    transform = np.float32(
+        [[scale, 0, (width - w * scale) / 2], [0, scale, (height - h * scale) / 2]]
+    )
+    crop = cv2.warpAffine(img, transform, (width, height))
+    tensor = (
+        crop[:, :, ::-1] - np.float32([123.675, 116.28, 103.53])
+    ) / np.float32([58.395, 57.12, 57.375])
+    return np.ascontiguousarray(tensor.transpose(2, 0, 1)[None]), transform
+
+
 def onnx_test(provider, archives):
     from zipfile import ZipFile
 
@@ -119,16 +132,8 @@ def onnx_test(provider, archives):
         if archive.startswith("rtmpose"):
             img = img[:, : img.shape[1] // 2]
         # One fixed ROI only: no detection, tracking or temporal smoothing.
-        h, w = img.shape[:2]
-        scale = min(width / w, height / h) / 1.25
-        transform = np.float32(
-            [[scale, 0, (width - w * scale) / 2], [0, scale, (height - h * scale) / 2]]
-        )
-        crop = cv2.warpAffine(img, transform, (width, height))
-        tensor = (
-            crop[:, :, ::-1] - np.float32([123.675, 116.28, 103.53])
-        ) / np.float32([58.395, 57.12, 57.375])
-        inputs = {inp.name: np.ascontiguousarray(tensor.transpose(2, 0, 1)[None])}
+        tensor, _ = pose_input(img, width, height)
+        inputs = {inp.name: tensor}
         outputs = measure(lambda i, model=session: model.run(None, inputs))
         assert all(np.isfinite(v).all() for v in outputs)
         print("finite outputs:", [v.shape for v in outputs])
