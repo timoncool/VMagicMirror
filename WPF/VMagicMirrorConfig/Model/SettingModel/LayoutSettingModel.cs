@@ -84,33 +84,35 @@ namespace Baku.VMagicMirrorConfig
 
             try
             {
-                string res = await SendQueryAsync(MessageFactory.CurrentCameraPosition());
-                string saveData = new JObject()
-                {
-                    ["fov"] = CameraFov.Value,
-                    ["pos"] = res,
-                }.ToString(Formatting.None);
-
-                switch (i)
-                {
-                    case 1:
-                        QuickSave1.Value = saveData;
-                        break;
-                    case 2:
-                        QuickSave2.Value = saveData;
-                        break;
-                    case 3:
-                        QuickSave3.Value = saveData;
-                        break;
-                    default:
-                        //NOTE: ここは来ない
-                        break;
-                }
+                StoreViewPoint(i, await ReadCurrentViewPoint());
             }
             catch (Exception ex)
             {
                 LogOutput.Instance.Write(ex);
             }
+        }
+
+        internal Task<string> ReadCurrentViewPoint() => SendQueryAsync(MessageFactory.CurrentCameraPosition());
+
+        private RProperty<string> ViewPoint(int index) => index switch
+        {
+            1 => QuickSave1,
+            2 => QuickSave2,
+            3 => QuickSave3,
+            _ => throw new ArgumentOutOfRangeException(nameof(index))
+        };
+
+        internal string GetViewPoint(int index) => ViewPoint(index).Value;
+
+        internal string StoreViewPoint(int index, string position)
+        {
+            string data = new JObject
+            {
+                ["fov"] = CameraFov.Value,
+                ["pos"] = position,
+            }.ToString(Formatting.None);
+            ViewPoint(index).Value = data;
+            return data;
         }
 
         public void QuickLoadViewPoint(string? index)
@@ -126,11 +128,7 @@ namespace Baku.VMagicMirrorConfig
         {
             try
             {
-                string saveData =
-                    (index == 1) ? QuickSave1.Value :
-                    (index == 2) ? QuickSave2.Value :
-                    QuickSave3.Value;
-
+                string saveData = GetViewPoint(index);
                 if (string.IsNullOrEmpty(saveData))
                 {
                     return;
@@ -140,15 +138,20 @@ namespace Baku.VMagicMirrorConfig
                 string cameraPos = (string?)obj["pos"] ?? "";
                 int fov = (int)(obj["fov"] ?? new JValue(40));
 
-                CameraFov.Value = fov;
-                //NOTE: CameraPositionには書き込まない。
-                //CameraPositionへの書き込みはCameraPositionCheckerのポーリングに任せとけばOK 
-                SendMessage(MessageFactory.QuickLoadViewPoint(cameraPos));
+                ApplyViewPoint(fov, cameraPos);
             }
             catch (Exception ex)
             {
                 LogOutput.Instance.Write(ex);
             }
+        }
+
+        internal void ApplyViewPoint(int fov, string cameraPos)
+        {
+            CameraFov.Value = fov;
+            //NOTE: CameraPositionには書き込まない。
+            //CameraPositionへの書き込みはCameraPositionCheckerのポーリングに任せとけばOK
+            SendMessage(MessageFactory.QuickLoadViewPoint(cameraPos));
         }
 
         #endregion

@@ -114,6 +114,13 @@ namespace Baku.VMagicMirrorConfig
             return settingInFile != settingToSave;
         }
 
+        internal SaveData CaptureInternalPreset()
+        {
+            SaveData? data = null;
+            SaveSettingSub(SettingFileReadWriteModes.Internal, saved => data = saved);
+            return data ?? throw new InvalidOperationException();
+        }
+
         private void SaveSettingSub(SettingFileReadWriteModes mode, Action<SaveData> act)
         {
             var autoLoadEnabled = _model.AutoLoadLastLoadedVrm.Value;

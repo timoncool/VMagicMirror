@@ -1,0 +1,64 @@
+#nullable enable
+using Baku.VMagicMirror;
+using Baku.VMagicMirror.IpcMessage;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace Baku.VMagicMirrorConfig.Test
+{
+    // Only constructor-injected models. Never run ModelInstaller, live input,
+    // personalization, shared memory, file-backed configuration, or a window.
+    internal sealed class IsolatedAgent : IMessageSender, IMessageReceiver, IDisposable
+    {
+        private readonly AutomationSettingModel _automation;
+        internal AgentCatalog Catalog { get; } = new() { TestHost = true };
+        internal LayoutSettingModel Layout { get; }
+        internal LightSettingModel Light { get; }
+        internal List<VmmCommands> Sent { get; } = new();
+        internal string Pose { get; set; } = "{\"values\":[0,1.4,2,0,180,0]}";
+        internal bool IgnoreCamera { get; set; }
+        internal TaskCompletionSource<string>? PendingQuery { get; set; }
+
+        internal IsolatedAgent()
+        {
+            Layout = new LayoutSettingModel(this, this);
+            Light = new LightSettingModel(this);
+            _automation = new AutomationSettingModel(this);
+            Catalog.AddLayout(Layout);
+            Catalog.AddAutomation(_automation);
+            Catalog.AddBuddy(new BuddySettingModel(this, new BuddySettingsSender(this)));
+            Catalog.AddExternalTracker(new ExternalTrackerSettingModel(this));
+            Catalog.AddGameInput(new GameInputSettingModel(this, new CustomMotionList(this)));
+            Catalog.AddGamepad(new GamepadSettingModel(this));
+            Catalog.AddHotKey(new HotKeySettingModel(this));
+            Catalog.AddLight(Light);
+            Catalog.AddMotion(new MotionSettingModel(this, this), new FaceMotionBlendShapeNameStore());
+            Catalog.AddPreference(new PreferenceSettingModel());
+            Catalog.AddVMCP(new VMCPSettingModel(this, this));
+            Catalog.AddWindow(new WindowSettingModel(this));
+            Catalog.AddWordToMotion(new WordToMotionSettingModel(this, this));
+            Sent.Clear();
+        }
+
+        public void SendMessage(Message message)
+        {
+            if (message.Command == VmmCommands.QuickLoadViewPoint && !IgnoreCamera)
+                Pose = MessageDeserializer.ToString(message.Data);
+            Sent.Add(message.Command);
+        }
+
+        public Task<string> QueryMessageAsync(Message message)
+        {
+            if (message.Command != VmmCommands.CurrentCameraPosition) throw new NotSupportedException();
+            Sent.Add(message.Command);
+            return PendingQuery?.Task ?? Task.FromResult(Pose);
+        }
+
+        public void Start() { }
+        public void Stop() { }
+        public event Action<CommandReceivedData>? ReceivedCommand { add { } remove { } }
+        public event EventHandler<QueryReceivedEventArgs>? ReceivedQuery { add { } remove { } }
+        public void Dispose() => _automation.Dispose();
+    }
+}

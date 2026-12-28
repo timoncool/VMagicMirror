@@ -15,6 +15,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
         private readonly AppQuitSetting _appQuitSetting;
         private readonly RuntimeHelper _runtimeHelper;
         private bool _isDisposed = false;
+        private WpfAgent? _agent;
 
         public MainWindowViewModel()
         {
@@ -99,6 +100,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
 
                 //NOTE: このへんはとりわけ起動直後に1回だけ呼びたい処理であることに注意
                 ModelResolver.Instance.Resolve<ExternalTrackerSettingModel>().RefreshConnectionIfPossible();
+                if (!_isDisposed) _agent = WpfAgent.TryStart();
                 if (!ShowGuideOnStartup)
                 {
                     await new UpdateChecker().RunAsync(true);
@@ -127,6 +129,7 @@ namespace Baku.VMagicMirrorConfig.ViewModel
             }
 
             _isDisposed = true;
+            _agent?.Dispose();
 
             if (!_appQuitSetting.SkipAutoSaveAndRestart)
             {

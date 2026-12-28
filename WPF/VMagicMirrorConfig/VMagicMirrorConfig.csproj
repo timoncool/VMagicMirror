@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="VMagicMirrorTest" />
+    <InternalsVisibleTo Include="VMagicMirrorAgentHost" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\VMagicMirror\Assets\Baku\VMagicMirror\Scripts\Interprocess\MemoryMappedFile\*.cs" Link="Shared/MemoryMappedFile/%(Filename)%(Extension)" />

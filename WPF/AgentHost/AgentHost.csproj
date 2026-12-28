@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>VMagicMirrorAgentHost</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+    <Platform>x86</Platform>
+    <SelfContained>true</SelfContained>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../VMagicMirrorTest/Model/Agent/IsolatedAgent.cs" Link="IsolatedAgent.cs" />
+    <ProjectReference Include="../VMagicMirrorConfig/VMagicMirrorConfig.csproj" />
+  </ItemGroup>
+</Project>
