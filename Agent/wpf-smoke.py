@@ -96,6 +96,17 @@ def smoke(executable: Path, port: int, editors: bool) -> None:
                 assert call("vmm_get", id="wpf.GameInput.Bindings")["value"]["buttons"]["pad.B"] == "Punch"
                 act("GameInput.Reset", allowDevices=False)
                 print("PASS: binding edits; no hardware or hotkey registration")
+                targets = call("vmm_get", id="wpf.Ui.Targets")["value"]
+                assert len(targets) == 2
+                for site in targets:
+                    assert site["id"] in {"Ui.UpdateNotification.SkipThisVersion",
+                                         "Ui.MidiNoteToMotionEditor.ResetToCurrentSetting"}
+                    result = call("vmm_invoke", id="wpf." + site["id"],
+                                  arguments={"target": site["target"], "effects": site["effects"]})
+                    run = call("vmm_get", id="wpf.Ui.LastRun")["value"]
+                    assert run["ticket"] == result["value"]["ticket"] and not result["verified"]
+                    assert run["state"] == "command-returned"
+                print("PASS: real in-memory MIDI and update viewmodel commands; no UI")
             fov = "wpf.Layout.CameraFov"
             saved = "wpf.Layout.QuickSave2"
             old = call("vmm_get", id=fov)["value"]

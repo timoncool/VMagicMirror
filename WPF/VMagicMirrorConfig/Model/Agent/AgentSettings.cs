@@ -44,6 +44,7 @@ namespace Baku.VMagicMirrorConfig
                     () => root.WordToMotion.MotionRequests.Requests.Length);
                 catalog.AddGameEditor(resolver.Resolve<GameInputSettingModel>(), Environment.GetEnvironmentVariable("VMM_WPF_KEY_SLOTS"));
             }
+            catalog.AddUi();
             return catalog;
         }
 

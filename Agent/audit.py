@@ -70,7 +70,25 @@ def settings():
             if name in bindings:
                 raise SystemExit(f"Duplicate WPF control: {name}")
             bindings[name] = mode
+    for _, (name, _) in ui_routes().items():
+        if name in bindings:
+            raise SystemExit(f"Duplicate UI binding: {name}")
+        bindings[name] = "invoke"
     return props, bindings
+
+
+def ui_routes():
+    # These actions depend on a currently mounted, enabled command source,
+    # not just a model or a capability flag. Match concrete C# selectors.
+    pattern = (r'Ui<(?:Streaming\.)?(\w+)ViewModel>\("Ui\.(\w+)\.(\w+)", '
+               r'vm => vm\.(\w+)Command, "([a-z ]*)"\);')
+    result = {}
+    for owner, group, name, member, effects in re.findall(pattern, source(WPF / "Model/Agent/AgentUi.cs")):
+        key = f"{owner}ViewModel.{member}Command"
+        if owner != group or name != member or key in result:
+            raise SystemExit(f"Check typed UI selector: {key}")
+        result[key] = (f"Ui.{group}.{name}", ["ui", "dialogs", *effects.split()])
+    return result
 
 
 def presentation():
@@ -176,6 +194,10 @@ def action_targets():
     route("KeyAssign", "ResetSettings", "wpf.GameInput.Reset")
     route("KeyAssign", "SaveSettingFile", "wpf.GameInput.SaveNew")
     route("KeyAssign", "LoadSettingFile", "wpf.GameInput.Load")
+    for key, (name, _) in ui_routes().items():
+        if key in routes:
+            raise SystemExit(f"UI command already mapped: {key}")
+        routes[key] = ("wpf." + name,)
     return routes
 
 
@@ -231,55 +253,10 @@ UNMAPPED = {
         DesignBuddyItem.Reload DesignBuddyItem.ResetSettings DesignBuddyItem.CopyLogMessage
         DesignBuddyItem.ClearLog DesignBuddyItem.OpenLogFile
     """,
-    "navigation": """
-        AccessorySetting.OpenAccessoryTipsUrl BuddySetting.OpenDocUrl BuddySetting.OpenDeveloperModeDocUrl
-        BuddySetting.OpenFullEditionDownloadUrl FaceTracker.OpenPerfectSyncTipsUrl
-        FaceTracker.OpenInstructionUrl FaceTracker.OpenIFMTroubleShoot Help.OpenManualUrl
-        Help.OpenStandardDownloadUrl Help.OpenFullDownloadUrl Help.OpenFanboxUrl Home.OpenVRoidHub
-        VMCPControlPanel.OpenDocUrl VMCPControlPanel.OpenFullEditionDownloadUrl
-        FaceTrackerEyeCalibration.OpenDocUrl HandTracking.OpenFullEditionDownloadUrl
-        HandTracking.OpenHandTrackingPageUrl KeyAssign.OpenDocUrl
-        LayoutSetting.OpenTextureReplaceTipsUrl SettingIo.OpenInstructionUrl VMCPSetting.OpenDocUrl
-        UpdateNotification.OpenChangeLogPage WordToMotionItem.OpenWordToMotionCustomHowTo
-    """,
-    "dialog-or-transient": """
-        FaceTracker.OpenEyeCalibrationWindow FaceTracker.ShowMissingBlendShapeNotification Help.ShowLicense
-        Home.OpenSettingWindow Motion.OpenGameInputSettingWindow Visibility.ShowPenUnavaiableWarning
-        VMCPControlPanel.RevertChange VMCPControlPanel.RevertSendSettings
-        FaceTrackerEyeCalibration.ResetCurrentBlendShapeValue SaveLoadData.Cancel ColorEdit.Close
-        MidiNoteToMotionEditor.ResetToCurrentSetting VMCPSourceItem.Reset
-        LayoutSetting.ShowPenUnavaiableWarning MotionSetting.OpenGameInputSettingWindow
-        WordToMotionSetting.OpenKeyAssignmentEditor
-    """,
-    "files-or-logs": """
-        BuddyProperty.SetFilePathStringByDialog AccessorySetting.OpenAccessoryFolder
-        BuddySetting.OpenBuddyFolder BuddyItem.CopyLogMessage BuddyItem.ClearLog
-        BuddyItem.OpenLogFile Home.ExportSettingToFile Home.ImportSettingFromFile
-
-    """,
-    "network-or-update": """
-        FaceTracker.RefreshIFacialMocapTarget FaceTracker.RefreshMachineIpAddress Help.CheckUpdate
-        SettingIo.RequestEnableAutomation SettingIo.RequestDisableAutomation
-        SettingIo.ApplyPortNumber UpdateNotification.GetLatestVersion UpdateNotification.AskMeLater
-        UpdateNotification.SkipThisVersion
-    """,
-    "debug-or-unimplemented": """
-        Help.SendLargeData WordToMotionItem.CheckCustomMotionDataValidity
-    """,
-    "sensitive-setting": """
-        SettingIo.ToggleSkipLocalVrmLicenseCheck
-    """,
-    "preset-dialog": """
-        Home.ShowSaveModal Home.ShowLoadModal SaveLoadFileItem.SelectThis
-    """,
-    "buddy-management": """
-        BuddySetting.ReloadAll BuddyItem.Reload BuddyItem.ResetSettings
-    """,
-    "setting-reset": """
-        FaceTracker.ResetWebCameraHighPowerModeSettings FaceTracker.ResetExternalTrackerSettings
-        FaceTracker.ResetFaceSwitchSetting DeviceConnection.ResetGamepadSetting
-        FaceSetting.ResetFaceBasicSetting Home.ResetToDefault WindowSetting.ResetWindowPosition
-    """,
+    "private-log-to-clipboard": "BuddyItem.CopyLogMessage",
+    "debug-or-unimplemented": "Help.SendLargeData WordToMotionItem.CheckCustomMotionDataValidity",
+    "license-consent": "SettingIo.ToggleSkipLocalVrmLicenseCheck",
+    "delete-profile-and-restart": "Home.ResetToDefault",
 }
 
 
@@ -304,6 +281,12 @@ def run():
     props, bindings = settings()
     actions, markup = presentation()
     routes = action_targets()
+    for ui_key in ui_routes():
+        member = ui_key.split(".")[1]
+        # ColorEditWindow is modeless and wired by the window, not in XAML.
+        if ui_key != "ColorEditViewModel.CloseCommand" and not any(
+                attr == "Command" and value == "{Binding " + member + "}" for _, _, attr, value in markup):
+            raise SystemExit(f"No XAML command source for: {ui_key}")
     available = ({f"wpf.{k}" for k, mode in bindings.items() if mode != "read"} |
                  {f"unity.{k}" for k, item in unity.items() if item["kind"] not in {"internal", "unavailable"}})
     for name, targets in routes.items():
@@ -330,6 +313,7 @@ def run():
         "wpf_actions": sum(mode == "invoke" for mode in bindings.values()),
         "viewmodel_commands": len(actions),
         "viewmodel_related_routes": len(routes),
+        "mounted_ui_routes": len(ui_routes()),
         "wpf_properties_with_related_native_route": len(RELATED_UNITY),
         "xaml_binding_or_event_sites": len(markup),
         "xaml_command_bindings": sum(row[2].endswith("Command") for row in markup),
@@ -342,7 +326,7 @@ def run():
                               wpfExcluded=excluded, relatedUnityControls=RELATED_UNITY,
                               viewModelCommands={name: routes.get(name) for name in actions},
                               unmappedViewModelCommands=gaps, unmappedCounts=gap_counts,
-                              relatedRouteBackends=backends, xaml=markup),
+                              relatedRouteBackends=backends, mountedUiRoutes=ui_routes(), xaml=markup),
                          ensure_ascii=True, indent=2))
     else:
         for key, value in counts.items():
@@ -364,10 +348,11 @@ BASELINE = {
     "wpf_properties": 200,
     "wpf_properties_readable": 186,
     "wpf_properties_writable": 150,
-    "wpf_catalog": 248,
-    "wpf_actions": 49,
+    "wpf_catalog": 319,
+    "wpf_actions": 117,
     "viewmodel_commands": 165,
-    "viewmodel_related_routes": 88,
+    "viewmodel_related_routes": 155,
+    "mounted_ui_routes": 67,
     "wpf_properties_with_related_native_route": 39,
     "xaml_binding_or_event_sites": 612,
     "xaml_command_bindings": 169,

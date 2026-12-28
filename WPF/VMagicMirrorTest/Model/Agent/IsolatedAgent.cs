@@ -20,6 +20,7 @@ namespace Baku.VMagicMirrorConfig.Test
         internal bool IgnoreCamera { get; set; }
         internal TaskCompletionSource<string>? PendingQuery { get; set; }
 
+        internal List<AgentCatalog.Site> Sites { get; } = new();
         internal GameInputSettingModel Game { get; }
         internal HotKeySettingModel HotKeys { get; }
         internal WordToMotionSettingModel Motions { get; }
@@ -55,6 +56,16 @@ namespace Baku.VMagicMirrorConfig.Test
             {
                 Catalog.AddHotKeyEditor(HotKeys, () => new[] { "hat.png" }, () => Motions.MotionRequests.Requests.Length);
                 Catalog.AddGameEditor(Game, inputDir);
+            }
+            if (Catalog.Enabled("ui"))
+            {
+                // Actual viewmodels without any Window, Application, MIDI receiver or update check.
+                var midi = new ViewModel.MidiNoteToMotionEditorViewModel(
+                    new ViewModel.MidiNoteToMotionMapViewModel(Motions.MidiNoteToMotionMap), null);
+                var update = new ViewModel.UpdateNotificationViewModel(UpdateCheckResult.NoUpdateNeeded());
+                Sites.Add(new AgentCatalog.Site(midi, midi.ResetToCurrentSettingCommand));
+                Sites.Add(new AgentCatalog.Site(update, update.SkipThisVersionCommand));
+                Catalog.AddUi(() => Sites);
             }
             Sent.Clear();
         }

@@ -37,7 +37,9 @@ The 19 MCP tools include five registry operations, not one tool per setting.
    It listens on `127.0.0.1:47801`; override `VMM_WPF_PORT` in WPF and Rust.
    Set variables per process, not globally. A WPF change can persist through
    normal autosave. See the [WPF guide](../WPF/AgentHost/README.md) for the
-   further, independent `VMM_WPF_PRESETS=save` mode and its limitations.
+   independent `VMM_WPF_PRESETS=save` mode and optional `VMM_WPF_EDIT` groups.
+   The latter can expose private mappings or enable interactive commands.
+   Start with the fewest groups needed, never a global environment setting.
 
 2. From the repository root with a current stable Rust toolchain:
 
@@ -222,26 +224,29 @@ python -I -B -X utf8 Agent/wpf-smoke.py Agent/vmm-mcp/target/debug/vmm-mcp.exe W
 * Of **200** public WPF `RProperty` declarations in `*SettingModel.cs`,
   186 have a read binding and 150 have write bindings. The other 14
   include private paths, devices, calibration and serialized settings.
-  With all WPF options the catalog contains 248 IDs including 49 actions.
+  With all WPF options the catalog contains 319 IDs including 117 actions.
   The isolated host has 211 IDs (184 reads, 147 writes, 23 reset actions
   checked over MCP plus both camera slot operations).
 * This is **not** every UI action. The static audit also records 165 public
   ViewModel command declarations and 169 XAML command bindings. These include
   duplicates, design-time data, dialogs, navigation, clipboard, account and
-  file operations. 88 have an explicit related MCP route (58 WPF, 29 Unity,
-  one mixed). The remaining 77 have null targets in `--json`. A related
+  file operations. 155 have a related MCP route (125 WPF, 29 Unity,
+  one mixed). **67 of the 155 require an enabled command in a mounted WPF
+  view** and additional opt-ins, not headless equivalents. The remaining 10 have null targets in `--json`. A related
   route may reproduce only an underlying operation, not a dialog, file
   picker or its side effects. The markup inventory counts selected binding
   and event attributes, not unique widgets. It does not establish runtime
   DataContext resolution. Static counts are separate from test evidence.
 
 The audit checks each unmatched command's **class and member**, not just
-totals. `unmappedViewModelCommands` lists the 77 by category: 5 design-time,
-23 navigation, 16 dialogs or temporary editor state, 8 files/logs,
-9 network/update, 2 debug or unimplemented, 1 license-check preference,
-3 preset dialogs, 3 Buddy-management actions and 7 settings resets
- (see the optional [editor groups](../WPF/AgentHost/README.md)). Saving a new preset
-does not reproduce all of the load/save dialog.
+totals. `mountedUiRoutes` describes each command and required groups. The
+[WPF guide](../WPF/AgentHost/README.md) documents target selection and result
+states. `unmappedViewModelCommands` lists five design-time commands, copying
+Buddy logs to the clipboard, a debug data transfer, the unimplemented custom
+motion doctor, the license-skip toggle and destructive profile reset/restart.
+This is a source inventory, **not** 155 tested actions. To run the real-model
+editor smoke with simulated approvals and two in-memory command owners,
+append `--edit` to the `wpf-smoke.py` command above.
 
 `relatedUnityControls` identifies native operations related to 39 of the
 50 settings without WPF write access. These are **not** alternate WPF

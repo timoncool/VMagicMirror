@@ -43,7 +43,7 @@ MCP's own inspect option cannot make a separately running control endpoint read-
   The latter two take `{"slot":1}` (1–15). Save writes a standard local
   preset **only in an empty slot**. Readback compares its bytes. Appearance
   restores lighting/effects/quality and camera FOV only. Full profile loading
-  could start devices/listeners or open files, and is not exposed.
+  could start devices/listeners or open files and is not part of this mode.
 
 | Catalog (control mode) | Items | Read | Write | Invoke |
 | --- | ---: | ---: | ---: | ---: |
@@ -59,7 +59,7 @@ RProperty declarations (including Root, excluding comments); 186 are exposed for
 reading in live WPF, 150 for writing. No raw IP/device names, background paths,
 tracker calibration blobs, serialized mappings, or hotkey payloads. Device starts,
 desktop light capture (including via presets), network switches and license bypass
-are not writable. The integration does not
+are not directly writable. The integration does not
 attempt arbitrary ICommand, dialog, path, process, or IPC dispatch.
 
 ## Isolated test
@@ -131,3 +131,56 @@ For file-backed presets, additionally set `VMM_WPF_KEY_SLOTS` to a dedicated
 existing local directory under your control. `GameInput.SaveNew` creates
 `input-N.vmm_gi` in an unused slot (1–15). `GameInput.Load` requires slot
 and allowDevices, and accepts a native-format document, never a caller path.
+
+
+### Optional mounted commands
+
+`VMM_WPF_EDIT=ui,dialogs` adds a **conditional** interface to the running
+configuration window. It does not create missing windows or synthesize
+clicks/keys. Some actions open a dialog, move a window or change settings.
+This group is separate from the headless editors above. Using it in the
+control process grants capabilities to **any local client** that can talk
+to the listener, not just the MCP client. Only use with trusted software.
+
+1. Read `wpf.Ui.Tabs` and, if necessary, invoke `wpf.Ui.SelectTab` with
+   `{"window":"MainWindow","index":0}` (use an enabled index from the list).
+2. Read `wpf.Ui.Targets`. This is the subset of the catalog actually
+   available now. It includes no control text or file paths. Use the
+   returned id (prefixed with `wpf.` for MCP), per-instance target token,
+   and exact effects array. Example for a visible Home panel:
+
+   ```json
+   {"id":"wpf.Ui.Home.OpenSettingWindow","arguments":{"target":"<token from Ui.Targets>","effects":[]}}
+   ```
+
+3. This returns an unverified ticket. Compare it with `wpf.Ui.LastRun`.
+   `scheduled` means queued; `command-returned` only says ICommand.Execute
+   returned. A dialog may still be awaiting input, or an async operation
+   may fail. `unavailable` means dispatch failed. Check the actual result
+   via the relevant settings or the native UI. A new request supersedes
+   the last ticket. Refresh targets after changing views; the command,
+   enabled state and instance are rechecked on the WPF dispatcher.
+
+The `ui,dialogs` combination alone does **not** grant all 67 routes.
+Add only the required groups, listed per action in the offline
+`python Agent/audit.py --json` → `mountedUiRoutes`:
+
+* `links`: open the application's own external links, never a caller URL.
+* `files`: native file pickers, folders and file operations. `profiles`
+  additionally allows access to the normal save/load dialogs. A full
+  profile can indirectly start devices, listeners and Buddy content, so
+  selecting a slot or importing requires `devices,network,buddy` too.
+  These commands are **not** restricted to the safe appearance subset
+  of the headless preset mode. Native confirmation flows remain in place.
+* `devices`: actions that can affect input or tracking.
+* `network`: network settings and requests. `updates`: update decisions
+  and checks. Checking for updates also requires `network`.
+* `buddy`: manage Buddy settings/logs and, with `files`, reload local
+  content or open a log file. Reloading may run installed content; only
+  opt in if you trust those Buddies.
+
+No general ICommand dispatch, clipboard API, log export, license-skip
+toggle, profile wipe or debug message transfer. The isolated host tests
+two real command owners without a WPF visual tree, not every interactive
+flow. A listed selector does not guarantee the corresponding view is
+mounted or available in this edition.
