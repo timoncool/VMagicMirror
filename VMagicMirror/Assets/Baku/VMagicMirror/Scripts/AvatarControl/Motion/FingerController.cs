@@ -55,6 +55,7 @@ namespace Baku.VMagicMirror
 
         #endregion
 
+        [InjectOptional] private AgentGestures _agent;
         private KeyboardProvider _keyboard;
 
         private bool _hasModel;
@@ -427,6 +428,7 @@ namespace Baku.VMagicMirror
 
                 //Holdのほうの値は正負考えずに入れるようになってるため、常にプラスで保存
                 _holdOperationBendingAngle[i] = angle;
+                angle = _agent?.Finger(i) ?? angle;
 
                 if (_holdOpenMode[i])
                 {

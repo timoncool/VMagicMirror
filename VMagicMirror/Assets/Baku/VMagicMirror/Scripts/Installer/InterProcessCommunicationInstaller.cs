@@ -11,6 +11,7 @@ namespace Baku.VMagicMirror.Installer
         
         public override void Install(DiContainer container)
         {
+            AvatarAgent.Install(container);
             container
                 .BindInterfacesTo<MmfBasedMessageIo>()
                 .AsCached();

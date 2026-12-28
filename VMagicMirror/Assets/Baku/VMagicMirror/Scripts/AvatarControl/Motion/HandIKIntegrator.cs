@@ -443,6 +443,8 @@ namespace Baku.VMagicMirror
             fingerController.Dispose();
         }
         
+        [InjectOptional] private AgentGestures _agent;
+
         private void Update()
         {
             MouseMove.Update();
@@ -461,6 +463,7 @@ namespace Baku.VMagicMirror
             {
                 UpdateLeftHand();
                 UpdateRightHand();
+                _agent?.ApplyHands(_leftHandTarget, _rightHandTarget);
             }
         }
 
@@ -471,6 +474,7 @@ namespace Baku.VMagicMirror
                 ClapMotion.LateUpdate();
                 UpdateLeftHand();
                 UpdateRightHand();
+                _agent?.ApplyHands(_leftHandTarget, _rightHandTarget);
             }
 
             MouseMove.LateUpdate();

@@ -108,6 +108,7 @@ namespace Baku.VMagicMirror.WordToMotion
                 else
                 {
                     CancelMotionReset();
+                    _currentRequest = request;
                     //NOTE: 実行中のと同じモーションが指定された場合も最初から再生してよい、というのがポイント
                     foreach (var player in _players.Where(p => p != playablePlayer))
                     {
@@ -242,6 +243,22 @@ namespace Baku.VMagicMirror.WordToMotion
             _eventBroker.NotifyStarted(request, notifiedDuration);
         }
         
+        // A release must not cancel a newer user-triggered clip or a WPF preview.
+        internal void StopAgentMotion(MotionRequest request)
+        {
+            if (_previewIsActive || !ReferenceEquals(request, _currentRequest)) return;
+            CancelMotionReset();
+            foreach (var player in _players) player.Stop();
+            if (_restoreIkOnMotionEnd)
+            {
+                _fingerController.FadeInWeight(IkFadeDuration);
+                _ikWeightCrossFade.SetUpperBodyIkWeight(1f, IkFadeDuration);
+                _vmcpNaiveBoneTransfer.FadeInWeight(IkFadeDuration);
+                _restoreIkOnMotionEnd = false;
+            }
+            _eventBroker.NotifyStopped();
+        }
+
         private void Stop()
         {
             CancelBlendShapeReset();
@@ -280,6 +297,7 @@ namespace Baku.VMagicMirror.WordToMotion
                     _vmcpNaiveBoneTransfer.FadeInWeight(IkFadeDuration);
                 }
                 _restoreIkOnMotionEnd = false;
+                _currentRequest = null;
             }
             catch (OperationCanceledException)
             {
@@ -327,6 +345,7 @@ namespace Baku.VMagicMirror.WordToMotion
 
         private void CancelMotionReset()
         {
+            _currentRequest = null;
             _motionResetCts?.Cancel();
             _motionResetCts?.Dispose();
             _motionResetCts = null;

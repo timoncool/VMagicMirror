@@ -27,6 +27,7 @@ namespace Baku.VMagicMirror
         [SerializeField] private float mouseClickIncrementValue = 2.0f;
 
         private readonly IKDataRecord _mouseBasedLookAt = new IKDataRecord();
+        [InjectOptional] private AgentGestures _agent;
         private Transform _head = null;
         private bool _hasModel = false;
 
@@ -167,7 +168,7 @@ namespace Baku.VMagicMirror
             
             _lookAtTarget.localPosition = Vector3.Lerp(
                 _lookAtTarget.localPosition,
-                pos,
+                _agent?.LookAt(_camera, pos) ?? pos,
                 lookAtSpeedFactor * Time.deltaTime
             );
         }

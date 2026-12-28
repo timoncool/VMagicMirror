@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Optional public API compile check against a local matching Windows player.
+       No player assembly is copied, run, downloaded, or redistributed. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Scripts>../../VMagicMirror/Assets/Baku/VMagicMirror/Scripts</Scripts>
+    <NoWarn>$(NoWarn);CS0436;CS0649</NoWarn>
+  </PropertyGroup>
+  <Target Name="CheckManaged" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(ManagedDir)/Assembly-CSharp.dll')" Text="Supply -p:ManagedDir=.../VMagicMirror_Data/Managed" />
+  </Target>
+  <ItemGroup>
+    <Compile Include="$(Scripts)/AvatarAgent/*.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/Body/BodyMotionManager.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/Body/BodyMotionManagerReceiver.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/ClapFingerController.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/FingerController.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/HandIKIntegrator.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/HeadIkIntegrator.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/IHandIkState.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/IK/*Generator*.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/IK/ClapMotionSubroutines/*.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/Motion/PenTabletFingerController.cs"/>
+    <Compile Include="$(Scripts)/AvatarControl/WordToMotion/V2/WordToMotionRunner.cs"/>
+    <Compile Include="$(Scripts)/InputMonitoring/MidiInput/MidiHandIkGenerator.cs"/>
+    <Compile Include="$(Scripts)/Installer/InterProcessCommunicationInstaller.cs"/>
+    <Compile Include="$(Scripts)/MediaPipeTracker/MediaPipeHand.cs"/>
+    <Compile Include="$(Scripts)/MediaPipeTracker/TrackingLostHandCalculator.cs"/>
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)/Assembly-CSharp.dll" Private="false"/>
+    <Reference Include="Newtonsoft.Json" HintPath="$(ManagedDir)/Newtonsoft.Json.dll" Private="false"/>
+    <Reference Include="R3" HintPath="$(ManagedDir)/R3.dll" Private="false"/>
+    <Reference Include="R3.Unity" HintPath="$(ManagedDir)/R3.Unity.dll" Private="false"/>
+    <Reference Include="UniTask" HintPath="$(ManagedDir)/UniTask.dll" Private="false"/>
+    <Reference Include="Unity.Mathematics" HintPath="$(ManagedDir)/Unity.Mathematics.dll" Private="false"/>
+    <Reference Include="UnityEngine" HintPath="$(ManagedDir)/UnityEngine.dll" Private="false"/>
+    <Reference Include="UnityEngine.AnimationModule" HintPath="$(ManagedDir)/UnityEngine.AnimationModule.dll" Private="false"/>
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false"/>
+    <Reference Include="UnityEngine.InputLegacyModule" HintPath="$(ManagedDir)/UnityEngine.InputLegacyModule.dll" Private="false"/>
+    <Reference Include="UnityEngine.JSONSerializeModule" HintPath="$(ManagedDir)/UnityEngine.JSONSerializeModule.dll" Private="false"/>
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(ManagedDir)/UnityEngine.PhysicsModule.dll" Private="false"/>
+    <Reference Include="VRM10" HintPath="$(ManagedDir)/VRM10.dll" Private="false"/>
+    <Reference Include="Zenject" HintPath="$(ManagedDir)/Zenject.dll" Private="false"/>
+    <Reference Include="Zenject-usage" HintPath="$(ManagedDir)/Zenject-usage.dll" Private="false"/>
+  </ItemGroup>
+</Project>

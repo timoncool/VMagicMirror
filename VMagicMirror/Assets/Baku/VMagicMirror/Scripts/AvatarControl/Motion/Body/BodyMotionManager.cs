@@ -34,6 +34,7 @@ namespace Baku.VMagicMirror
 
         private FaceControlConfiguration _faceControlConfig;
 
+        [InjectOptional] private AgentGestures _agent;
         private Transform _bodyIk = null;
 
         private Transform _vrmRoot = null;
@@ -93,6 +94,7 @@ namespace Baku.VMagicMirror
             //スムージングはサブクラスの方でやっているのでコッチでは処理不要。
             //第1項は並進要素を腰回転にきかせて違和感をへらすためのやつです
             _vrmRoot.localRotation = BodyOffsetToBodyAngle(imageRelatedOffset) * bodyLeanIntegrator.BodyLeanSuggest;
+            _agent?.ApplyBody(_bodyIk, _vrmRoot);
         }
 
         private void LateUpdate()
