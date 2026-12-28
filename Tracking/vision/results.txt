@@ -1,0 +1,49 @@
+MediaPipe 1.5.0
+Face face_landmarker portrait 820 1024 {'output_face_blendshapes': False, 'output_facial_transformation_matrixes': True}
+p50=4.26 ms p95=4.70 ms
+face: 478 matrix: (4, 4)
+Face face_landmarker portrait 820 1024 {'output_face_blendshapes': True, 'output_facial_transformation_matrixes': True}
+p50=4.39 ms p95=4.95 ms
+face: 478 matrix: (4, 4)
+52 blink: 0.22739781439304352 0.2372753620147705
+Hand hand_landmarker right_hands 720 382 {'num_hands': 2, 'min_hand_detection_confidence': 0.7, 'min_hand_presence_confidence': 0.7, 'min_tracking_confidence': 0.7}
+p50=8.51 ms p95=10.69 ms
+hands: [21, 21]
+Pose pose_landmarker_lite pose 1000 667 {}
+p50=8.26 ms p95=9.11 ms
+pose: 33
+Pose pose_landmarker_full pose 1000 667 {}
+p50=11.64 ms p95=14.41 ms
+pose: 33
+Pose pose_landmarker_heavy pose 1000 667 {}
+p50=30.13 ms p95=33.16 ms
+pose: 33
+Holistic holistic_landmarker male_full_height_hands 638 1000 {'min_hand_landmarks_confidence': 0.7, 'min_face_detection_confidence': 0.7, 'min_pose_detection_confidence': 0.6}
+p50=16.84 ms p95=19.22 ms
+face, pose, left, right: [478, 33, 21, 21]
+ONNX Runtime 1.29.0 CUDAExecutionProvider
+rtmpose-m-hand.zip input ['batch', 3, 256, 256] [['batch', 'MatMulsimcc_x_dim_1', 512], ['batch', 'MatMulsimcc_x_dim_1', 512]]
+p50=4.16 ms p95=5.54 ms
+finite outputs: [(1, 21, 512), (1, 21, 512)]
+rtmw.zip input ['batch', 3, 384, 288] [['batch', 'MatMulsimcc_x_dim_1', 576], ['batch', 'MatMulsimcc_x_dim_1', 768]]
+p50=8.45 ms p95=9.73 ms
+finite outputs: [(1, 133, 576), (1, 133, 768)]
+CUDAExecutionProvider eye pair
+p50=0.43 ms p95=1.24 ms
+raw eye class probabilities [array([7.212773e-14, 1.000000e+00], dtype=float32), array([7.5437166e-20, 1.0000000e+00], dtype=float32)]
+CUDAExecutionProvider SixDRepNet head ROI
+p50=3.02 ms p95=4.13 ms
+rotation determinant 1.0
+ONNX Runtime 1.29.0 CPUExecutionProvider
+rtmpose-m-hand.zip input ['batch', 3, 256, 256] [['batch', 'MatMulsimcc_x_dim_1', 512], ['batch', 'MatMulsimcc_x_dim_1', 512]]
+p50=7.48 ms p95=8.93 ms
+finite outputs: [(1, 21, 512), (1, 21, 512)]
+rtmw.zip input ['batch', 3, 384, 288] [['batch', 'MatMulsimcc_x_dim_1', 576], ['batch', 'MatMulsimcc_x_dim_1', 768]]
+p50=53.13 ms p95=62.50 ms
+finite outputs: [(1, 133, 576), (1, 133, 768)]
+CPUExecutionProvider eye pair
+p50=0.16 ms p95=0.24 ms
+raw eye class probabilities [array([7.2129375e-14, 1.0000000e+00], dtype=float32), array([7.5437715e-20, 1.0000000e+00], dtype=float32)]
+CPUExecutionProvider SixDRepNet head ROI
+p50=10.28 ms p95=11.84 ms
+rotation determinant 1.0
