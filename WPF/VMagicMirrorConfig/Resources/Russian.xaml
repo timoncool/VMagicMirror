@@ -64,7 +64,7 @@
     <sys:String x:Key="Home_LoadPrevSetting">Импорт из прошлой версии</sys:String>
 
     <sys:String x:Key="Home_OtherSettings_Header">Другие настройки</sys:String>
-    <sys:String x:Key="Home_TranslationNotice">В переводе возможны неточности. При необходимости переключитесь на английский, чтобы уточнить формулировку.</sys:String>
+    <x:Static x:Key="Home_TranslationNotice" Member="sys:String.Empty" />
     <sys:String x:Key="Home_ActivateOnStartupHeader">Запускать с Windows</sys:String>
     <sys:String x:Key="Home_MinimizeOnLaunch">Сворачивать при запуске</sys:String>
 

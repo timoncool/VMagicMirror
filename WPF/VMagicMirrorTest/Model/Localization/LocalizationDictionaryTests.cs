@@ -63,6 +63,7 @@ namespace Baku.VMagicMirrorConfig.Test
             var source = new Uri("/VMagicMirrorConfig;component/Resources/Russian.xaml", UriKind.Relative);
             var russian = (ResourceDictionary)Application.LoadComponent(source);
             Assert.That(russian["TopBar_Home"], Is.EqualTo("Главная"));
+            Assert.That(russian["Home_TranslationNotice"], Is.EqualTo(string.Empty));
             Assert.That(russian.Count, Is.EqualTo(ReadKeys(EnglishDictionary).Length));
             using (Assert.EnterMultipleScope())
             {
@@ -86,7 +87,15 @@ namespace Baku.VMagicMirrorConfig.Test
                     var key = (string)entry.Attribute(KeyAttribute)!;
                     var source = english[key].Value;
                     var text = entry.Value;
-                    Assert.That(string.IsNullOrWhiteSpace(text), Is.False, key);
+                    if (key == "Home_TranslationNotice")
+                    {
+                        Assert.That(text, Is.Empty, key);
+                        Assert.That((string?)entry.Attribute("Member"), Is.EqualTo("sys:String.Empty"), key);
+                    }
+                    else
+                    {
+                        Assert.That(string.IsNullOrWhiteSpace(text), Is.False, key);
+                    }
                     Assert.That(text, Does.Not.Contain("\uFFFD"), key);
                     Assert.That(text.Count(c => c == '\n'), Is.EqualTo(source.Count(c => c == '\n')), key);
                     Assert.That(FormatItems(text), Is.EquivalentTo(FormatItems(source)), key);
