@@ -58,33 +58,67 @@ IdleChecks.Run();
 
 foreach (int fps in new[] { 30, 60, 120 })
 {
-    const float blend = .5f;
+    var cadence = new VMagicMirror.SpeechPlugin.SpeechCadence();
+    var input = new float[15];
     float dt = 1f / fps;
-    float remaining = 0, weight = 0;
-    bool active = false;
-    void Tick(bool talking)
+    const float min = .5f;
+    float Tick(float vowel, float timer, bool speaking = true, float silence = 0)
     {
-        // Match the 5.4.0 CalculateAngles switch and weight update, then run the adapter.
-        if (remaining > 0) remaining -= dt;
-        if (talking != active && remaining <= 0) { active = talking; remaining = 1; }
-        weight = Math.Clamp(weight + dt / blend * (active ? 1 : -1), 0f, 1f);
-        remaining = VMagicMirror.SpeechPlugin.VoicePause.Hold(talking, weight, remaining, 1f);
+        input[0] = silence;
+        input[10] = vowel;
+        return cadence.Advance(timer, min, dt, speaking, input, 10, .2f);
     }
-    Tick(false);
-    Check(!active && remaining == 0);
-    Tick(true);
-    Check(active && remaining == 1);
-    for (int i = 0; i < 2 * fps; ++i) Tick(true);
-    for (int gap = 0; gap < 3; ++gap)
+
+    // No response to starting, stopping, repeated noise, or a sustained vowel.
+    for (int i = 0; i < fps; i++) Check(Tick(.6f, .18f, false) == 0);
+    for (int i = 0; i < fps; i++) Check(Tick(.6f, .18f) == 0);
+    for (int i = 0; i < fps; i++)
     {
-        for (int i = 0; i < fps * 0.75f; ++i) { Tick(false); Check(active && weight == 1); }
-        Tick(true);
+        Check(Tick(0, .18f, true, .9f) == 0);
+        Check(Tick(.6f, .18f) == 0);
+        Check(Tick(0, .18f, false) == 0);
+        Check(Tick(.6f, .18f) == 0);
     }
-    for (int i = 0; i < fps; ++i) Tick(false);
-    Check(!active);
-    for (int i = 0; i < fps; ++i) Tick(false);
-    Check(!active && weight == 0);
-    Tick(true);
-    Check(active);
+    Check(Tick(0, .5f) == 0 && Tick(.6f, .5f) == 0);
+    Check(Tick(0, .18f) == 0);
+    float credit = Tick(.6f, .18f);
+    Check(credit > 0 && credit <= .18f && credit + dt > .18f);
+    Check(Tick(.7f, .18f) == 0);
+    Check(Tick(0, .15f) == 0 && Tick(.5f, .11f) == 0); // too early
+    for (int i = 0; i < fps; ++i) Check(Tick(0, .5f) == 0);
+    Check(Tick(.5f, .4f * dt) == 0); // already due
+    Check(Tick(0, .11f) == 0 && Tick(.6f, .08f) == 0);
+    Check(cadence.Advance(.2f, min, dt, true, null, 10, .2f) == 0);
+    Check(Tick(float.NaN, .2f) == 0 && Tick(.6f, .2f) == 0);
+
+    // Same native draw stream, with and without alignment. Verify that
+    // advancing one event never becomes a systematic increase in frequency.
+    var rng = new Random(101);
+    var durations = new float[512];
+    for (int i = 0; i < durations.Length; ++i)
+        durations[i] = min + (float)rng.NextDouble() * 1.5f;
+    float aTime = 0, bTime = 0;
+    int aIndex = 0, bIndex = 0, aligned = 0, last = -fps;
+    for (int frame = 0; frame < 180 * fps; ++frame)
+    {
+        bool active = frame % (7 * fps) >= fps;
+        float vowel = (frame * 5 / fps) % 2 == 0 ? .75f : .03f;
+        float borrowed = Tick(vowel, bTime, active);
+        if (borrowed > 0)
+        {
+            Check(active && frame % (7 * fps) != fps && vowel > .2f && borrowed <= min / 2);
+            bTime = 0;
+            ++aligned;
+        }
+        if ((aTime -= dt) < 0) aTime = durations[aIndex++];
+        if ((bTime -= dt) < 0)
+        {
+            Check(frame - last >= fps / 2);
+            last = frame;
+            bTime = durations[bIndex++] + borrowed;
+        }
+        Check(bIndex == aIndex || bIndex == aIndex + 1);
+    }
+    Check(aligned > 0);
 }
-Console.WriteLine("Passed: original motion timing, brief pauses, silence and resumption at 30/60/120 Hz");
+Console.WriteLine("Passed: native cadence, start/stop, short gaps, no extra events, invalid input at 30/60/120 Hz");

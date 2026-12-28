@@ -10,8 +10,12 @@ Copy-Item Agent/speech-plugin/bin/Release/netstandard2.1/VMagicMirror.ConnectedS
 & "$PlayerDir/VMagicMirror.exe" --avatar-speech
 ```
 
-The Windows 5.4.0 adapter uses the original VMM voice motion. With voice motion on and face tracking off, the adapter keeps the original switch cooldown at least 0.8 seconds while speech is fully active (capped by the configured switch cooldown). This avoids switching to rest mid-phrase for short gaps. The timer is never renewed in silence. It does not modify lip sync timing, set a new pose, rotate any bones or trigger an animation at the end of a phrase. Use `--stock-voice-idle` with `--avatar-speech` for the original switch timing too. A native player with the built-in envelope is not patched.
+## Conversational idle
 
-The earlier experimental audio-to-pose mixer remains available as source for comparisons and is excluded from the adapter DLL. No new audio capture, inference or agent transport dependency.
+With `--avatar-speech`, voice motion enabled and face tracking off, both the fork and the Windows adapter use the same C# timing rule. Use `--stock-voice-idle` in addition to keep the original movement timing without changing lip sync. The adapter skips a player that already implements connected speech.
 
-`dotnet run --project Agent/vowels -c Release` checks connected speech and transition timing at 30/60/120 Hz, short gaps, long pauses, startup, silence and the offline experiment. These are regression tests, not phoneme recognition or naturalness scores.
+VMM still chooses the targets and controls the transition between speech and rest. The adapter never extends the switch timer. Once fully in speech, the first active vowel primes the detector. On a subsequent vowel onset, a target already due within half the minimum interval can arrive early, but never before the minimum interval has elapsed. The next timer gets the borrowed whole frames back. Neither silence nor switching speech state requests a movement. This is a timing heuristic, not stress or word recognition. Random targets still come from VMM; runs are not deterministic without a test seed.
+
+The earlier experimental audio-to-pose mixer is excluded from the adapter DLL. The timing code does not write transforms or add audio capture, inference or network dependencies.
+
+`dotnet run --project Agent/vowels -c Release` exercises onset and release, isolated noise, repeated starts and stops, invalid input, minimum spacing and frequency drift at 30/60/120 Hz. These are regression tests, not a naturalness score.

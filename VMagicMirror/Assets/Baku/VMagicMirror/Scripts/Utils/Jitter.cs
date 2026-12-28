@@ -41,6 +41,16 @@ namespace Baku.VMagicMirror
             _targetRotationEuler = Vector3.zero;
         }
         
+        internal float TimeToNextTarget => _count;
+
+        // A borrowed interval moves only the upcoming target, not all later ones.
+        internal void UpdateWithAdvance(float dt, float advance)
+        {
+            if (advance > 0f) _count = 0f;
+            Update(dt);
+            if (advance > 0f) _count += advance;
+        }
+
         public void Update(float dt)
         {
             _count -= dt;

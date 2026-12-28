@@ -8,6 +8,6 @@
     <Compile Include="../../VMagicMirror/Assets/Baku/VMagicMirror/Scripts/AvatarControl/FaceContol/LIpSync/ConnectedSpeech.cs" Link="ConnectedSpeech.cs"/>
     <Compile Include="../speech-plugin/SpeechIdle.cs" Link="SpeechIdle.cs"/>
     <Compile Include="../speech-plugin/RenderPose.cs" Link="RenderPose.cs"/>
-    <Compile Include="../speech-plugin/VoicePause.cs" Link="VoicePause.cs"/>
+    <Compile Include="../../VMagicMirror/Assets/Baku/VMagicMirror/Scripts/AvatarControl/Motion/SpeechCadence.cs" Link="SpeechCadence.cs"/>
   </ItemGroup>
 </Project>

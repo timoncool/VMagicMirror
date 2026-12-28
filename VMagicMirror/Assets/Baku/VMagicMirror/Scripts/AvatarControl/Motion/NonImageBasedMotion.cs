@@ -40,6 +40,8 @@ namespace Baku.VMagicMirror
         private GameInputBodyMotionController _gameInputBodyMotionController;
         private CarHandleBasedFK _carHandleBasedFk;
         private VoiceOnOffParser _voiceOnOffParser;
+        private VmmLipSyncContextBase _speechInput;
+        private global::VMagicMirror.SpeechPlugin.SpeechCadence _speechCadence;
         
         [Inject]
         public void Initialize(
@@ -61,6 +63,10 @@ namespace Baku.VMagicMirror
                 command => _operationEnabled = command.ToBoolean());
 
             _voiceOnOffParser = voiceOnOffParser;
+            _speechInput = lipSyncContext;
+            var args = Environment.GetCommandLineArgs();
+            if (Array.IndexOf(args, "--avatar-speech") >= 0 && Array.IndexOf(args, "--stock-voice-idle") < 0)
+                _speechCadence = new();
             
             _motionApplier = new NonImageBasedMotionApplier(vrmLoadable);
         }
@@ -244,7 +250,18 @@ namespace Baku.VMagicMirror
         
         private void CalculateAngles()
         {
-            _rawUseActiveJitter = _voiceOnOffParser.IsTalking.CurrentValue;
+            var talking = _voiceOnOffParser.IsTalking.CurrentValue;
+            float advance = 0f;
+            if (_speechCadence != null)
+            {
+                var connected = _rawUseActiveJitter && talking && _actionBlendWeight >= 1f &&
+                    _speechInput != null && _speechInput.enabled;
+                var weights = connected ? _speechInput.GetCurrentPhonemeFrame()?.Visemes : null;
+                advance = _speechCadence.Advance(_activeJitter.TimeToNextTarget,
+                    _activeJitter.ChangeTimeMin, Time.deltaTime, connected, weights,
+                    (int)OVRLipSync.Viseme.aa, _voiceOnOffParser.VisemeThreshold);
+            }
+            _rawUseActiveJitter = talking;
 
             //チャタリングを防ぐようにして_activeに適用
             if (_activeSwitchCountDown > 0)
@@ -264,7 +281,7 @@ namespace Baku.VMagicMirror
             
             //個別の動きのアップデート
             _inactiveJitter.Update(Time.deltaTime);
-            _activeJitter.Update(Time.deltaTime);
+            _activeJitter.UpdateWithAdvance(Time.deltaTime, advance);
             
             _rawEyeRot = Vector2.Lerp(_rawEyeRot, _rawEyeRotTarget, eyeSpeedFactor * Time.deltaTime);
 

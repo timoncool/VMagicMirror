@@ -11,9 +11,11 @@
   </Target>
   <ItemGroup>
     <Compile Include="../../VMagicMirror/Assets/Baku/VMagicMirror/Scripts/AvatarControl/FaceContol/LIpSync/ConnectedSpeech.cs" Link="ConnectedSpeech.cs"/>
+    <Compile Include="../../VMagicMirror/Assets/Baku/VMagicMirror/Scripts/AvatarControl/Motion/SpeechCadence.cs" Link="SpeechCadence.cs"/>
     <Reference Include="BepInEx" HintPath="$(Core)/BepInEx.dll" Private="false"/>
     <Reference Include="0Harmony" HintPath="$(Core)/0Harmony.dll" Private="false"/>
     <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)/Assembly-CSharp.dll" Private="false"/>
+    <Reference Include="R3" HintPath="$(ManagedDir)/R3.dll" Private="false"/>
     <Reference Include="Oculus.LipSync" HintPath="$(ManagedDir)/Oculus.LipSync.dll" Private="false"/>
     <Reference Include="UnityEngine" HintPath="$(ManagedDir)/UnityEngine.dll" Private="false"/>
     <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false"/>

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace VMagicMirror.SpeechPlugin
 {
-    [BepInPlugin(Id, "VMagicMirror Connected Speech", "1.1.1")]
+    [BepInPlugin(Id, "VMagicMirror Connected Speech", "1.1.2")]
     [BepInProcess("VMagicMirror.exe")]
     public sealed class SpeechPlugin : BaseUnityPlugin
     {
@@ -43,8 +43,8 @@ namespace VMagicMirror.SpeechPlugin
             try
             {
                 _idle = new Harmony(Id + ".idle");
-                _idle.PatchAll(typeof(VoicePauseGuard));
-                Logger.LogInfo("Stock voice motion with short-pause guard active");
+                _idle.PatchAll(typeof(CadenceAdapter));
+                Logger.LogInfo("Native voice motion with connected vowel cadence active");
             }
             catch (Exception e)
             {
@@ -59,17 +59,39 @@ namespace VMagicMirror.SpeechPlugin
             _patch?.UnpatchSelf();
         }
 
-        // VMM itself gates this method on voice motion and no face tracking.
-        // Leave its two motion generators, gaze, IK and lip sync untouched.
+        // VMM gates CalculateAngles on voice motion and absence of face tracking.
+        // Read the same OVR frame as the original detector. Never write the
+        // speech switch, blend, resting generator, gaze or bone transforms.
         [HarmonyPatch(typeof(NonImageBasedMotion), "CalculateAngles")]
-        private static class VoicePauseGuard
+        private static class CadenceAdapter
         {
-            [HarmonyPostfix]
-            private static void Hold(bool ____rawUseActiveJitter, float ____actionBlendWeight,
-                ref float ____activeSwitchCountDown, float ___activeSwitchCoolDownDuration)
+            private static readonly ConditionalWeakTable<Jitter, SpeechCadence> Timings =
+                new ConditionalWeakTable<Jitter, SpeechCadence>();
+            private static readonly AccessTools.FieldRef<Jitter, float> Clock =
+                AccessTools.FieldRefAccess<Jitter, float>("_count");
+            private static readonly AccessTools.FieldRef<VoiceOnOffParser, VmmLipSyncContextBase> Source =
+                AccessTools.FieldRefAccess<VoiceOnOffParser, VmmLipSyncContextBase>("_lipSync");
+
+            [HarmonyPrefix]
+            private static void Before(Jitter ____activeJitter, VoiceOnOffParser ____voiceOnOffParser,
+                bool ____rawUseActiveJitter, float ____actionBlendWeight, out float __state)
             {
-                ____activeSwitchCountDown = VoicePause.Hold(____rawUseActiveJitter,
-                    ____actionBlendWeight, ____activeSwitchCountDown, ___activeSwitchCoolDownDuration);
+                var parser = ____voiceOnOffParser;
+                var input = Source(parser);
+                bool connected = ____rawUseActiveJitter && parser.IsTalking.CurrentValue &&
+                    ____actionBlendWeight >= 1f && input != null && input.enabled;
+                var weights = connected ? input.GetCurrentPhonemeFrame()?.Visemes : null;
+                ref float clock = ref Clock(____activeJitter);
+                __state = Timings.GetOrCreateValue(____activeJitter).Advance(clock,
+                    ____activeJitter.ChangeTimeMin, Time.deltaTime, connected, weights,
+                    (int)OVRLipSync.Viseme.aa, parser.VisemeThreshold);
+                if (__state > 0) clock = 0;
+            }
+
+            [HarmonyPostfix]
+            private static void After(Jitter ____activeJitter, float __state)
+            {
+                if (__state > 0) Clock(____activeJitter) += __state;
             }
         }
 
