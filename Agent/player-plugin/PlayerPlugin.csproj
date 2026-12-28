@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>VMagicMirror.AvatarAgent</AssemblyName>
+    <Scripts>../../VMagicMirror/Assets/Baku/VMagicMirror/Scripts</Scripts>
+    <ManagedDir>$(PlayerDir)/VMagicMirror_Data/Managed</ManagedDir>
+    <Core>$(PlayerDir)/BepInEx/core</Core>
+  </PropertyGroup>
+  <Target Name="CheckHost" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(ManagedDir)/Assembly-CSharp.dll') Or !Exists('$(Core)/BepInEx.dll')" Text="Supply -p:PlayerDir=... pointing to a separate 5.4.0 player with BepInEx 5 installed." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="$(Scripts)/AvatarAgent/*.cs"/>
+    <Reference Include="BepInEx" HintPath="$(Core)/BepInEx.dll" Private="false"/>
+    <Reference Include="0Harmony" HintPath="$(Core)/0Harmony.dll" Private="false"/>
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)/Assembly-CSharp.dll" Private="false"/>
+    <Reference Include="Newtonsoft.Json" HintPath="$(ManagedDir)/Newtonsoft.Json.dll" Private="false"/>
+    <Reference Include="R3" HintPath="$(ManagedDir)/R3.dll" Private="false"/>
+    <Reference Include="R3.Unity" HintPath="$(ManagedDir)/R3.Unity.dll" Private="false"/>
+    <Reference Include="UniTask" HintPath="$(ManagedDir)/UniTask.dll" Private="false"/>
+    <Reference Include="UnityEngine" HintPath="$(ManagedDir)/UnityEngine.dll" Private="false"/>
+    <Reference Include="UnityEngine.AnimationModule" HintPath="$(ManagedDir)/UnityEngine.AnimationModule.dll" Private="false"/>
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false"/>
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(ManagedDir)/UnityEngine.PhysicsModule.dll" Private="false"/>
+    <Reference Include="UnityEngine.JSONSerializeModule" HintPath="$(ManagedDir)/UnityEngine.JSONSerializeModule.dll" Private="false"/>
+    <Reference Include="VRM10" HintPath="$(ManagedDir)/VRM10.dll" Private="false"/>
+    <Reference Include="Zenject" HintPath="$(ManagedDir)/Zenject.dll" Private="false"/>
+    <Reference Include="Zenject-usage" HintPath="$(ManagedDir)/Zenject-usage.dll" Private="false"/>
+  </ItemGroup>
+</Project>
