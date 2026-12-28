@@ -1,9 +1,16 @@
 # Avatar control over MCP (experimental)
 
-This fork includes both ends: **vmm-mcp** (Rust, using rmcp) and an optional
-[Unity adapter](../VMagicMirror/Assets/Baku/VMagicMirror/Scripts/AvatarAgent).
-No private plugin, runtime patching or additional scene object is required.
-An unmodified upstream player does not include this adapter.
+Using the stock Windows release? See the
+[Optional BepInEx 5 adapter for the stock Windows 5.4.0 player](player-plugin/README.md)
+for a Unity backend without rebuilding the player. This does not add the
+fork's WPF settings backend to the upstream configuration window.
+
+The Rust **vmm-mcp** server (rmcp) connects to two independent, opt-in backends:
+[Unity](../VMagicMirror/Assets/Baku/VMagicMirror/Scripts/AvatarAgent) for the
+current scene and [WPF](../WPF/AgentHost/README.md) for settings and presets.
+You can run one or both. The source integration needs no private plugin,
+patching or extra scene object. Unmodified upstream builds do not include it.
+The 19 MCP tools include five registry operations, not one tool per setting.
 
 ## Connect
 
@@ -14,13 +21,21 @@ An unmodified upstream player does not include this adapter.
    | Unity argument | Access |
    | --- | --- |
    | `--avatar-agent-inspect` | Read-only, including for direct loopback requests |
-   | `--avatar-agent` | Inspection and control |
+   | `--avatar-agent` | Animation, lighting and virtual camera controls |
+   | `--avatar-agent-full` | **Privileged**: also allows explicit requests for device, network, screenshot, desktop lighting, avatar, window and other controls |
 
-   If both are present, inspect wins. The Unity adapter listens only on
+   If multiple are present, inspect wins. Use full only with trusted clients. The Unity adapter listens only on
    `127.0.0.1:47800`. To use another free port, set `VMM_BRIDGE_PORT` in **both**
    processes before starting them. The environment variable alone never enables
    the adapter. Do not run another bridge on that port. On a bind failure the
    adapter stays disabled; VMM can still run.
+
+   To use settings, also build the fork's WPF project. In the configuration
+   process's environment set `VMM_WPF_AGENT=inspect` or `VMM_WPF_AGENT=control`.
+   It listens on `127.0.0.1:47801`; override `VMM_WPF_PORT` in WPF and Rust.
+   Set variables per process, not globally. A WPF change can persist through
+   normal autosave. See the [WPF guide](../WPF/AgentHost/README.md) for the
+   further, independent `VMM_WPF_PRESETS=save` mode and its limitations.
 
 2. From the repository root with a current stable Rust toolchain:
 
@@ -43,16 +58,71 @@ An unmodified upstream player does not include this adapter.
 
    Remove `--inspect` from the Rust arguments for control. It hides and rejects
    mutating tools on this server only; it cannot restrict other processes that
-   connect to the Unity listener. For Streamable HTTP, run the Rust executable
+   connect directly to either backend. For Streamable HTTP, run the Rust executable
    with `--http` (optionally also `--inspect`) and use
-   `http://127.0.0.1:8798/mcp`. Do not point an MCP client at port 47800.
+   `http://127.0.0.1:8798/mcp`. Do not point an MCP client at either backend port.
 
-4. Call `avatar_status`. Expect `bridge: "avatar-agent/1"`, `state: "ready"`
+4. For Unity, call `avatar_status`. Expect `bridge: "avatar-agent/1"`, `state: "ready"`
    and the effective `readOnly` flag. With `no-avatar`, load an avatar in VMM.
    Check `avatar_expressions`, `avatar_skeleton` and `avatar_motions` before
    issuing commands. An acknowledgement means **accepted**, not rendered.
 
-## Tools
+## Settings, actions and readback
+
+Call `vmm_catalog` on each enabled backend. Use the exact IDs it returns;
+`contains` is an optional case-insensitive substring filter. It does not turn
+an unsupported operation into a supported one. The MCP profile and each
+backend both enforce their own write restrictions.
+
+| Tool | Example arguments |
+| --- | --- |
+| `vmm_catalog` | `{"backend":"wpf","contains":"Layout."}` or `{"backend":"unity","contains":"Camera"}` |
+| `vmm_snapshot` | `{"backend":"unity","contains":"Light"}`. Bulk values; Unity includes per-ID sources and never enumerates devices in this call. |
+| `vmm_get` | `{"id":"unity.CurrentCameraPosition"}`, `{"id":"wpf.Layout.CameraFov"}` |
+| `vmm_set` | `{"id":"wpf.Layout.CameraFov","value":53}` or `{"id":"unity.SetCustomCameraPosition","value":{"values":[0,1.4,2,0,180,0]}}` |
+| `vmm_invoke` | `{"id":"wpf.Layout.QuickSaveViewPoint","arguments":{"slot":2}}` |
+
+For a virtual camera preset, set FOV in WPF, set the camera transform in
+Unity, check `unity.CurrentCameraPosition`, then invoke
+`wpf.Layout.QuickSaveViewPoint` with a slot 1–3 (overwrites that slot).
+Read `wpf.Layout.QuickSave2` for slot 2. Invoke `wpf.Layout.QuickLoadViewPoint`
+with that same slot to restore; query `unity.CameraFov` and the current
+transform afterwards. The rendered camera FOV can differ from the WPF
+base FOV under Spout. For an embedded character, read
+`wpf.Avatar.EmbeddedAvatars`, then invoke `wpf.Avatar.LoadEmbeddedAvatar`
+with `{"avatarId":"<listed id>"}` on a build with embedded avatars.
+
+A write to a readable setting triggers an independent GET-equivalent
+`/get` call. Compare `readback`, `readbackMatches`, `verified` and
+`verification`. In Unity, `live` means a camera property or a native query;
+`last-handled` is only the most recently accepted scalar value since attachment.
+Before observation it can be null (`unobserved`). A successful command
+handler is **not** confirmation of an animation, device switch or loaded file.
+Action and write-only results may be unverified. WPF readback confirms the
+model, not the rendered frame. Recheck state after a timeout rather than
+automatically replaying a command. Unity-only settings can be superseded by WPF.
+
+### Named targets (privileged Unity mode)
+
+15 commands, including local VRM loading, require an additional operator
+allowlist. Set `VMM_AGENT_BINDINGS` **only in the player environment**, e.g.:
+
+```json
+{"OpenVrm":{"demo":"C:/Avatars/Example.vrm"},"SetBackgroundImagePath":{"clear":"","studio":"C:/Scenes/studio.png"}}
+```
+
+The client sees token names, not values. Example: invoke `unity.OpenVrm`
+with `{"token":"demo"}`, never with a file path. The file must already be
+available and licensed for your use. Only name trusted targets. Local paths
+require an absolute drive-letter path; no URLs, UNC paths or traversal.
+Buddy enable/disable targets are **trusted local script directories**;
+other complex targets such as VMCP settings are operator-prepared JSON
+objects in the corresponding VMM format. Objects are not validated against
+every upstream field; never copy untrusted settings into this environment.
+Missing choices disable the command. Malformed configuration disables the
+agent. No binding is executed merely by enabling the adapter.
+
+## Direct avatar tools
 
 | Tool | Input or result |
 | --- | --- |
@@ -98,13 +168,14 @@ GET routes or a bounded JSON POST. It queues one request for the Unity main
 thread, cancels unclaimed work on timeout and closes on scene disposal.
 
 The C# executor independently validates names, types, ranges and active
-expression/motion membership. IPC uses a fixed list of typed VMM commands;
-no generic dispatcher, recording, screenshot, file path, hardware input
-injection, device start, shell or message log is exposed. Some settings
-affect how existing input drives animation. The webcam lip-sync switch is
-intentionally excluded because switching sources can restart a microphone.
-Normal VMM device settings remain the user's responsibility. The adapter
-does not launch VMM, an MCP client, a model or a tracking process.
+expression/motion membership. No generic IPC, OS input injection, shell
+or message log is exposed. The normal Unity profile excludes device starts,
+screen capture and file operations. In **full** mode an explicit command
+can start devices, change network output, enable desktop capture for light
+adjustment, load a named Buddy script or save a screenshot. Device queries
+can return local device names. Do not enable full mode for an untrusted
+agent. The adapter does not launch the applications or change their normal
+startup settings.
 
 ## Reproduce checks without opening VMM
 
@@ -123,6 +194,44 @@ face fades and VMM IPC codecs with a synthetic scene. They check both
 profiles, every advertised tool and setting, invalid input and cancellation.
 The Rust suite also checks Streamable HTTP initialization and host/origin
 filtering. No real avatar, camera, microphone or running VMM is used.
+
+Check the source inventory with Python 3.9+ (`--json` prints the full
+inventory, including known omissions). For the WPF smoke test on Windows,
+publish the isolated host with .NET 10, then let the script start it on a
+non-default ephemeral port. It refuses writes without the test-host marker.
+
+```powershell
+python -I -B -X utf8 Agent/audit.py --check
+dotnet publish WPF/AgentHost/AgentHost.csproj -c Release -r win-x86 -p:Platform=x86 --self-contained true --artifacts-path WPF/artifacts/agent-host-build -o WPF/artifacts/agent-host-final
+python -I -B -X utf8 Agent/wpf-smoke.py Agent/vmm-mcp/target/debug/vmm-mcp.exe WPF/artifacts/agent-host-final/VMagicMirrorAgentHost.exe
+```
+
+### Scope and known gaps
+
+* The source audit checks all **214** non-sentinel Unity command IDs. It
+  finds 212 named factory entries and 212 receiver registration references;
+  these are different sets. The headless harness exercises 209 IDs with the
+  real dispatcher and **synthetic receivers** (161 readable, 169 writable,
+  34 actions; reads overlap). This is the upper bound with full access,
+  a complete set of fixtures, handlers, named targets and an embedded ID.
+  The active player's catalog is authoritative. Mouse input, startup and
+  debug transport are internal only. `RequestCustomMotionDoctor` and
+  `ExTrackerSetApplicationValue` have no implementation to call.
+* Of **200** public WPF `RProperty` declarations in `*SettingModel.cs`,
+  186 have a read binding and 150 have write bindings. The other 14
+  include private paths, devices, calibration and serialized settings.
+  With all WPF options the catalog contains 222 IDs including 30 actions.
+  The isolated host has 211 IDs (184 reads, 147 writes, 23 reset actions
+  checked over MCP plus both camera slot operations).
+* This is **not** every UI action. The static audit also records 165 public
+  ViewModel command declarations and 169 XAML command bindings. These include
+  duplicates, design-time data, dialogs, navigation, clipboard, account and
+  file operations. 62 declarations have an explicit related MCP route;
+  the remaining 103 are listed with null targets in `--json`. A related
+  route may reproduce only an underlying operation, not a dialog, file
+  picker or its side effects. The markup inventory counts selected binding
+  and event attributes, not unique widgets. It does not establish runtime
+  DataContext resolution. Static counts are separate from test evidence.
 
 For an additional compile check against a matching local Windows Mono player:
 
