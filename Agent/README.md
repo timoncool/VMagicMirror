@@ -226,12 +226,29 @@ python -I -B -X utf8 Agent/wpf-smoke.py Agent/vmm-mcp/target/debug/vmm-mcp.exe W
 * This is **not** every UI action. The static audit also records 165 public
   ViewModel command declarations and 169 XAML command bindings. These include
   duplicates, design-time data, dialogs, navigation, clipboard, account and
-  file operations. 62 declarations have an explicit related MCP route;
-  the remaining 103 are listed with null targets in `--json`. A related
+  file operations. 70 have an explicit related MCP route (40 WPF, 29 Unity,
+  one mixed). The remaining 95 have null targets in `--json`. A related
   route may reproduce only an underlying operation, not a dialog, file
   picker or its side effects. The markup inventory counts selected binding
   and event attributes, not unique widgets. It does not establish runtime
   DataContext resolution. Static counts are separate from test evidence.
+
+The audit checks each unmatched command's **class and member**, not just
+totals. `unmappedViewModelCommands` lists the 95 by category: 5 design-time,
+23 navigation, 16 dialogs or temporary editor state, 10 files/logs,
+9 network/update, 2 debug or unimplemented, 1 license-check preference,
+3 preset dialogs, 3 Buddy-management actions, 7 settings resets, 9 input
+bindings and 7 motion editing actions. For example, playing a Word to Motion
+item is available; editing the persisted list is not. Saving a new preset
+does not reproduce all of the load/save dialog.
+
+`relatedUnityControls` identifies native operations related to 39 of the
+50 settings without WPF write access. These are **not** alternate WPF
+setters. They may need named targets or full privileges, do not update WPF
+state or inherit WPF argument formats, and can have device/network effects.
+For instance, the external-tracker selector is related to
+`unity.ExTrackerEnable`, not to a new command that starts a camera.
+The audit is offline: it never invokes these operations.
 
 For an additional compile check against a matching local Windows Mono player:
 

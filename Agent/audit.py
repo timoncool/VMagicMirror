@@ -1,6 +1,7 @@
 """Offline source audit. Does not start VMM, inspect user settings or contact listeners."""
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import re
@@ -151,7 +152,143 @@ def action_targets():
     route("AccessorySetting", "Reset", "unity.RequestResetAllAccessoryLayout")
     route("AccessoryItem", "Reset", "unity.RequestResetAccessoryLayout")
     route("BuddyProperty", "InvokeAction", "unity.BuddyInvokeAction")
+    # These use native controls directly. They do not change matching WPF
+    # read-only values, copy UI drafts, or confirm dialogs.
+    for op in ("SelectWebCam", "SelectExTracker", "EndExTrackerIfNeeded"):
+        route("FaceTracker", op, "unity.ExTrackerEnable")
+    route("Face", "EndExTrackerIfNeeded", "unity.ExTrackerEnable")
+    route("VMCPControlPanel", "ApplyChange", "unity.SetVMCPSources")
+    route("VMCPControlPanel", "ApplySendSettings", "unity.SetVMCPSendSettings")
+    route("VMCPSetting", "EnableVMCPTabOnControlPanel", "wpf.Preference.ShowVMCPTabOnControlPanel")
+    route("VMCPSetting", "DisableVMCPTabOnControlPanel", "wpf.Preference.ShowVMCPTabOnControlPanel",
+          "unity.EnableVMCP", "unity.EnableVMCPSend")
     return routes
+
+
+# Only cross-references: never turn read-only properties into writable ones.
+# Command payloads, units, choices and privileges must come from vmm_catalog.
+RELATED_UNITY = {
+    "Buddy.DeveloperModeActive": "unity.BuddySetDeveloperModeActive",
+    "Buddy.InteractionApiEnabled": "unity.BuddySetInteractionApiEnabled",
+    "Buddy.DeveloperModeLogLevel": "unity.BuddySetDeveloperModeLogLevel",
+    "ExternalTracker.EnableExternalTracking": "unity.ExTrackerEnable",
+    "ExternalTracker.TrackSourceType": "unity.ExTrackerSetSource",
+    "ExternalTracker.CalibrateData": "unity.ExTrackerSetCalibrateData",
+    "ExternalTracker.SerializedFaceSwitchSetting": "unity.ExTrackerSetFaceSwitchSetting",
+    "GameInput.GamepadEnabled": "unity.UseGamepadForGameInput",
+    "GameInput.KeyboardEnabled": "unity.UseKeyboardForGameInput",
+    "Gamepad.GamepadEnabled": "unity.EnableGamepad",
+    "Gamepad.PreferDirectInputGamepad": "unity.PreferDirectInputGamepad",
+    "Layout.EnableMidiRead": "unity.EnableMidiRead",
+    "Layout.CameraPosition": "unity.SetCustomCameraPosition",
+    "Layout.DeviceLayout": "unity.SetDeviceLayout",
+    "Light.UseDesktopLightAdjust": "unity.UseDesktopLightAdjust",
+    "Motion.EnableGameInputLocomotionMode": "unity.EnableGameInputLocomotionMode",
+    "Motion.CustomHandDownPose": "unity.SetHandDownModeCustomPose",
+    "Motion.EnableFaceTracking": "unity.EnableFaceTracking",
+    "Motion.EnableVoiceBasedMotion": "unity.EnableVoiceBasedMotion",
+    "Motion.SerializedTrackingLostFaceSwitchSetting": "unity.SetTrackingLostFaceSwitchSetting",
+    "Motion.EnableWebCamHighPowerMode": "unity.EnableWebCamExpressionTracking",
+    "Motion.EnableImageBasedHandTracking": "unity.EnableImageBasedHandTracking",
+    "Motion.EnableImageBasedElbowTracking": "unity.EnableImageBasedElbowTracking",
+    "Motion.EnableSendHandTrackingResult": "unity.EnableSendHandTrackingResult",
+    "Motion.CameraDeviceName": "unity.SetCameraDeviceName",
+    "Motion.CalibrateFaceDataHighPower": "unity.SetCalibrateFaceDataHighPower",
+    "Motion.EnableWebCameraHighPowerModeLipSync": "unity.EnableWebCamApplyLipSync",
+    "Motion.EnableLipSync": "unity.EnableLipSync",
+    "Motion.LipSyncMicrophoneDeviceName": "unity.SetMicrophoneDeviceName",
+    "VMCP.VMCPEnabled": "unity.EnableVMCP",
+    "VMCP.SerializedVMCPSourceSetting": "unity.SetVMCPSources",
+    "VMCP.VMCPSendEnabled": "unity.EnableVMCPSend",
+    "VMCP.SerializedVMCPSendSetting": "unity.SetVMCPSendSettings",
+    "Window.BackgroundImagePath": "unity.SetBackgroundImagePath",
+    "Window.EnableSpoutOutput": "unity.EnableSpoutOutput",
+    "WordToMotion.SelectedDeviceType": "unity.SetDeviceTypeToStartWordToMotion",
+    "WordToMotion.EnablePreview": "unity.EnableWordToMotionPreview",
+    "WordToMotion.ItemsContentStringToSync": "unity.ReloadMotionRequests",
+    "WordToMotion.MidiNoteMapString": "unity.LoadMidiNoteToMotionMap",
+}
+
+
+# Short names only in this reviewed inventory. --json expands and validates
+# both the class and member against the actual public declarations.
+UNMAPPED = {
+    "design-time": """
+        DesignBuddyItem.Reload DesignBuddyItem.ResetSettings DesignBuddyItem.CopyLogMessage
+        DesignBuddyItem.ClearLog DesignBuddyItem.OpenLogFile
+    """,
+    "navigation": """
+        AccessorySetting.OpenAccessoryTipsUrl BuddySetting.OpenDocUrl BuddySetting.OpenDeveloperModeDocUrl
+        BuddySetting.OpenFullEditionDownloadUrl FaceTracker.OpenPerfectSyncTipsUrl
+        FaceTracker.OpenInstructionUrl FaceTracker.OpenIFMTroubleShoot Help.OpenManualUrl
+        Help.OpenStandardDownloadUrl Help.OpenFullDownloadUrl Help.OpenFanboxUrl Home.OpenVRoidHub
+        VMCPControlPanel.OpenDocUrl VMCPControlPanel.OpenFullEditionDownloadUrl
+        FaceTrackerEyeCalibration.OpenDocUrl HandTracking.OpenFullEditionDownloadUrl
+        HandTracking.OpenHandTrackingPageUrl KeyAssign.OpenDocUrl
+        LayoutSetting.OpenTextureReplaceTipsUrl SettingIo.OpenInstructionUrl VMCPSetting.OpenDocUrl
+        UpdateNotification.OpenChangeLogPage WordToMotionItem.OpenWordToMotionCustomHowTo
+    """,
+    "dialog-or-transient": """
+        FaceTracker.OpenEyeCalibrationWindow FaceTracker.ShowMissingBlendShapeNotification Help.ShowLicense
+        Home.OpenSettingWindow Motion.OpenGameInputSettingWindow Visibility.ShowPenUnavaiableWarning
+        VMCPControlPanel.RevertChange VMCPControlPanel.RevertSendSettings
+        FaceTrackerEyeCalibration.ResetCurrentBlendShapeValue SaveLoadData.Cancel ColorEdit.Close
+        MidiNoteToMotionEditor.ResetToCurrentSetting VMCPSourceItem.Reset
+        LayoutSetting.ShowPenUnavaiableWarning MotionSetting.OpenGameInputSettingWindow
+        WordToMotionSetting.OpenKeyAssignmentEditor
+    """,
+    "files-or-logs": """
+        BuddyProperty.SetFilePathStringByDialog AccessorySetting.OpenAccessoryFolder
+        BuddySetting.OpenBuddyFolder BuddyItem.CopyLogMessage BuddyItem.ClearLog
+        BuddyItem.OpenLogFile Home.ExportSettingToFile Home.ImportSettingFromFile
+        KeyAssign.SaveSettingFile KeyAssign.LoadSettingFile
+    """,
+    "network-or-update": """
+        FaceTracker.RefreshIFacialMocapTarget FaceTracker.RefreshMachineIpAddress Help.CheckUpdate
+        SettingIo.RequestEnableAutomation SettingIo.RequestDisableAutomation
+        SettingIo.ApplyPortNumber UpdateNotification.GetLatestVersion UpdateNotification.AskMeLater
+        UpdateNotification.SkipThisVersion
+    """,
+    "debug-or-unimplemented": """
+        Help.SendLargeData WordToMotionItem.CheckCustomMotionDataValidity
+    """,
+    "sensitive-setting": """
+        SettingIo.ToggleSkipLocalVrmLicenseCheck
+    """,
+    "preset-dialog": """
+        Home.ShowSaveModal Home.ShowLoadModal SaveLoadFileItem.SelectThis
+    """,
+    "buddy-management": """
+        BuddySetting.ReloadAll BuddyItem.Reload BuddyItem.ResetSettings
+    """,
+    "setting-reset": """
+        FaceTracker.ResetWebCameraHighPowerModeSettings FaceTracker.ResetExternalTrackerSettings
+        FaceTracker.ResetFaceSwitchSetting DeviceConnection.ResetGamepadSetting
+        FaceSetting.ResetFaceBasicSetting Home.ResetToDefault WindowSetting.ResetWindowPosition
+    """,
+    "input-bindings": """
+        GameInputKeyAssignItem.KeyDown GameInputKeyAssignItem.ClearInput KeyAssign.ResetSettings
+        HotKeyEditItem.KeyDown HotKeyEditItem.MoveUp HotKeyEditItem.MoveDown HotKeyEditItem.Delete
+        HotKeySettingTab.AddNewItem HotKeySettingTab.Reset
+    """,
+    "motion-editing": """
+        BlendShapeItem.ForgetThisClip WordToMotionSetting.AddNewItem WordToMotionSetting.ResetByDefaultItems
+        WordToMotionItem.MoveUp WordToMotionItem.MoveDown WordToMotionItem.Edit
+        WordToMotionItem.Delete
+    """,
+}
+
+
+def unmapped_actions():
+    gaps = {}
+    for category, group in UNMAPPED.items():
+        for item in group.split():
+            owner, name = item.split(".")
+            key = f"{owner}ViewModel.{name}Command"
+            if key in gaps:
+                raise SystemExit(f"Duplicate gap: {key}")
+            gaps[key] = category
+    return gaps
 
 
 def run():
@@ -168,6 +305,13 @@ def run():
     for name, targets in routes.items():
         if name not in actions or not set(targets).issubset(available):
             raise SystemExit(f"Check action mapping: {name}: {targets}")
+    gaps = unmapped_actions()
+    unmatched = set(actions) - routes.keys()
+    if unmatched != gaps.keys() or len(set(actions)) != len(actions):
+        raise SystemExit(f"Review unmatched command declarations: {sorted(unmatched ^ gaps.keys())}")
+    for key, target in RELATED_UNITY.items():
+        if key not in props or bindings.get(key) == "read/write" or target not in available:
+            raise SystemExit(f"Check related native operation: {key}: {target}")
     excluded = sorted(props.keys() - bindings.keys())
     counts = {
         "unity_enum": len(unity),
@@ -182,16 +326,25 @@ def run():
         "wpf_actions": sum(mode == "invoke" for mode in bindings.values()),
         "viewmodel_commands": len(actions),
         "viewmodel_related_routes": len(routes),
+        "wpf_properties_with_related_native_route": len(RELATED_UNITY),
         "xaml_binding_or_event_sites": len(markup),
         "xaml_command_bindings": sum(row[2].endswith("Command") for row in markup),
     }
+    gap_counts = dict(Counter(gaps.values()))
+    backends = dict(Counter("+".join(sorted({t.split(".")[0] for t in targets}))
+                            for targets in routes.values()))
     if args.json:
         print(json.dumps(dict(counts=counts, unity=unity, wpfProperties=props, wpfControls=bindings,
-                              wpfExcluded=excluded, viewModelCommands={name: routes.get(name) for name in actions}, xaml=markup),
+                              wpfExcluded=excluded, relatedUnityControls=RELATED_UNITY,
+                              viewModelCommands={name: routes.get(name) for name in actions},
+                              unmappedViewModelCommands=gaps, unmappedCounts=gap_counts,
+                              relatedRouteBackends=backends, xaml=markup),
                          ensure_ascii=True, indent=2))
     else:
         for key, value in counts.items():
             print(f"{key}: {value}")
+        print("Related routes by backend:", backends)
+        print("Unmapped commands by category:", gap_counts)
         print("No direct receiver reference:", ", ".join(k for k, v in unity.items() if not v["receivers"]))
         print("No WPF property binding:", ", ".join(excluded))
     if args.check and counts != BASELINE:
@@ -210,7 +363,8 @@ BASELINE = {
     "wpf_catalog": 222,
     "wpf_actions": 30,
     "viewmodel_commands": 165,
-    "viewmodel_related_routes": 62,
+    "viewmodel_related_routes": 70,
+    "wpf_properties_with_related_native_route": 39,
     "xaml_binding_or_event_sites": 612,
     "xaml_command_bindings": 169,
 }
