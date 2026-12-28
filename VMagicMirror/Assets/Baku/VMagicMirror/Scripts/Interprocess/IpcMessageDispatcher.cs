@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -51,6 +51,11 @@ namespace Baku.VMagicMirror.InterProcess
             }
         }
         
+        private AgentRegistry _agent;
+
+        internal AgentRegistry AttachAgent(bool full, Func<string[]> embedded, Func<float?> fov) =>
+            _agent = new AgentRegistry(_commandHandlers, _queryHandlers, full, embedded, fov);
+
         public void ReceiveCommand(ReceivedCommand command)
         {
             _receivedCommands.Enqueue(command);
@@ -73,6 +78,7 @@ namespace Baku.VMagicMirror.InterProcess
             if (_commandHandlers.TryGetValue((ushort)command.Command, out var handler))
             {
                 handler(command);
+                _agent?.Observe(command);
             }
             else if (ShowLog)
             {

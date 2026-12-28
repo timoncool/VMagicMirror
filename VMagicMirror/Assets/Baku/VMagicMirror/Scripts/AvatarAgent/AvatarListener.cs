@@ -107,7 +107,8 @@ namespace Baku.VMagicMirror
             }
 
             string body = null;
-            if (path == "/command" && request.HttpMethod == "POST" && !_inspect)
+            if (request.HttpMethod == "POST" && (path == "/get" ||
+                (!_inspect && path is ("/command" or "/set" or "/invoke"))))
             {
                 if (request.ContentLength64 <= 0 || request.ContentLength64 > MaxBody ||
                     !string.Equals(request.ContentType?.Split(';')[0].Trim(), "application/json",
@@ -125,7 +126,7 @@ namespace Baku.VMagicMirror
                 body = await read;
             }
             else if (request.HttpMethod != "GET" || request.HasEntityBody ||
-                path is not ("/status" or "/ikinfo" or "/expressions" or "/motions"))
+                path is not ("/status" or "/ikinfo" or "/expressions" or "/motions" or "/catalog" or "/snapshot"))
             {
                 Respond(response, 403);
                 return;

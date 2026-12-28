@@ -10,6 +10,10 @@
     <Compile Include="$(Scripts)/AvatarAgent/AvatarProtocol.cs"/>
     <Compile Include="$(Scripts)/AvatarAgent/AvatarListener.cs"/>
     <Compile Include="$(Scripts)/AvatarAgent/AgentFace.cs"/>
+    <Compile Include="$(Scripts)/AvatarAgent/AgentRegistry.cs"/>
+    <Compile Include="$(Scripts)/AvatarAgent/AgentSchemas.cs"/>
+    <Compile Include="$(Scripts)/Interprocess/IpcMessageDispatcher.cs"/>
+    <Compile Include="$(Scripts)/Interprocess/Model/ReceivedQuery.cs"/>
     <Compile Include="$(Scripts)/Interprocess/IpcMessage/VmmCommands.cs"/>
     <Compile Include="$(Scripts)/Interprocess/IpcMessage/MessageSerializer.cs"/>
     <Compile Include="$(Scripts)/Interprocess/IpcMessage/MessageDeserializer.cs"/>

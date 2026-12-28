@@ -15,6 +15,7 @@ namespace Baku.VMagicMirror
     internal interface IAvatarScene
     {
         bool Loaded { get; }
+        AgentRegistry Controls { get; }
         IReadOnlyDictionary<string, float> Expressions { get; }
         object Skeleton();
         string[] Motions(bool builtIn);
@@ -43,7 +44,7 @@ namespace Baku.VMagicMirror
 
     internal static class AvatarProtocol
     {
-        private static readonly Dictionary<string, VmmCommands> Flags = new VmmCommands[]
+        internal static readonly Dictionary<string, VmmCommands> Flags = new VmmCommands[]
         {
             VmmCommands.EnableWaitMotion,
             VmmCommands.EnableVoiceBasedMotion,
@@ -68,7 +69,7 @@ namespace Baku.VMagicMirror
             VmmCommands.SetDisableHdrAlways,
         }.ToDictionary(c => c.ToString());
 
-        private static readonly Dictionary<string, (VmmCommands Command, int Min, int Max)> Levels =
+        internal static readonly Dictionary<string, (VmmCommands Command, int Min, int Max)> Levels =
             new (VmmCommands Command, int Min, int Max)[]
             {
                 (VmmCommands.SetMicrophoneSensitivity, -20, 30),
@@ -107,7 +108,7 @@ namespace Baku.VMagicMirror
                 (VmmCommands.WindYaw, -180, 180),
             }.ToDictionary(item => item.Command.ToString());
 
-        private static readonly Dictionary<string, VmmCommands> Colors = new VmmCommands[]
+        internal static readonly Dictionary<string, VmmCommands> Colors = new VmmCommands[]
         {
             VmmCommands.LightColor,
             VmmCommands.ShadowColor,
@@ -123,6 +124,8 @@ namespace Baku.VMagicMirror
             if (path == "/status")
                 return new { state = scene.Loaded ? "ready" : "no-avatar", readOnly = inspect, bridge = "avatar-agent/1" };
 
+            if (path is "/catalog" or "/snapshot" or "/get" or "/set" or "/invoke")
+                return scene.Controls.Execute(scene, path, body, inspect);
             Require(scene.Loaded);
             switch (path)
             {
@@ -279,7 +282,7 @@ namespace Baku.VMagicMirror
 
         private static void Send(IAvatarScene scene, byte[] payload) => scene.Dispatch(new ReceivedCommand(payload));
 
-        private static JObject Parse(string text)
+        internal static JObject Parse(string text)
         {
             using var reader = new JsonTextReader(new StringReader(text))
             {
@@ -293,14 +296,14 @@ namespace Baku.VMagicMirror
             return obj;
         }
 
-        private static JObject Fields(JToken token, params string[] keys)
+        internal static JObject Fields(JToken token, params string[] keys)
         {
             if (token is not JObject obj || obj.Properties().Any(p => !keys.Contains(p.Name)))
                 throw new ArgumentException();
             return obj;
         }
 
-        private static JArray ArrayOf(JToken token, int max)
+        internal static JArray ArrayOf(JToken token, int max)
         {
             if (token is not JArray array || array.Count > max) throw new ArgumentException();
             return array;
@@ -320,7 +323,7 @@ namespace Baku.VMagicMirror
             return result;
         }
 
-        private static float Number(JToken token, float min, float max)
+        internal static float Number(JToken token, float min, float max)
         {
             Require(token?.Type is JTokenType.Integer or JTokenType.Float);
             var value = (double)token;
@@ -328,18 +331,18 @@ namespace Baku.VMagicMirror
             return (float)value;
         }
 
-        private static int Integer(JToken token, int min, int max)
+        internal static int Integer(JToken token, int min, int max)
         {
             Require(token?.Type == JTokenType.Integer);
             return (int)Number(token, min, max);
         }
 
         private static bool Empty(JToken token) => token == null || token.Type == JTokenType.Null;
-        private static bool Boolean(JToken token) =>
+        internal static bool Boolean(JToken token) =>
             token?.Type == JTokenType.Boolean ? (bool)token : throw new ArgumentException();
-        private static string Text(JToken token) =>
+        internal static string Text(JToken token) =>
             token?.Type == JTokenType.String ? (string)token : throw new ArgumentException();
-        private static void Require(bool valid)
+        internal static void Require(bool valid)
         {
             if (!valid) throw new ArgumentException();
         }

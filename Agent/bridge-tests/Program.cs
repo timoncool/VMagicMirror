@@ -3,6 +3,8 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using Baku.VMagicMirror;
+using Baku.VMagicMirror.InterProcess;
+using Baku.VMagicMirror.IpcMessage;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -10,6 +12,29 @@ using Newtonsoft.Json.Linq;
 // Only the scene sink is synthetic. No VMM instance or project assets are needed.
 internal sealed class Scene : IAvatarScene
 {
+    public readonly IpcMessageDispatcher Bus = new();
+    public AgentRegistry Controls { get; }
+    private float _fov = 40;
+    private string _camera = """{"values":[0,1,2,0,0,0]}""";
+    public Scene(bool full = true)
+    {
+        foreach (var c in Enum.GetValues<VmmCommands>())
+        {
+            if (c is VmmCommands.Unknown or VmmCommands.LastCommandId) continue;
+            if (c <= VmmCommands.GetAvailableCustomMotionClipNames)
+                Bus.AssignQueryHandler(c, q => q.Result = c switch
+                {
+                    VmmCommands.CurrentCameraPosition => _camera,
+                    VmmCommands.GetQualitySettingsInfo => """{"ImageQualityNames":["High"],"CurrentQualityIndex":0}""",
+                    VmmCommands.ApplyDefaultImageQuality => "High",
+                    VmmCommands.GetAvailableCustomMotionClipNames => "Test.vrma",
+                    VmmCommands.CurrentMicrophoneDeviceName => "fixture",
+                    _ => """{"Names":["fixture"]}"""
+                });
+            else Bus.AssignCommandHandler(c, Dispatch);
+        }
+        Controls = Bus.AttachAgent(full, () => new[] { "fixture" }, () => _fov);
+    }
     public bool Loaded { get; set; } = true;
     public IReadOnlyDictionary<string, float> Expressions { get; } =
         new Dictionary<string, float> { ["Happy"] = 0.2f, ["Joy;=|Тест"] = 0f };
@@ -25,6 +50,9 @@ internal sealed class Scene : IAvatarScene
     public void Play(string name, bool builtIn) => Clip = name;
     public void Dispatch(ReceivedCommand command)
     {
+        if (command.Command == VmmCommands.CameraFov) _fov = command.ToInt();
+        if (command.Command is VmmCommands.SetCustomCameraPosition or VmmCommands.QuickLoadViewPoint)
+            _camera = command.GetStringValue();
         LastCommand = command;
         Commands++;
     }
@@ -41,7 +69,7 @@ internal sealed class Scene : IAvatarScene
 
 internal static class Program
 {
-    private static readonly Scene Scene = new();
+    private static Scene Scene;
     private static int _checks;
     private static void Check(bool ok, string label)
     {
@@ -92,6 +120,8 @@ internal static class Program
         if (inspect)
         {
             Check(await Send("command", body) == 403 && Scene.Commands == before, "server inspect");
+            Check(await Send("set", new { id = "CameraFov", value = 44 }) == 403, "no inspect set");
+            Check(await Send("invoke", new { id = "ResetCameraPosition", arguments = new { } }) == 403, "no inspect invoke");
             return;
         }
 
@@ -115,6 +145,118 @@ internal static class Program
         Scene.Loaded = false;
         Check(await Send("status") == 200 && await Send("command", body) == 400, "unloaded");
         Scene.Loaded = true;
+    }
+
+    private static async Task RegistryChecks(JToken catalog, Func<string, object, bool, Task<JToken>> call)
+    {
+        var point = new { x = 1, y = 1, z = 1 };
+        var pose = new { values = new[] { 0, 1, 2, 0, 180, 0 } };
+        var accessory = new
+        {
+            FileId = "hat.png", Name = "hat", IsVisible = true, AttachTarget = 0,
+            Position = point, Rotation = point, Scale = point, UseBillboardMode = false,
+            FramePerSecond = 30, ResolutionLimit = 0, UseAsBlinkEffect = false
+        };
+        object Sample(VmmCommands command, JToken item)
+        {
+            switch ((string)item["type"])
+            {
+                case "boolean": return true;
+                case "integer": return (int)item["min"];
+                case "array":
+                    return command switch
+                    {
+                        VmmCommands.Chromakey => new[] { 255, 0, 255, 0 },
+                        VmmCommands.MoveWindow => new[] { 10, 20 },
+                        _ => new[] { 20, 22, 200 }
+                    };
+            }
+            if (item["choices"] is JArray choices)
+            {
+                if ((bool)item["write"]) return choices.First;
+                if (command == VmmCommands.OpenEmbeddedAvatar) return new { id = "fixture" };
+                return new { token = "fixture" };
+            }
+            return command switch
+            {
+                VmmCommands.SetCameraDeviceName or VmmCommands.SetMicrophoneDeviceName => "fixture",
+                VmmCommands.SetImageQuality => "High",
+                VmmCommands.FaceNeutralClip or VmmCommands.FaceOffsetClip => "Happy",
+                VmmCommands.SetCustomCameraPosition or VmmCommands.QuickLoadViewPoint => pose,
+                VmmCommands.SetDeviceLayout => new { gamepadModelScale = 1,
+                    keyboard = new { pos = point, rot = point, scale = point } },
+                VmmCommands.SetHandDownModeCustomPose => new { IsValid = true, LeftPosition = point, LeftRotation = point },
+                VmmCommands.SetTrackingLostFaceSwitchSetting => new { clipName = "Happy", accessoryName = "" },
+                VmmCommands.ExTrackerSetFaceSwitchSetting => new { items = new[] {
+                    new { clipName = "Happy", accessoryName = "", keepLipSync = false, threshold = 50, source = "browUp" } } },
+                VmmCommands.PlayWordToMotionItem or VmmCommands.SendWordToMotionPreviewInfo =>
+                    new { clip = "Wave", builtIn = true },
+                VmmCommands.ReloadMotionRequests => new { items = new[] { new { word = "hi", clip = "Wave", builtIn = true } } },
+                VmmCommands.LoadMidiNoteToMotionMap => new { Items = new[] { new { ItemIndex = 0, NoteNumber = 14 } } },
+                VmmCommands.SetAccessoryLayout => new { Items = new[] { accessory } },
+                VmmCommands.SetSingleAccessoryLayout => accessory,
+                VmmCommands.RequestResetAccessoryLayout => new { FileIds = new[] { "hat.png" } },
+                _ => new { }
+            };
+        }
+        var count = 0;
+        var writes = 0;
+        var invokes = 0;
+        var reads = 0;
+        foreach (var item in catalog["items"])
+        {
+            var id = (string)item["id"];
+            var command = Enum.Parse<VmmCommands>(id["unity.".Length..]);
+            if ((bool)item["read"])
+            {
+                var result = await call("vmm_get", new { id }, false);
+                Check((string)result["id"] == id && result["value"] != null, "get: " + id);
+                reads++;
+            }
+            var action = (bool)item["invoke"];
+            if (!action && !(bool)item["write"])
+            {
+                if ((bool)item["read"]) count++;
+                else Check((string)item["type"] is "internal" or "unavailable", "reason: " + id);
+                continue;
+            }
+
+            var sample = Sample(command, item);
+            var before = Scene.Commands;
+            var reply = action
+                ? await call("vmm_invoke", new { id, arguments = sample }, false)
+                : await call("vmm_set", new { id, value = sample }, false);
+            if (action) invokes++;
+            else writes++;
+            count++;
+            if (command == VmmCommands.ApplyDefaultImageQuality)
+                Check((bool)reply["verified"], "default quality rechecked");
+            else
+                Check(Scene.Commands == before + 1 && Scene.LastCommand.Command == command, "dispatched: " + id);
+            if ((bool)item["write"] && (bool)item["read"])
+            {
+                Check((bool)reply["readbackMatches"], "readback: " + id);
+                Check((bool)reply["verified"] == ((string)reply["verification"] == "live"), "evidence: " + id);
+            }
+        }
+        Check(count == 209, "supported registry entries");
+        Console.WriteLine($"Registry: {count}/{catalog["total"]} exercised, {reads} reads, {writes} writes, {invokes} actions");
+        Scene.Bus.ReceiveCommand(new ReceivedCommand(MessageSerializer.Bool((ushort)VmmCommands.EnableWaitMotion, false)));
+        Scene.Bus.Tick();
+        var snapshot = await call("vmm_snapshot", new { backend = "unity", contains = "EnableWaitMotion" }, false);
+        Check((bool)snapshot["values"]["unity.EnableWaitMotion"] == false, "external setting observed");
+        Check((string)snapshot["sources"]["unity.EnableWaitMotion"] == "last-handled" &&
+            snapshot["sources"].Count() == 1 && snapshot["values"].Count() == 1, "matching filtered snapshot keys");
+        var baseline = Scene.Commands;
+        foreach (var bad in new object[] { new { path = "C:/other.vrm" }, new { token = "missing" },
+                     new { token = "fixture", raw = true } })
+            await call("vmm_invoke", new { id = "unity.OpenVrm", arguments = bad }, true);
+        await call("vmm_set", new { id = "unity.CameraFov", value = "48" }, true);
+        await call("vmm_set", new { id = "unity.CameraFov", value = 180 }, true);
+        await call("vmm_set", new { id = "unity.SetCustomCameraPosition", value = new { values = new[] { 1, 2 } } }, true);
+        await call("vmm_invoke", new { id = "unity.MouseButton" }, true);
+        await call("vmm_get", new { id = "unity.1234" }, true);
+        Check(Scene.Commands == baseline, "invalid registry requests never dispatched");
     }
 
     private static async Task Stdio(AvatarListener server, int port, string executable, bool inspect)
@@ -143,7 +285,7 @@ internal static class Program
         {
             var response = await Request("tools/call", new { name, arguments = arguments ?? new { } });
             var failed = response["error"] != null || (bool?)response["result"]?["isError"] == true;
-            Check(failed == refuse, name);
+            Check(failed == refuse, name + " " + JsonConvert.SerializeObject(arguments));
             return failed ? null : JToken.Parse((string)response["result"]["content"][0]["text"]);
         }
 
@@ -154,20 +296,29 @@ internal static class Program
             Check(hello["result"]?["serverInfo"]?["name"]?.ToString() == "vmm-mcp", "identity");
             await process.StandardInput.WriteLineAsync("""{"jsonrpc":"2.0","method":"notifications/initialized"}""");
             var tools = (JArray)(await Request("tools/list", new { }))["result"]["tools"];
-            Check(tools.Count == (inspect ? 4 : 14), "profile tools");
+            Check(tools.Count == (inspect ? 7 : 19), "profile tools");
             var status = await Call("avatar_status");
             Check((bool)status["readOnly"] == inspect && (string)status["state"] == "ready", "profile status");
             Check((await Call("avatar_skeleton"))["leftTarget"] != null, "hand IK");
             Check((await Call("avatar_expressions"))["Joy;=|Тест"] != null, "custom expression round trip");
             Check((string)(await Call("avatar_motions"))["builtIn"][0] == "Wave", "catalog");
+            var catalog = await Call("vmm_catalog", new { backend = "unity" });
+            var expected = Enum.GetNames<VmmCommands>().Except(new[] { "Unknown", "LastCommandId" })
+                .Select(n => "unity." + n);
+            Check(expected.Order().SequenceEqual(catalog["items"].Select(v => (string)v["id"]).Order()), "all commands described once");
+            var cameraId = "unity.CameraFov";
+            var fov = await Call("vmm_get", new { id = cameraId });
+            Check((int)fov["value"] == 40 && (bool)fov["verified"], "live FOV");
             if (inspect)
             {
                 var before = Scene.Commands;
+                await Call("vmm_set", new { id = cameraId, value = 53 }, true);
                 await Call("avatar_toggle", new { key = "EnableWaitMotion", enabled = true }, true);
                 Check(Scene.Commands == before, "inspect rejects writes");
                 return;
             }
 
+            await RegistryChecks(catalog, Call);
             await Call("avatar_face", new { keys = new { Happy = 1 }, fade = 1f, override_mode = true });
             Scene.Face.Tick(0.5f);
             Check(Math.Abs(Scene.Face.Delta("Happy", 0.2f) - 0.4f) < 1e-5, "face fade");
@@ -231,8 +382,34 @@ internal static class Program
     public static async Task Main(string[] args)
     {
         if (args.Length != 1) throw new ArgumentException("Supply the path to a built vmm-mcp binary.");
+        // Configure only the test process. Every receiver is a synthetic sink.
+        var targets = new JObject();
+        foreach (var name in new[]
+        {
+            "OpenVrm", "OpenVrmPreview", "SetBackgroundImagePath", "RequestLoadVRoidWithId", "BuddyEnable",
+            "BuddyDisable", "BuddyRefreshData", "BuddySetProperty", "BuddyInvokeAction", "SetVMCPSources",
+            "SetVMCPSendSettings", "ExTrackerSetCalibrateData", "SetCalibrateFaceDataHighPower",
+            "SetKeyboardGameInputKeyAssign", "SetGamepadGameInputKeyAssign"
+        })
+            targets[name] = new JObject { ["fixture"] = name switch
+            {
+                "OpenVrm" or "OpenVrmPreview" => "C:/fixture.vrm",
+                "SetBackgroundImagePath" => "C:/fixture.png",
+                "RequestLoadVRoidWithId" => "fixture",
+                "BuddyEnable" or "BuddyDisable" => "C:/fixture/Buddy",
+                _ => new JObject()
+            }};
+        Environment.SetEnvironmentVariable("VMM_AGENT_BINDINGS", targets.ToString(Formatting.None));
+        var limited = new Scene(false);
+        var controls = JObject.FromObject(limited.Controls.Execute(limited, "/catalog", "", false));
+        foreach (var key in new[] { "OpenVrm", "EnableFaceTracking", "EnableVMCP", "EnableLipSync", "CameraDeviceNames" })
+        {
+            var row = controls["items"].Single(v => (string)v["id"] == key);
+            Check(!(bool)row["read"] && !(bool)row["invoke"] && !(bool)row["write"], "restricted: " + key);
+        }
         foreach (var inspect in new[] { false, true })
         {
+            Scene = new Scene(!inspect);
             using var probe = new TcpListener(IPAddress.Loopback, 0);
             probe.Start();
             var port = (ushort)((IPEndPoint)probe.LocalEndpoint).Port;

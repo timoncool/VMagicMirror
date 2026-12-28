@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using Baku.VMagicMirror.IpcMessage;
 using Baku.VMagicMirror.Mmf;
@@ -22,6 +22,7 @@ namespace Baku.VMagicMirror.InterProcess
         }
 
         private readonly IpcMessageDispatcher _dispatcher = new();
+        internal IpcMessageDispatcher LocalDispatcher() => _dispatcher;
         private readonly MemoryMappedFileConnector _server;
 
         public event Action<Message> SendingMessage;

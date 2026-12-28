@@ -12,6 +12,8 @@
   </Target>
   <ItemGroup>
     <Compile Include="$(Scripts)/AvatarAgent/*.cs"/>
+    <Compile Include="$(Scripts)/Interprocess/IpcMessageDispatcher.cs"/>
+    <Compile Include="$(Scripts)/Interprocess/MmfBasedMessageIo.cs"/>
     <Compile Include="$(Scripts)/AvatarControl/Motion/Body/BodyMotionManager.cs"/>
     <Compile Include="$(Scripts)/AvatarControl/Motion/Body/BodyMotionManagerReceiver.cs"/>
     <Compile Include="$(Scripts)/AvatarControl/Motion/ClapFingerController.cs"/>

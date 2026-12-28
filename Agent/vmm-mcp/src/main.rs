@@ -1,4 +1,5 @@
 //! A local, typed MCP adapter for the VMM bridge. No arbitrary dispatch, paths or OS input.
+mod controls;
 use rmcp::{
     ServiceExt,
     handler::server::router::tool::ToolRouter,
@@ -22,6 +23,7 @@ struct Mirror {
     routes: ToolRouter<Self>,
     http: reqwest::Client,
     url: String,
+    wpf_url: String,
     read_only: bool,
 }
 #[derive(Deserialize, JsonSchema)]
@@ -193,11 +195,18 @@ fn clip(s: &str) -> bool {
 impl Mirror {
     fn profile(inspect: bool) -> ToolRouter<Self> {
         let mut routes = Self::tool_router();
+        routes.merge(Self::control_routes());
         if inspect {
             for tool in routes.list_all() {
                 if !matches!(
                     tool.name.as_ref(),
-                    "avatar_status" | "avatar_expressions" | "avatar_skeleton" | "avatar_motions"
+                    "avatar_status"
+                        | "avatar_expressions"
+                        | "avatar_skeleton"
+                        | "avatar_motions"
+                        | "vmm_catalog"
+                        | "vmm_get"
+                        | "vmm_snapshot"
                 ) {
                     routes.remove_route(&tool.name);
                 }
@@ -206,11 +215,20 @@ impl Mirror {
         routes
     }
     async fn rpc(&self, path: &str, payload: Option<Value>) -> Result<Value, String> {
-        let url = format!("{}{path}", self.url);
+        self.request(&self.url, path, payload).await
+    }
+
+    async fn request(
+        &self,
+        base: &str,
+        path: &str,
+        payload: Option<Value>,
+    ) -> Result<Value, String> {
+        let url = format!("{base}{path}");
         let req = match payload {
             None => self.http.get(url),
             Some(v) => {
-                if self.read_only {
+                if self.read_only && path != "/get" {
                     return Err("inspect profile: read only".into());
                 }
                 self.http.post(url).json(&v)
@@ -279,7 +297,7 @@ impl Mirror {
     }
 }
 #[rmcp::tool_handler(router = self.routes, name = "vmm-mcp",
-    instructions = "Start with avatar_status. Read expressions, skeleton and motions before use. avatar_release clears agent layers and stops the agent's clip; camera and rendering settings are separate.")]
+    instructions = "Start with avatar_status and vmm_catalog for each backend (unity or wpf). Prefer WPF settings for persistence, Unity for live state. Read expressions, skeleton and motions before use. avatar_release clears agent layers and stops the agent's clip; camera and rendering settings are separate.")]
 impl rmcp::ServerHandler for Mirror {}
 
 #[tool_router]
@@ -487,6 +505,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let port = std::env::var("VMM_BRIDGE_PORT")
         .unwrap_or_else(|_| "47800".into())
         .parse::<u16>()?;
+    let wpf_port = std::env::var("VMM_WPF_PORT")
+        .unwrap_or_else(|_| "47801".into())
+        .parse::<u16>()?;
+    if port == 0 || wpf_port == 0 || wpf_port == port {
+        return Err("VMM_WPF_PORT must be nonzero and distinct from VMM_BRIDGE_PORT".into());
+    }
     let mut inspect = false;
     let mut http = false;
     for arg in std::env::args().skip(1) {
@@ -507,6 +531,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .no_proxy()
             .build()?,
         url: format!("http://127.0.0.1:{port}"),
+        wpf_url: format!("http://127.0.0.1:{wpf_port}"),
         read_only: inspect,
     };
     if !http {
@@ -555,12 +580,15 @@ mod tests {
     #[test]
     fn inspect_only_exposes_read_tools() {
         let routes = Mirror::profile(true);
-        assert_eq!(routes.list_all().len(), 4);
+        assert_eq!(routes.list_all().len(), 7);
         for name in [
             "avatar_status",
             "avatar_expressions",
             "avatar_skeleton",
             "avatar_motions",
+            "vmm_catalog",
+            "vmm_snapshot",
+            "vmm_get",
         ] {
             assert!(routes.has_route(name));
         }
@@ -593,6 +621,7 @@ mod tests {
             routes: Mirror::profile(true),
             http: reqwest::Client::new(),
             url: String::new(),
+            wpf_url: String::new(),
             read_only: true,
         };
         let socket = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();

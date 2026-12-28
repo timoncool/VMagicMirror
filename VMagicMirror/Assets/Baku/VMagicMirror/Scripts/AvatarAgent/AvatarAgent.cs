@@ -24,6 +24,9 @@ namespace Baku.VMagicMirror
         private readonly Dictionary<string, float> _weights = new();
         private MotionRequest _playing;
         private AvatarListener _listener;
+        private readonly Camera _camera;
+        private readonly EmbeddedAvatarList _embedded;
+        public AgentRegistry Controls { get; private set; }
         private Animator _avatar;
 
         public AgentFace Face { get; } = new();
@@ -33,7 +36,8 @@ namespace Baku.VMagicMirror
         public static void Install(DiContainer container)
         {
             var args = Environment.GetCommandLineArgs();
-            if (!args.Contains("--avatar-agent") && !args.Contains("--avatar-agent-inspect")) return;
+            if (!args.Contains("--avatar-agent") && !args.Contains("--avatar-agent-inspect") &&
+                !args.Contains("--avatar-agent-full")) return;
             container.BindInstance(new AgentGestures());
             container.BindInterfacesTo<AvatarAgent>().AsSingle();
         }
@@ -42,7 +46,7 @@ namespace Baku.VMagicMirror
         public AvatarAgent(IVRMLoadable models, ExpressionAccumulator expressions,
             IMessageDispatcher dispatcher, IKTargetTransforms ik, AgentGestures gestures,
             VrmaRepository vrma, BuiltInMotionClipData builtIn, WordToMotionRunner runner,
-            WordToMotionRequester requester)
+            WordToMotionRequester requester, Camera camera, EmbeddedAvatarList embedded)
         {
             _models = models;
             _expressions = expressions;
@@ -53,6 +57,8 @@ namespace Baku.VMagicMirror
             _builtIn = builtIn;
             _runner = runner;
             _requester = requester;
+            _camera = camera;
+            _embedded = embedded;
         }
 
         public void Initialize()
@@ -66,7 +72,24 @@ namespace Baku.VMagicMirror
             try
             {
                 var inspect = Environment.GetCommandLineArgs().Contains("--avatar-agent-inspect");
-                _listener = new AvatarListener(port, inspect);
+                var full = !inspect && Environment.GetCommandLineArgs().Contains("--avatar-agent-full");
+                var local = ((InterProcess.MmfBasedMessageIo)_dispatcher).LocalDispatcher();
+                Controls = local.AttachAgent(full,
+                    () => _embedded.Available.Select(a => a.info.id).ToArray(), () => _camera.fieldOfView);
+            }
+            catch (ArgumentException)
+            {
+                Debug.LogWarning("Avatar agent disabled: invalid VMM_AGENT_BINDINGS. Check command names, token keys and target formats.");
+                return;
+            }
+            catch (Exception)
+            {
+                Debug.LogWarning("Avatar agent disabled: player registry initialization failed.");
+                return;
+            }
+            try
+            {
+                _listener = new AvatarListener(port, Environment.GetCommandLineArgs().Contains("--avatar-agent-inspect"));
                 _listener.Start();
             }
             catch (Exception)
