@@ -7,12 +7,12 @@ using UnityEngine;
 
 namespace VMagicMirror.SpeechPlugin
 {
-    [BepInPlugin(Id, "VMagicMirror Connected Speech", "1.0.0")]
+    [BepInPlugin(Id, "VMagicMirror Connected Speech", "1.1.0")]
     [BepInProcess("VMagicMirror.exe")]
     public sealed class SpeechPlugin : BaseUnityPlugin
     {
         private const string Id = "vmagicmirror.connected-speech";
-        private Harmony _patch;
+        private Harmony _patch, _idle;
 
         private void Awake()
         {
@@ -36,10 +36,33 @@ namespace VMagicMirror.SpeechPlugin
             {
                 _patch?.UnpatchSelf();
                 Logger.LogError(e);
+                return;
+            }
+
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--stock-voice-idle") >= 0) return;
+            try
+            {
+                _idle = new Harmony(Id + ".idle");
+                _idle.PatchAll(typeof(VoiceMotion.Audio));
+                _idle.PatchAll(typeof(VoiceMotion.VoiceGate));
+                _idle.PatchAll(typeof(VoiceMotion.AfterSolve));
+                Logger.LogInfo("Conversational idle active for microphone-only motion");
+            }
+            catch (Exception e)
+            {
+                _idle?.UnpatchSelf();
+                Logger.LogError(e);
             }
         }
 
-        private void OnDestroy() => _patch?.UnpatchSelf();
+        private void Update() => VoiceMotion.Restore();
+
+        private void OnDestroy()
+        {
+            _idle?.UnpatchSelf();
+            VoiceMotion.Clear();
+            _patch?.UnpatchSelf();
+        }
 
         [HarmonyPatch(typeof(AnimMorphEasedTarget), "Update")]
         private static class VoiceUpdate

@@ -54,3 +54,4 @@ foreach (var rate in new[] {30, 60, 120})
     Run(rate/2); speech.Update(null,10,0,1,.02f); Check(speech[3]==0);
 }
 Console.WriteLine("Passed: connected speech 30/60/120 Hz, blend, closure over remaining vowels, release, quiet, invalid input, reset");
+IdleChecks.Run();

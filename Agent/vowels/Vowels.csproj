@@ -6,5 +6,7 @@
   <ItemGroup>
     <Compile Include="../../VMagicMirror/Assets/Baku/VMagicMirror/Scripts/AvatarControl/FaceContol/LIpSync/VowelEnvelope.cs" Link="VowelEnvelope.cs"/>
     <Compile Include="../../VMagicMirror/Assets/Baku/VMagicMirror/Scripts/AvatarControl/FaceContol/LIpSync/ConnectedSpeech.cs" Link="ConnectedSpeech.cs"/>
+    <Compile Include="../speech-plugin/SpeechIdle.cs" Link="SpeechIdle.cs"/>
+    <Compile Include="../speech-plugin/RenderPose.cs" Link="RenderPose.cs"/>
   </ItemGroup>
 </Project>

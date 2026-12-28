@@ -10,6 +10,8 @@ Copy-Item Agent/speech-plugin/bin/Release/netstandard2.1/VMagicMirror.ConnectedS
 & "$PlayerDir/VMagicMirror.exe" --avatar-speech
 ```
 
-The adapter changes only the recording lip-sync source after the original update. It does not patch players with the native implementation. Run without the switch to disable. No runtime dependency on the agent transport.
+The 5.4.0 **adapter** also adds conversational idle to microphone-only mode. Its body layer runs when VMM's voice-based motion is enabled and face tracking is off. Pass `--stock-voice-idle` alongside `--avatar-speech` to keep the vowel envelope but use the original motion. Without `--avatar-speech` the adapter is inactive. It does not patch players with the native envelope. No dependency on the agent transport.
 
-`dotnet run --project Agent/vowels -c Release` checks continuous speech at 30/60/120 Hz, bilabial closure, recovery, silence, invalid values and state reset. This tests response to OVR probabilities, not phoneme recognition accuracy.
+The adapter reads the same gain-adjusted 48 kHz PCM buffers as OVR. It holds no audio history beyond scalar filter state and does not open devices, record or send samples. Short and long energy estimates, rhythmic density, band changes and the previous OVR frame control sparse accents, turns and slower posture changes. These are tuned heuristics, not language or emotion recognition. The offsets are applied once after VRM pose transfer on the original humanoid spine, optional shoulders, optional neck and head. No hand or finger keys are written. No model-specific bone indices or motion clips are used.
+
+`dotnet run --project Agent/vowels -c Release` checks continuous speech at 30/60/120 Hz, bilabial closure, recovery, silence, invalid values, state reset, mono/stereo and chunk equivalence, the OVR activity gate and the eight motion channels. This tests response to OVR probabilities, not phoneme recognition accuracy.
