@@ -1,13 +1,13 @@
-using NUnit.Framework;
+ï»¿using NUnit.Framework;
 
 namespace Baku.VMagicMirrorConfig.Test
 {
     public class VmmAppVersionTests
     {
         [TestCase("v1.2.3")]
-        [TestCase("1.2.3", Description = "–`“ª‚Ìv‚Í–³‚­‚Ä‚à‚¢‚¢")]
+        [TestCase("1.2.3", Description = "å†’é ­ã®vã¯ç„¡ãã¦ã‚‚ã„ã„")]
         [Test]
-        public void Test_ƒo[ƒWƒ‡ƒ“’lƒp[ƒX_³íŒn(string raw)
+        public void Test_ãƒãƒ¼ã‚¸ãƒ§ãƒ³å€¤ãƒ‘ãƒ¼ã‚¹_æ­£å¸¸ç³»(string raw)
         {
             var success = VmmAppVersion.TryParse(raw, out var result);
             Assert.That(success, Is.True);
@@ -17,9 +17,9 @@ namespace Baku.VMagicMirrorConfig.Test
         }
 
         [TestCase("4.6.9.3")]
-        [TestCase("4.6.9.abc", Description = "4Œ…–ÚˆÈ~‚Í”’l‚¶‚á‚È‚­‚Ä‚à’Ê‚é")]
+        [TestCase("4.6.9.abc", Description = "4æ¡ç›®ä»¥é™ã¯æ•°å€¤ã˜ã‚ƒãªãã¦ã‚‚é€šã‚‹")]
         [Test]
-        public void Test_ƒo[ƒWƒ‡ƒ“’lƒp[ƒX_³íŒn_4Œ…•\‹L‚·‚é‚Æè‘O‚Ì3Œ…‚ğg‚¤(string raw)
+        public void Test_ãƒãƒ¼ã‚¸ãƒ§ãƒ³å€¤ãƒ‘ãƒ¼ã‚¹_æ­£å¸¸ç³»_4æ¡è¡¨è¨˜ã™ã‚‹ã¨æ‰‹å‰ã®3æ¡ã‚’ä½¿ã†(string raw)
         {
             var success = VmmAppVersion.TryParse(raw, out var result);
             Assert.That(success, Is.True);
@@ -31,7 +31,7 @@ namespace Baku.VMagicMirrorConfig.Test
         [TestCase("")]
         [TestCase(null)]
         [Test]
-        public void Test_ƒo[ƒWƒ‡ƒ“’lƒp[ƒX_ˆÙíŒn_‹ó•¶š‚Ænull(string raw)
+        public void Test_ãƒãƒ¼ã‚¸ãƒ§ãƒ³å€¤ãƒ‘ãƒ¼ã‚¹_ç•°å¸¸ç³»_ç©ºæ–‡å­—ã¨null(string raw)
         {
             var success = VmmAppVersion.TryParse(raw, out var result);
             Assert.That(success, Is.False);
@@ -40,11 +40,11 @@ namespace Baku.VMagicMirrorConfig.Test
             Assert.That(result.Build, Is.EqualTo(0));
         }
 
-        [TestCase("a1.2.3", Description = "prefix‚ÍvˆÈŠOƒ_ƒ")]
-        [TestCase("1.2.3a", Description = "suffix‚ª‚ ‚é‚Ì‚Íƒ_ƒ")]
-        [TestCase("1.xxx.2", Description = "“r’†‚É•Ï‚È’l‚ª‚ ‚é‚Æƒ_ƒ")]
+        [TestCase("a1.2.3", Description = "prefixã¯vä»¥å¤–ãƒ€ãƒ¡")]
+        [TestCase("1.2.3a", Description = "suffixãŒã‚ã‚‹ã®ã¯ãƒ€ãƒ¡")]
+        [TestCase("1.xxx.2", Description = "é€”ä¸­ã«å¤‰ãªå€¤ãŒã‚ã‚‹ã¨ãƒ€ãƒ¡")]
         [Test]
-        public void Test_ƒo[ƒWƒ‡ƒ“’lƒp[ƒX_ˆÙíŒn_‘®‚ªˆ«‚¢(string raw)
+        public void Test_ãƒãƒ¼ã‚¸ãƒ§ãƒ³å€¤ãƒ‘ãƒ¼ã‚¹_ç•°å¸¸ç³»_æ›¸å¼ãŒæ‚ªã„(string raw)
         {
             var success = VmmAppVersion.TryParse(raw, out var result);
             Assert.That(success, Is.False);
@@ -54,37 +54,37 @@ namespace Baku.VMagicMirrorConfig.Test
         }
 
         [Test]
-        public void Test_ƒo[ƒWƒ‡ƒ“’l‚Ì”äŠr()
+        public void Test_ãƒãƒ¼ã‚¸ãƒ§ãƒ³å€¤ã®æ¯”è¼ƒ()
         {
-            //ƒƒWƒƒ[ƒo[ƒWƒ‡ƒ“‚ÅŒˆ‚Ü‚é
+            //ãƒ¡ã‚¸ãƒ£ãƒ¼ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã§æ±ºã¾ã‚‹
             var a = new VmmAppVersion(2, 3, 4);
             var b = new VmmAppVersion(1, 5, 11);
             Assert.That(a.IsNewerThan(b), Is.True);
             Assert.That(b.IsNewerThan(a), Is.False);
 
-            //ƒ}ƒCƒi[ƒo[ƒWƒ‡ƒ“‚ÅŒˆ‚Ü‚é
+            //ãƒã‚¤ãƒŠãƒ¼ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã§æ±ºã¾ã‚‹
             b = new VmmAppVersion(2, 1, 5);
             Assert.That(a.IsNewerThan(b), Is.True);
             Assert.That(b.IsNewerThan(a), Is.False);
 
-            //ƒrƒ‹ƒhƒo[ƒWƒ‡ƒ“‚ÅŒˆ‚Ü‚é
+            //ãƒ“ãƒ«ãƒ‰ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã§æ±ºã¾ã‚‹
             b = new VmmAppVersion(2, 3, 2);
             Assert.That(a.IsNewerThan(b), Is.True);
             Assert.That(b.IsNewerThan(a), Is.False);
 
-            //“™‚µ‚¢: ‚Ç‚Á‚¿‚àNewer‚Å‚Í‚È‚¢
+            //ç­‰ã—ã„: ã©ã£ã¡ã‚‚Newerã§ã¯ãªã„
             b = new VmmAppVersion(2, 3, 4);
             Assert.That(a.IsNewerThan(b), Is.False);
             Assert.That(b.IsNewerThan(a), Is.False);
         }
 
         [Test]
-        public void Test_ƒo[ƒWƒ‡ƒ“’l‚ÌValidŠî€()
+        public void Test_ãƒãƒ¼ã‚¸ãƒ§ãƒ³å€¤ã®ValidåŸºæº–()
         {
             Assert.That(new VmmAppVersion(0, 0, 1).IsValid, Is.True);
             Assert.That(new VmmAppVersion(0, 1, 0).IsValid, Is.True);
             Assert.That(new VmmAppVersion(1, 0, 0).IsValid, Is.True);
-            //‘S•”0‚¾‚ÆNG
+            //å…¨éƒ¨0ã ã¨NG
             Assert.That(new VmmAppVersion(0, 0, 0).IsValid, Is.False);
         }
     }

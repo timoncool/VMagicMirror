@@ -1,19 +1,19 @@
-using NUnit.Framework;
+ï»¿using NUnit.Framework;
 
 namespace Baku.VMagicMirrorConfig.Test
 {
     public class ReleaseNoteTests
     {
         [Test]
-        public void Test_ƒŠƒŠ[ƒXƒm[ƒg³íŒn()
+        public void Test_ãƒªãƒªãƒ¼ã‚¹ãƒãƒ¼ãƒˆæ­£å¸¸ç³»()
         {
             var note = ReleaseNote.FromRawString(
 @"2021/10/24
 
 Japanese:
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English:
 
@@ -26,20 +26,20 @@ Note:
 ");
 
             Assert.That(note.DateString, Is.EqualTo("2021/10/24"));
-            Assert.That(note.JapaneseNote, Is.EqualTo("- ’Ç‰Á: hoge.\n- C³: fuga."));
+            Assert.That(note.JapaneseNote, Is.EqualTo("- è¿½åŠ : hoge.\n- ä¿®æ­£: fuga."));
             Assert.That(note.EnglishNote, Is.EqualTo("- Add: Foo\n- Fix: Bar"));
         }
 
         [Test]
-        public void Test_ƒŠƒŠ[ƒXƒm[ƒg³íŒn_‰æ‘œURL‚Â‚«()
+        public void Test_ãƒªãƒªãƒ¼ã‚¹ãƒãƒ¼ãƒˆæ­£å¸¸ç³»_ç”»åƒURLã¤ã()
         {
             var note = ReleaseNote.FromRawString(
 @"2021/10/24
 
 Japanese:
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English:
 
@@ -54,7 +54,7 @@ Image: https://github.com/user-attachments/assets/xxxx-xxxx-xxxx
 ");
 
             Assert.That(note.DateString, Is.EqualTo("2021/10/24"));
-            Assert.That(note.JapaneseNote, Is.EqualTo("- ’Ç‰Á: hoge.\n- C³: fuga."));
+            Assert.That(note.JapaneseNote, Is.EqualTo("- è¿½åŠ : hoge.\n- ä¿®æ­£: fuga."));
             Assert.That(note.EnglishNote, Is.EqualTo("- Add: Foo\n- Fix: Bar"));
             Assert.That(note.ImageUrl!.AbsoluteUri, Is.EqualTo(new System.Uri("https://github.com/user-attachments/assets/xxxx-xxxx-xxxx")));
         }
@@ -62,7 +62,7 @@ Image: https://github.com/user-attachments/assets/xxxx-xxxx-xxxx
         [TestCase("")]
         [TestCase(null)]
         [Test]
-        public void Test_ƒŠƒŠ[ƒXƒm[ƒgˆÙíŒn_‹ó•¶š‚Æ‚©null(string rawNote)
+        public void Test_ãƒªãƒªãƒ¼ã‚¹ãƒãƒ¼ãƒˆç•°å¸¸ç³»_ç©ºæ–‡å­—ã¨ã‹null(string rawNote)
         {
             var note = ReleaseNote.FromRawString(rawNote);
             Assert.That(note.DateString, Is.EqualTo(""));
@@ -73,8 +73,8 @@ Image: https://github.com/user-attachments/assets/xxxx-xxxx-xxxx
         [TestCase(@"
 Japanese:
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English:
 
@@ -89,8 +89,8 @@ Note:
 
 Japanese:
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English:
 
@@ -102,11 +102,11 @@ Note:
 - This is note area which should be ignored in parse process.
 ")]
         [Test]
-        public void Test_ƒŠƒŠ[ƒXƒm[ƒgˆÙíŒn_“ú•t‚ª‚È‚¢‚©‘®ˆÙí‚Ìê‡‚Í‹ó(string rawNote)
+        public void Test_ãƒªãƒªãƒ¼ã‚¹ãƒãƒ¼ãƒˆç•°å¸¸ç³»_æ—¥ä»˜ãŒãªã„ã‹æ›¸å¼ç•°å¸¸ã®å ´åˆã¯ç©º(string rawNote)
         {
             var note = ReleaseNote.FromRawString(rawNote);
             Assert.That(note.DateString, Is.EqualTo(""));
-            Assert.That(note.JapaneseNote, Is.EqualTo("- ’Ç‰Á: hoge.\n- C³: fuga."));
+            Assert.That(note.JapaneseNote, Is.EqualTo("- è¿½åŠ : hoge.\n- ä¿®æ­£: fuga."));
             Assert.That(note.EnglishNote, Is.EqualTo("- Add: Foo\n- Fix: Bar"));
         }
 
@@ -114,8 +114,8 @@ Note:
 
 Japanese
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English
 
@@ -130,8 +130,8 @@ Note:
 
 Japanese
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English:
 
@@ -143,25 +143,25 @@ Note:
 - This is note area which should be ignored in parse process.
 ")]
         [Test]
-        public void Test_ƒŠƒŠ[ƒXƒm[ƒgˆÙíŒn_‹æØ‚è‚ª‰˜‚¢‚ÆJP‚àEN‚à‘S•¶“ü‚é(string rawReleaseNote)
+        public void Test_ãƒªãƒªãƒ¼ã‚¹ãƒãƒ¼ãƒˆç•°å¸¸ç³»_åŒºåˆ‡ã‚ŠãŒæ±šã„ã¨JPã‚‚ENã‚‚å…¨æ–‡å…¥ã‚‹(string rawReleaseNote)
         {
             var note = ReleaseNote.FromRawString(rawReleaseNote);
 
-            //•¶’†‚É“ú•t‚ª‚ ‚éê‡‚Í‘S•¶‚Ì‚Ù‚¤‚É“ü‚Á‚Ä‚ê‚Î‚¢‚¢‚Ì‚ÅADateString‘¤‚ª‹ó‚É‚È‚Á‚Ä‚é‚Ì‚ª³A‚Æ‚¢‚¤‚Ì‚ªƒ|ƒCƒ“ƒg
+            //æ–‡ä¸­ã«æ—¥ä»˜ãŒã‚ã‚‹å ´åˆã¯å…¨æ–‡ã®ã»ã†ã«å…¥ã£ã¦ã‚Œã°ã„ã„ã®ã§ã€DateStringå´ãŒç©ºã«ãªã£ã¦ã‚‹ã®ãŒæ­£ã€ã¨ã„ã†ã®ãŒãƒã‚¤ãƒ³ãƒˆ
             Assert.That(note.DateString, Is.EqualTo(""));
             Assert.That(note.JapaneseNote, Is.EqualTo(rawReleaseNote));
             Assert.That(note.EnglishNote, Is.EqualTo(rawReleaseNote));
         }
 
         [Test]
-        public void Test_ƒŠƒŠ[ƒXƒm[ƒgˆÙíŒn_Note‚È‚µ‚ÅImage‚ğ’è‹`‚·‚é‚ÆEnglish•”•ª‚É‰æ‘œî•ñ‚ª¬“ü‚·‚é()
+        public void Test_ãƒªãƒªãƒ¼ã‚¹ãƒãƒ¼ãƒˆç•°å¸¸ç³»_Noteãªã—ã§Imageã‚’å®šç¾©ã™ã‚‹ã¨Englishéƒ¨åˆ†ã«ç”»åƒæƒ…å ±ãŒæ··å…¥ã™ã‚‹()
         {
             var note = ReleaseNote.FromRawString(@"2021/10/24
 
 Japanese:
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English:
 
@@ -175,17 +175,17 @@ Image: https://github.com/user-attachments/assets/xxxx-xxxx-xxxx
             Assert.That(note.ImageUrl!.AbsoluteUri, Is.EqualTo(new System.Uri("https://github.com/user-attachments/assets/xxxx-xxxx-xxxx")));
         }
 
-        // ‰º‹L‚ğ‚»‚ê‚¼‚êŒ©‚Ä‚¢‚é
-        // - https‚Å‚Í‚È‚¢ƒP[ƒX
-        // - ƒzƒXƒg‚ªgithub.com‚Å‚Í‚È‚¢ƒP[ƒX
-        // - ƒpƒX‚ª /user-attachments/assets/ ‚©‚çn‚Ü‚Á‚Ä‚È‚¢ƒP[ƒX
+        // ä¸‹è¨˜ã‚’ãã‚Œãã‚Œè¦‹ã¦ã„ã‚‹
+        // - httpsã§ã¯ãªã„ã‚±ãƒ¼ã‚¹
+        // - ãƒ›ã‚¹ãƒˆãŒgithub.comã§ã¯ãªã„ã‚±ãƒ¼ã‚¹
+        // - ãƒ‘ã‚¹ãŒ /user-attachments/assets/ ã‹ã‚‰å§‹ã¾ã£ã¦ãªã„ã‚±ãƒ¼ã‚¹
         [TestCase(
 @"2021/10/24
 
 Japanese:
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English:
 
@@ -203,8 +203,8 @@ Image: http://example.com/user-attachments/assets/xxxx-xxxx-xxxx
 
 Japanese:
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English:
 
@@ -222,8 +222,8 @@ Image: https://example.com/user-attachments/assets/xxxx-xxxx-xxxx
 
 Japanese:
 
-- ’Ç‰Á: hoge.
-- C³: fuga.
+- è¿½åŠ : hoge.
+- ä¿®æ­£: fuga.
 
 English:
 
@@ -236,10 +236,10 @@ Note:
 
 Image: https://github.com/invalid-path-example/xxxx-xxxx-xxxx
 ")]
-        public void Test_ƒŠƒŠ[ƒXƒm[ƒgˆÙíŒn_ImageUrl‚Éƒwƒ“‚È’l‚ª“ü‚Á‚Ä‚éê‡‚Í–³‹‚·‚é(string rawReleaseNote)
+        public void Test_ãƒªãƒªãƒ¼ã‚¹ãƒãƒ¼ãƒˆç•°å¸¸ç³»_ImageUrlã«ãƒ˜ãƒ³ãªå€¤ãŒå…¥ã£ã¦ã‚‹å ´åˆã¯ç„¡è¦–ã™ã‚‹(string rawReleaseNote)
         {
             var note = ReleaseNote.FromRawString(rawReleaseNote);
-            // Date‚ğŒ©‚é‚Ì‚ÍƒŠƒŠ[ƒXƒm[ƒg‘S‘Ì‚Æ‚µ‚Ä‚Ìƒp[ƒX¬Œ÷”»’è‚Ì‚½‚ß
+            // Dateã‚’è¦‹ã‚‹ã®ã¯ãƒªãƒªãƒ¼ã‚¹ãƒãƒ¼ãƒˆå…¨ä½“ã¨ã—ã¦ã®ãƒ‘ãƒ¼ã‚¹æˆåŠŸåˆ¤å®šã®ãŸã‚
             Assert.That(note.DateString, Is.EqualTo("2021/10/24"));
             Assert.That(note.ImageUrl, Is.Null);
         }

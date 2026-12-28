@@ -64,6 +64,14 @@ namespace Baku.VMagicMirrorConfig.Test
             var russian = (ResourceDictionary)Application.LoadComponent(source);
             Assert.That(russian["TopBar_Home"], Is.EqualTo("Главная"));
             Assert.That(russian.Count, Is.EqualTo(ReadKeys(EnglishDictionary).Length));
+            using (Assert.EnterMultipleScope())
+            {
+                foreach (var entry in ReadEntries(DictionaryPrefix + "Russian.xaml"))
+                {
+                    var key = (string)entry.Attribute(KeyAttribute)!;
+                    Assert.That(russian[key], Is.EqualTo(entry.Value), key);
+                }
+            }
         }
 
         [Test]
